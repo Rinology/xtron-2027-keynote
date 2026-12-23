@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XTRON 2027 FUTURE RIDE — Keynote Ver.5 (Dark)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="brand-bar" id="brandBar">
+    <div class="section-crumb" id="sectionCrumb">01 · 10주년</div>
+    <div>
+      <img src="assets/images/logo_light_bg.png" alt="XTRON x qualisports" class="brand-logo logo-for-light">
+      <img src="assets/images/logo_dark_bg.png" alt="XTRON x qualisports" class="brand-logo logo-for-dark">
+    </div>
+  </header>
+
+  <main class="deck" id="deck"></main>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="hud-controls">
+    <button class="hud-btn" id="btnPrev" title="이전 (←)">◀</button>
+    <span class="slide-counter" id="slideCounter">1 / 27</span>
+    <button class="hud-btn" id="btnNext" title="다음 (→)">▶</button>
+    <button class="hud-btn" id="btnTheme" title="테마 전환 (T)">☀ 밝은 테마 (T)</button>
+    <button class="hud-btn" id="btnNotes" title="발표자 노트 (N)">노트 (N)</button>
+    <button class="hud-btn" id="btnGrid" title="전체 목차 (G)">목차 (G)</button>
+    <button class="hud-btn" id="btnFull" title="전체화면 (F)">전체화면 (F)</button>
+  </div>
+
+  <aside class="notes-drawer" id="notesDrawer">
+    <div class="notes-head">
+      <span>PRESENTER NOTES</span>
+      <span id="notesStepInfo"></span>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  </aside>
+
+  <div class="overview-modal" id="overviewModal">
+    <div style="display:flex;justify-content:space-between;align-items:center;color:#f8fafc;">
+      <h2 style="font-size:24px;font-weight:800;">전체 슬라이드 목차 (클릭하여 이동 · ESC 닫기)</h2>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script src="deck.js"></script>
+</body>
+</html>

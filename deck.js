@@ -1,0 +1,1153 @@
+/* ==========================================================================
+   XTRON 2027 FUTURE RIDE — Keynote Ver.4 Engine & Slide Data
+   Controls:
+     → / Space / Click : Next step or next slide
+     ← / Backspace     : Previous step or previous slide
+     T                 : Toggle Light / Dark theme live
+     N                 : Toggle Presenter Notes drawer
+     G                 : Toggle Slide Overview grid
+     R                 : Replay animation on active slide
+     F                 : Toggle Fullscreen
+   ========================================================================== */
+
+const SLIDES_HTML = `
+  <!-- ==================== SECTION 1: 10주년 ==================== -->
+
+  <!-- S1: Video 1 -->
+  <section class="slide full-bleed" data-section="01 · 10주년" data-title="[영상 ①] 10주년 기념 영상"
+    data-notes="[영상 ①] 10주년 기념 영상 (20~30초) 재생.\nassets/videos/section1_10th.mp4 파일을 넣으면 진입 시 자동 재생됩니다.">
+    <div class="video-stage" data-video-src="assets/videos/section1_10th.mp4">
+      <video playsinline preload="metadata"></video>
+      <div class="video-fallback">
+        <div class="play-badge">▶</div>
+        <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 01 · VIDEO ① (20~30초)</div>
+        <h2>10주년 기념 오프닝 영상</h2>
+        <p>아래 경로에 MP4 영상을 배치하면 이 슬라이드에서 바로 재생됩니다.</p>
+        <div class="video-path-chip">assets/videos/section1_10th.mp4</div>
+      </div>
+      <div class="video-controls-bar">
+        <button type="button" class="js-play-toggle">▶ 재생 / 일시정지</button>
+        <button type="button" class="js-restart" style="background:rgba(255,255,255,0.16);color:#fff;">↺ 처음부터</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2: Blue Light-Speed Warp → Smooth Stagger + Moving Glossy FUTURE RIDE -->
+  <section class="slide full-bleed" data-section="01 · 10주년" data-title="인트로 · 2027 FUTURE RIDE"
+    data-notes="우주 중앙 흰 점 → 블루 톤 광속 확산 → 로고 · 10주년 · 2027 FUTURE RIDE(움직이는 글로시 쉬머)가 여유롭게 등장합니다.">
+    <div class="warp-stage">
+      <canvas id="warpIntroCanvas"></canvas>
+      <div class="warp-final-layout" id="warpFinalLayout">
+        <img src="assets/images/logo_dark_bg.png" alt="XTRON x qualisports" class="wf-logo">
+        <div class="wf-eyebrow">10th ANNIVERSARY · 2017 — 2027</div>
+        <h1 class="wf-title">2027 <span class="glossy-future">FUTURE RIDE</span></h1>
+      </div>
+      <div class="replay-bar">
+        <button type="button" class="replay-pill" id="btnReplayWarp" style="background:rgba(15,23,42,0.72);color:#e2e8f0;border-color:rgba(255,255,255,0.2);">↺ 다시 재생 (R)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: 10-Year History (5-Step: Auto Q1, Slower Scenes, Fade-in Bridge) -->
+  <section class="slide" data-section="01 · 10주년" data-title="10년 히스토리 (Q1 → 현재는?)" data-max-step="4" data-step="0"
+    data-notes="[5-Step 구성]\n0) '퀄리스포츠의 첫 출발' 한 줄.\n1) Q1 (자동 페이드인: 사진 + 블루 Q1 + 작은 2017).\n2) '선택의 폭을 넓히다' + Q3 SPORTS(2019) · Q MAX(2021) 천천히 등장.\n3) '본격적인 엑스트론의 시대' + PRO(2024) · PRO MAX(2026) 천천히 등장.\n4) '엑스트론의 현재는?' 느린 페이드인 → 다음 클릭으로 X AUTO 영상 재생!">
+    <div class="history-stage">
+      <div class="history-scene show" data-hstep="0">
+        <h2 class="hero-title auto-in d1" style="font-size:clamp(36px,4.8vw,86px);white-space:nowrap;">퀄리스포츠의 <span class="accent-text">첫 출발</span></h2>
+      </div>
+
+      <div class="history-scene" data-hstep="1">
+        <img src="assets/images/01_2017_q1.png" alt="Q1" class="q1-hero-img">
+        <div class="history-label-block">
+          <div class="history-model-name" style="font-size:clamp(38px,4.4vw,70px);">Q1</div>
+          <div class="history-model-year">2017</div>
+        </div>
+      </div>
+
+      <div class="history-scene" data-hstep="2">
+        <h2 class="slide-title history-dual-title">선택의 폭을 넓히다</h2>
+        <div class="history-dual">
+          <div class="history-dual-item">
+            <img src="assets/images/02_2019_q3_sports.png" alt="Q3 SPORTS">
+            <div class="history-label-block">
+              <div class="history-model-name">Q3 SPORTS</div>
+              <div class="history-model-year">2019</div>
+            </div>
+          </div>
+          <div class="history-dual-item">
+            <img src="assets/images/03_2021_q_max.png" alt="Q MAX">
+            <div class="history-label-block">
+              <div class="history-model-name">Q MAX</div>
+              <div class="history-model-year">2021</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-scene" data-hstep="3">
+        <h2 class="slide-title history-dual-title">본격적인 엑스트론의 시대</h2>
+        <div class="history-dual">
+          <div class="history-dual-item">
+            <img src="assets/images/04_2024_pro.png" alt="PRO">
+            <div class="history-label-block">
+              <div class="history-model-name">PRO</div>
+              <div class="history-model-year">2024</div>
+            </div>
+          </div>
+          <div class="history-dual-item">
+            <img src="assets/images/05_2026_pro_max.png" alt="PRO MAX">
+            <div class="history-label-block">
+              <div class="history-model-name">PRO MAX</div>
+              <div class="history-model-year">2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-scene" data-hstep="4">
+        <h2 class="hero-title history-final-q" style="font-size:clamp(40px,5.2vw,92px);">엑스트론의 <span class="accent-text">현재는?</span></h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: X AUTO ==================== -->
+
+  <!-- S4: Video 2 -->
+  <section class="slide full-bleed" data-section="02 · X AUTO" data-title="[영상 ②] X AUTO 소개 영상"
+    data-notes="[영상 ②] X AUTO 주행 소개 영상 (20~30초).">
+    <div class="video-stage" data-video-src="assets/videos/section2_xauto.mp4">
+      <video playsinline preload="metadata"></video>
+      <div class="video-fallback">
+        <div class="play-badge">▶</div>
+        <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 02 · VIDEO ② (20~30초)</div>
+        <h2>X AUTO ADAPTIVE eCVT 주행 영상</h2>
+        <p>물리 변속기 없이 속도에 맞춰 자동으로 기어가 바뀌는 주행 장면을 재생합니다.</p>
+        <div class="video-path-chip">assets/videos/section2_xauto.mp4</div>
+      </div>
+      <div class="video-controls-bar">
+        <button type="button" class="js-play-toggle">▶ 재생 / 일시정지</button>
+        <button type="button" class="js-restart" style="background:rgba(255,255,255,0.16);color:#fff;">↺ 처음부터</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: X AUTO 3D Exploded (Closer Gap, Smaller Eyebrow, 3x Slower) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="X AUTO ADAPTIVE eCVT (3D 분해도)"
+    data-notes="좌측 텍스트와 우측 3D 분해도 간격을 가깝게 조정하고 영문 소제목을 축소했습니다.\nassets/images/xauto_exploded.gif 파일을 넣으면 조립 GIF가 자동 우선 표시됩니다.">
+    <div class="split-tight">
+      <div>
+        <div class="eyebrow xs slow-in sd1">NEXT GENERATION DRIVETRAIN</div>
+        <img src="assets/images/xauto_logo.png" alt="X AUTO Logo" class="slow-in sd2" style="max-width:92%;max-height:13vh;object-fit:contain;margin:1vh 0 2.2vh;">
+        <h2 class="slide-title slow-in sd2" style="font-size:clamp(30px,3.3vw,56px);">주행 속도에 맞춰<br><span class="accent-text">기어를 최적화하다</span></h2>
+      </div>
+      <div class="open-visual slow-in sd3">
+        <img id="xautoExplodedImg" src="assets/images/xauto_exploded.jpg" alt="X AUTO 3D Exploded View" class="seamless-dark-blend">
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: Speed Auto-Shift (1s Delay, Smooth 1km/h, Slow & Fast Replay Buttons) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="속도별 자동 변속 (느린/빠른 시연)"
+    data-notes="슬라이드 진입 후 1초 뒤 기본(느린 주행)이 1km/h 단위로 매끄럽게 올라갔다 내려옵니다.\n하단 '빠른 주행 시연' 버튼을 누르면 급가속 시 즉각 변속되는 체감을 보여줄 수 있습니다.">
+    <div>
+      <div class="eyebrow auto-in d1">AUTO MODE (A)</div>
+      <h2 class="slide-title auto-in d2">속도가 오르면 변속, 멈추면 <span class="accent-text">1단 복귀</span></h2>
+      <div class="sim-layout auto-in d3">
+        <div class="gauge-wrap">
+          <svg class="gauge-svg" viewBox="0 0 260 200">
+            <path class="gauge-track" d="M 32 170 A 108 108 0 1 1 228 170" />
+            <path class="gauge-fill" id="gaugeFillPath" d="M 32 170 A 108 108 0 1 1 228 170" stroke-dasharray="435" stroke-dashoffset="435" />
+          </svg>
+          <div class="gauge-readout">
+            <div class="gauge-speed-val" id="simSpeedVal">0</div>
+            <div class="gauge-unit">km/h</div>
+          </div>
+        </div>
+        <div class="gear-live-panel">
+          <div class="gear-big-row">
+            <span class="gear-big-label">AUTO GEAR</span>
+            <span class="gear-big-num" id="simGearNum">1단</span>
+          </div>
+          <div class="gear-stair-strip" id="gearStrip">
+            <div class="gear-chip active" data-g="1"><div class="gc-num">1단</div><div class="gc-rng">1~6km</div></div>
+            <div class="gear-chip" data-g="2"><div class="gc-num">2단</div><div class="gc-rng">6~10km</div></div>
+            <div class="gear-chip" data-g="3"><div class="gc-num">3단</div><div class="gc-rng">10~14km</div></div>
+            <div class="gear-chip" data-g="4"><div class="gc-num">4단</div><div class="gc-rng">14~18km</div></div>
+            <div class="gear-chip" data-g="5"><div class="gc-num">5단</div><div class="gc-rng">18~21km</div></div>
+            <div class="gear-chip" data-g="6"><div class="gc-num">6단</div><div class="gc-rng">21km+</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="replay-bar">
+      <button type="button" class="replay-pill active-mode" id="btnSpeedSlow">↺ 느린 주행 (기본)</button>
+      <button type="button" class="replay-pill" id="btnSpeedFast">⚡ 빠른 주행 시연</button>
+    </div>
+  </section>
+
+  <!-- S7: Uphill Comparison (Delayed & Slower 1-Shot Each) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="오르막 비교 (물리 vs 자동 · 천천히)"
+    data-notes="슬라이드 진입 후 1.1초 텀을 두고 기존 물리 변속기(5.2초) → X AUTO(4.2초) 순으로 여유롭게 재생됩니다.">
+    <div>
+      <div class="eyebrow auto-in d1">WHY X AUTO</div>
+      <h2 class="slide-title auto-in d2">오르막에서 드러나는 <span class="accent-text">결정적 차이</span></h2>
+      <div class="illus-compare auto-in d3">
+        <div class="illus-col">
+          <svg class="illus-svg" viewBox="0 0 360 200">
+            <path d="M 12 172 L 348 38" stroke="var(--divider)" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+            <path d="M 12 176 L 348 42 L 348 192 L 12 192 Z" fill="var(--danger-soft)"/>
+            <circle cx="152" cy="110" r="24" fill="none" stroke="var(--danger)" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="152" y="74" text-anchor="middle" fill="var(--danger)" font-size="13" font-weight="800" font-family="Paperozi">변속 실패 · 체인 튐</text>
+            <g class="bike-manual-anim" id="bikeManualAnim">
+              <g transform="translate(18, 128) rotate(-21.8)">
+                <circle cx="14" cy="24" r="11" fill="none" stroke="var(--danger)" stroke-width="3.2"/>
+                <circle cx="58" cy="24" r="11" fill="none" stroke="var(--danger)" stroke-width="3.2"/>
+                <path d="M 14 24 L 34 22 L 52 8 L 58 24 M 34 22 L 26 7 L 50 7" stroke="var(--danger)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 33 17 L 48 10" stroke="var(--danger)" stroke-width="5.5" stroke-linecap="round"/>
+                <line x1="21" y1="6" x2="31" y2="6" stroke="var(--danger)" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 52 8 L 49 1 L 56 0" stroke="var(--danger)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+          <div class="illus-title" style="color:var(--danger);">기존 물리 변속기</div>
+          <div class="illus-desc">오르막 부하 시 변속 안 됨 · 체인 이탈 · 반복 세팅 필요</div>
+        </div>
+        <div class="illus-col">
+          <svg class="illus-svg" viewBox="0 0 360 200">
+            <path d="M 12 172 L 348 38" stroke="var(--accent)" stroke-width="4" fill="none"/>
+            <path d="M 12 176 L 348 42 L 348 192 L 12 192 Z" fill="var(--accent-soft)"/>
+            <text x="180" y="74" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="800" font-family="Paperozi">자동 변속</text>
+            <g class="bike-auto-anim" id="bikeAutoAnim">
+              <g transform="translate(18, 128) rotate(-21.8)">
+                <circle cx="14" cy="24" r="11" fill="none" stroke="var(--accent)" stroke-width="3.4"/>
+                <circle cx="58" cy="24" r="11" fill="none" stroke="var(--accent)" stroke-width="3.4"/>
+                <path d="M 14 24 L 34 22 L 52 8 L 58 24 M 34 22 L 26 7 L 50 7" stroke="var(--accent)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 33 17 L 48 10" stroke="var(--accent)" stroke-width="5.8" stroke-linecap="round"/>
+                <line x1="21" y1="6" x2="31" y2="6" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M 52 8 L 49 1 L 56 0" stroke="var(--accent)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+          <div class="illus-title accent-text">X AUTO 자동 변속</div>
+          <div class="illus-desc">페달에 힘이 실려도 튀지 않는 변속 · 변속 트러블 근본 해결</div>
+        </div>
+      </div>
+    </div>
+    <div class="replay-bar">
+      <button type="button" class="replay-pill" id="btnReplayClimb">↺ 오르막 비교 다시 재생 (R)</button>
+    </div>
+  </section>
+
+  <!-- S8: LCD ① (Auto Slow Glide Left + Headline) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="LCD 컬러 계기판 (자동 슬로우)"
+    data-notes="자동으로 계기판이 중앙에 등장한 뒤 천천히 좌측으로 이동하며 '한눈에 읽히는 컬러 계기판' 카피가 느린 템포로 페이드인됩니다.">
+    <div class="lcd-glide-stage">
+      <div class="lcd-glide-img">
+        <img src="assets/images/xauto_display_main.png" alt="X AUTO Color Display" class="seamless-photo" style="max-height:62vh;">
+      </div>
+      <div class="lcd-glide-copy">
+        <div class="eyebrow">INTUITIVE DISPLAY</div>
+        <h2 class="slide-title">한눈에 읽히는<br><span class="accent-text">컬러 계기판</span></h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: LCD ② (3D PAS Folder Stack + USB-C Only, No AUTO/MANUAL) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="LCD 상세 (PAS 5단계 · USB-C)"
+    data-notes="새롭게 개편된 PAS 5단계(ECO~TURBO) 입체 폴더와 USB Type-C 충전 기능만 깔끔하게 소개합니다.">
+    <div class="lcd-detail-layout">
+      <div class="pas-folder-stage auto-in d1">
+        <div class="pas-folder" data-p="0"><span class="pas-folder-tab">ECO</span><img src="assets/images/xauto_display_main.png" alt="ECO"></div>
+        <div class="pas-folder" data-p="1"><span class="pas-folder-tab">TOUR</span><img src="assets/images/xauto_display_main.png" alt="TOUR"></div>
+        <div class="pas-folder" data-p="2"><span class="pas-folder-tab">SPORT</span><img src="assets/images/xauto_display_main.png" alt="SPORT"></div>
+        <div class="pas-folder" data-p="3"><span class="pas-folder-tab">SPORT+</span><img src="assets/images/xauto_display_main.png" alt="SPORT+"></div>
+        <div class="pas-folder" data-p="4"><span class="pas-folder-tab">TURBO</span><img src="assets/images/xauto_display_main.png" alt="TURBO"></div>
+      </div>
+      <div class="auto-in d2">
+        <div class="eyebrow">DISPLAY FEATURES</div>
+        <ul class="lcd-compact-list">
+          <li>새롭게 개편된 PAS 5단계<span class="sub" style="font-weight:700;"><span style="color:#10b981;">ECO</span> · <span style="color:#38bdf8;">TOUR</span> · <span style="color:#f59e0b;">SPORT</span> · <span style="color:#f97316;">SPORT+</span> · <span style="color:#ef4444;">TURBO</span></span></li>
+          <li>USB Type-C 충전<span class="sub">계기판 포트로 스마트폰 간편 충전</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: Warranty Center 75%-Width Smash Flash (Pause → Tremble → 5,000 → Pause → Big Tremble → 10,000) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="보증(3천→5천→1만 파괴) 및 정기정비"
+    data-notes="1) 3,000까지 가속 후 잠시 정지 → 바들바들 떨다 5,000(숫자 섬광).\n2) 5,000에서 잠시 정지 → 크게 바들바들 떨다 10,000(대형 숫자 섬광 확정!).\n3) 하단에 등록 안내 및 '매 10,000km마다 점검' 등장.">
+    <div style="text-align:center;">
+      <div class="eyebrow auto-in d1">무상보증 (예정)</div>
+      <div class="warranty-center-wrap">
+        <div class="warranty-line"><span>1년 /</span><span class="w-num-only" id="wNumOnly">0km</span></div>
+        <div class="warranty-sub-stack" id="warrantySubReveal">
+          <p>제품 등록 시 모터·배터리와 동일 기준 적용 예정</p>
+          <p>정기정비(필수) · <strong>매 10,000km마다 점검</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="replay-bar">
+      <button type="button" class="replay-pill" id="btnReplayWarranty">↺ 보증 애니메이션 다시 재생 (R)</button>
+    </div>
+  </section>
+
+  <!-- S11: X AUTO Lineup (Slow Title Center → Top + 4 Models At Once) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="X AUTO 라인업 (4종 동시 등장)" data-max-step="1" data-step="0"
+    data-notes="[2-Step]\n0) 배경 → 'X AUTO 라인업' 느린 템포 페이드인.\n1) 클릭 → 상단 이동 + 4개 모델 한 번에 등장.">
+    <div class="lineup-title-wrap">
+      <div class="eyebrow cinema-in">2027 LINEUP</div>
+      <h2 class="hero-title cinema-in" style="font-size:clamp(40px,5vw,86px);"><span class="accent-text">X AUTO</span> 라인업</h2>
+    </div>
+    <div class="lineup-all-4">
+      <div class="open-bike"><img src="assets/images/xauto_pro_auto.png" alt="프로 오토"><div class="bike-name">프로 오토</div><div class="bike-meta">20″ · 미쉐린 카본 벨트</div></div>
+      <div class="open-bike"><img src="assets/images/xauto_pro_mini_auto.png" alt="프로 미니 오토"><div class="bike-name">프로 미니 오토</div><div class="bike-meta">16″ · 미쉐린 카본 벨트</div></div>
+      <div class="open-bike"><img src="assets/images/xauto_city_auto.png" alt="시티 오토"><div class="bike-name">시티 오토</div><div class="bike-meta">20″ · KMC 체인</div></div>
+      <div class="open-bike"><img src="assets/images/xauto_tour_auto.png" alt="투어 오토"><div class="bike-name">투어 오토</div><div class="bike-meta">20″ · KMC 체인</div></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: 2027 업그레이드 ==================== -->
+
+  <!-- S12: Video 3 -->
+  <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="[영상 ③] 2027 업그레이드 라인업 영상"
+    data-notes="[영상 ③] MAX 시리즈 및 자토바이 업그레이드 소개 영상 (20~30초).">
+    <div class="video-stage" data-video-src="assets/videos/section3_lineup.mp4">
+      <video playsinline preload="metadata"></video>
+      <div class="video-fallback">
+        <div class="play-badge">▶</div>
+        <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 03 · VIDEO ③ (20~30초)</div>
+        <h2>2027 업그레이드 라인업 영상</h2>
+        <p>MAX 시리즈와 자토바이의 업그레이드를 소개하는 영상 슬롯입니다.</p>
+        <div class="video-path-chip">assets/videos/section3_lineup.mp4</div>
+      </div>
+      <div class="video-controls-bar">
+        <button type="button" class="js-play-toggle">▶ 재생 / 일시정지</button>
+        <button type="button" class="js-restart" style="background:rgba(255,255,255,0.16);color:#fff;">↺ 처음부터</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S13: EXA FORM A5 (Strictly Shifted Left, Zero Text Overlap) -->
+  <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="EXA FORM A5 리어 에어샥"
+    data-notes="에어샥 피사체를 좌측으로 배치해 우측 문구와 겹치지 않게 정리했습니다.">
+    <div class="studio-fullbleed">
+      <img src="assets/images/exa_form_a5.png" alt="EXA FORM A5" class="bg-shift-left">
+      <div class="studio-overlay right-grad">
+        <div class="eyebrow auto-in d1" style="color:#38bdf8;">2027 MAX UPGRADE</div>
+        <h2 class="hero-title auto-in d2" style="color:#ffffff;font-size:clamp(40px,5vw,88px);">EXA FORM A5<br><span style="color:#38bdf8;">리어 에어샥</span></h2>
+        <p class="auto-in d3" style="font-size:clamp(19px,1.8vw,30px);color:#cbd5e1;margin-top:2vh;line-height:1.5;">코일에서 에어 서스펜션으로,<br>한 단계 더 부드러워진 승차감</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- S14: MAX Series (Slow Title → 4 Appear → Very Slow 4 Tremble→6 → New 2 Appear) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="MAX 시리즈 4 → 6 (3-Step)" data-max-step="2" data-step="0"
+    data-notes="[3-Step 연출]\n0) 배경 → 'MAX 시리즈, 4종으로 완성되다' 느린 페이드인.\n1) 클릭 → 상단 이동 + 기존 4종.\n2) 클릭 → 4가 천천히 길게 떨다가 6으로 변경된 후 신규 2종이 느긋하게 등장.">
+    <div class="lineup-title-wrap">
+      <div class="eyebrow cinema-in">2027 MAX SERIES</div>
+      <h2 class="slide-title cinema-in">MAX 시리즈, <span class="max-num-box" id="maxNumBox">4</span>종으로 완성되다</h2>
+      <div class="max-sub-after">
+        <p class="slide-sub" style="margin-top:1vh;">키가 작은 여성분도 부담 없이 타고 내리는 <strong class="accent-text">미니 라인업</strong> 합류</p>
+      </div>
+    </div>
+    <div class="max-stage-body">
+      <div class="max-existing-4">
+        <div class="open-bike"><img src="assets/images/max_pro.png" alt="프로 맥스"><div class="bike-name">프로 맥스</div><div class="bike-meta">20″</div></div>
+        <div class="open-bike"><img src="assets/images/max_pro_mini.png" alt="프로 미니 맥스"><div class="bike-name">프로 미니 맥스</div><div class="bike-meta">16″</div></div>
+        <div class="open-bike"><img src="assets/images/max_city.png" alt="시티 맥스"><div class="bike-name">시티 맥스</div><div class="bike-meta">20″</div></div>
+        <div class="open-bike"><img src="assets/images/max_tour.png" alt="투어 맥스"><div class="bike-name">투어 맥스</div><div class="bike-meta">20″</div></div>
+      </div>
+      <div class="max-new-2">
+        <div class="max-new-pair">
+          <div class="open-bike"><img src="assets/images/max_city_mini.png" alt="시티 미니 맥스"><div class="bike-name" style="font-size:clamp(24px,2.4vw,38px);">시티 미니 맥스</div></div>
+          <div class="open-bike"><img src="assets/images/max_tour_mini.png" alt="투어 미니 맥스"><div class="bike-name" style="font-size:clamp(24px,2.4vw,38px);">투어 미니 맥스</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S15: Tour MAX Integrated Rear Rack (Static Text Only, No Effects) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="투어맥스 일체형 리어랙 변경"
+    data-notes="효과 없이 배경에 텍스트만 표시하는 간결한 안내 슬라이드입니다.">
+    <div style="text-align:center;">
+      <h2 class="hero-title" style="font-size:clamp(38px,4.8vw,84px);">투어맥스 일체형 리어랙으로 변경</h2>
+    </div>
+  </section>
+
+  <!-- S15b: Urban (Big 15->20Ah ABOVE Image, Large 35% Bikes, Exact Baseline) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="어반(15→20Ah) · 어반 미니 (3-Step)" data-max-step="2" data-step="0"
+    data-notes="[3-Step 연출]\n0) 중앙에 큰 어반 + 상단 '15Ah 기본 장착'.\n1) 클릭 → 20Ah가 강렬한 섬광으로 15Ah를 좌→우 관통!\n2) 클릭 → 어반 좌측 이동 + ', 그리고 하나 더' + 어반 미니 좌→우 슬라이드 등장.">
+    <div style="text-align:center;">
+      <div class="eyebrow auto-in d1">FAT-TIRE SERIES · 자토바이</div>
+      <h2 class="slide-title auto-in d2">엑스트론 어반<span class="urban-more-title">, 그리고 <span class="accent-text">하나 더</span></span></h2>
+    </div>
+    <div class="urban-row-stage">
+      <div class="urban-card-slot u-main">
+        <div class="urban-top-badge">
+          <span class="ah-inline-wrap"><span class="ah-punch-wrap"><span class="ah-old">15Ah</span><span class="ah-new">20Ah</span></span><span>기본 장착</span></span>
+        </div>
+        <div class="urban-img-box"><img src="assets/images/urban.png" alt="엑스트론 어반"></div>
+        <div class="urban-meta-fixed">
+          <div class="bike-name" style="font-size:clamp(24px,2.3vw,38px);">엑스트론 어반</div>
+        </div>
+      </div>
+      <div class="urban-card-slot u-mini">
+        <div class="urban-top-badge" style="color:var(--accent);">28.5Ah 장착 가능</div>
+        <div class="urban-img-box"><img src="assets/images/urban_mini.png" alt="엑스트론 어반 미니"></div>
+        <div class="urban-meta-fixed">
+          <div class="bike-name accent-text" style="font-size:clamp(24px,2.3vw,38px);">엑스트론 어반 미니</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S16: Mega Battery (Shifted Right ~30%, Zero Overlap with Left Copy) -->
+  <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="48V 28.5Ah 메가배터리"
+    data-notes="배터리를 우측으로 이동해 좌측 텍스트와 겹치지 않도록 배치했습니다.">
+    <div class="studio-fullbleed">
+      <img src="assets/images/mega_battery.png" alt="48V 28.5Ah Mega Battery" class="bg-shift-right">
+      <div class="studio-overlay left-grad">
+        <div class="eyebrow auto-in d1" style="color:#38bdf8;">BATTERY OPTION</div>
+        <h2 class="hero-title auto-in d2" style="color:#ffffff;font-size:clamp(42px,5.2vw,92px);">48V <span style="color:#38bdf8;">28.5Ah</span></h2>
+        <p class="auto-in d3" style="font-size:clamp(19px,1.8vw,30px);color:#cbd5e1;margin-top:2vh;line-height:1.5;">
+          20Ah 대비 <strong style="color:#ffffff;font-size:1.18em;">+42.5%</strong> 대용량 메가배터리<br>X AUTO · MAX · 어반 미니 선택 장착 출고
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- S17: PRO S (SORA → Slow CUES + Glossy Halo + Delayed Footnote) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="PRO S · 시마노 CUES 9단 전환" data-max-step="1" data-step="0"
+    data-notes="[2-Step]\n0) 소라 9단이 먼저 중앙에 등장.\n1) 클릭 → 소라가 좌측으로 천천히 이동하며 우측에 은은한 후광의 시마노 큐스 9단 등장, 그 뒤 재고 소진 안내 문구 페이드인.">
+    <div style="text-align:center;">
+      <div class="eyebrow slow-in sd1">PRO S</div>
+      <h2 class="slide-title slow-in sd1">시마노 <span class="accent-text">CUES 9단</span>으로 전환</h2>
+    </div>
+    <div class="cues-stage">
+      <div class="cues-item sora">
+        <img src="assets/images/shimano_sora.png" alt="SHIMANO SORA 9단" style="height:31vh;object-fit:contain;filter:var(--hero-drop);">
+        <div class="bike-name">SHIMANO SORA 9단</div>
+      </div>
+      <div class="cues-arrow">→</div>
+      <div class="cues-item cues">
+        <div class="cues-halo-wrap">
+          <img src="assets/images/shimano_cues.png" alt="SHIMANO CUES 9단" style="height:35vh;object-fit:contain;">
+        </div>
+        <div class="bike-name accent-text">SHIMANO CUES 9단</div>
+      </div>
+    </div>
+    <p class="cues-footnote">소라 9단 재고 소진 시 순차 전환</p>
+  </section>
+
+  <!-- S18: Bridge to Section 4 (Slow Background → Text) -->
+  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="전환: 판매 이후, AS는 어떨까요?"
+    data-notes="배경 등장 후 느린 템포로 텍스트가 페이드인됩니다.">
+    <div style="text-align:center;">
+      <h2 class="hero-title cinema-in" style="font-size:clamp(40px,5.2vw,90px);">판매 이후, <span class="accent-text">AS는 어떨까요?</span></h2>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: 제니(AS) · 파트너십 · 추첨 ==================== -->
+
+  <!-- S19: Video 4 -->
+  <section class="slide full-bleed" data-section="04 · 제니 & 파트너십" data-title="[영상 ④] 엑스트론 가이드 영상"
+    data-notes="[영상 ④] 엑스트론 가이드(AS) 소개 영상 (20~30초).">
+    <div class="video-stage" data-video-src="assets/videos/section4_guide.mp4">
+      <video playsinline preload="metadata"></video>
+      <div class="video-fallback">
+        <div class="play-badge">▶</div>
+        <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 04 · VIDEO ④ (20~30초)</div>
+        <h2>엑스트론 온라인 진단 가이드 영상</h2>
+        <p>매장에서 고객과 함께 답을 찾는 가이드 소개 영상 슬롯입니다.</p>
+        <div class="video-path-chip">assets/videos/section4_guide.mp4</div>
+      </div>
+      <div class="video-controls-bar">
+        <button type="button" class="js-play-toggle">▶ 재생 / 일시정지</button>
+        <button type="button" class="js-restart" style="background:rgba(255,255,255,0.16);color:#fff;">↺ 처음부터</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S20: Xenie Genie Smoke + White Logo (10% Slower) -->
+  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="제니(Xenie) 소개 (연기 + 화이트 로고)"
+    data-notes="블루/그린 연기 효과가 먼저 피어오르고, 10% 더 느긋하게 '스무고개로 찾는 AS 해답' → 화이트 제니 로고가 등장합니다.">
+    <div class="smoke-layer">
+      <div class="smoke-puff smoke-1"></div>
+      <div class="smoke-puff smoke-2"></div>
+      <div class="smoke-puff smoke-3"></div>
+    </div>
+    <div class="xenie-smoke-stage">
+      <h2 class="hero-title slow-in sd2" style="font-size:clamp(36px,4.4vw,76px);transition-delay:1.35s;">스무고개로 찾는 <span class="accent-text">AS 해답</span></h2>
+      <img src="assets/images/xenie_logo_white.png" alt="Xenie Logo" class="xenie-brand-img slow-in sd3" style="transition-delay:2.4s;">
+    </div>
+  </section>
+
+  <!-- S21: Xenie Portrait Mobile Interactive Demo Centered (5 Real Crisp Screens incl. Guide!) -->
+  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="제니 모바일 시연 (5-Step 실화면)" data-max-step="4" data-step="0"
+    data-notes="[5-Step 모바일 실화면 중앙 시연]\n0) 제니 시작 → 1) 전원 켜짐 질문 → 2) 배터리 체결 질문 → 3) 1차 진단 결과 → 4) 최종 상세 매뉴얼(2D 일러스트!).">
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;">
+      <div class="phone-frame solo-center auto-in d1">
+        <div class="phone-screen-wrap">
+          <img src="assets/images/xenie_mob_1.png" alt="제니 시작 화면" class="phone-screen-img active-scr" data-scr="0">
+          <img src="assets/images/xenie_mob_2.png" alt="제니 1단계 질문" class="phone-screen-img" data-scr="1">
+          <img src="assets/images/xenie_mob_3_no.png" alt="제니 2단계 질문" class="phone-screen-img" data-scr="2">
+          <img src="assets/images/xenie_mob_4_result.png" alt="제니 진단 결과" class="phone-screen-img" data-scr="3">
+          <img src="assets/images/xenie_mob_5_guide.png" alt="최종 매뉴얼 화면" class="phone-screen-img" data-scr="4">
+        </div>
+      </div>
+      <div class="phone-step-dots" id="phoneDots">
+        <span class="phone-dot on"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S22: Xenie 4 Features Dedicated Text Slide -->
+  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="제니 4대 기능 안내"
+    data-notes="제니에 포함된 4가지 핵심 기능을 텍스트 전용 페이지로 깔끔하게 안내합니다.">
+    <div>
+      <div style="text-align:center;">
+        <div class="eyebrow auto-in d1">XTRON ONLINE GUIDE · XENIE</div>
+        <h2 class="slide-title auto-in d2">클릭 몇 번으로 찾는 <span class="accent-text">정확한 정비 해답</span></h2>
+      </div>
+      <div class="features-4-grid">
+        <div class="feat-item auto-in d2"><h3>01 · 스무고개 자가진단</h3><p>증상을 선택해 원인과 해결 가이드로 즉시 연결</p></div>
+        <div class="feat-item auto-in d3"><h3>02 · 부품별 가이드</h3><p>자전거 위치에 따른 자주 묻는 증상과 점검법</p></div>
+        <div class="feat-item auto-in d4"><h3>03 · 빠른 답변 (FAQ)</h3><p>현장에서 가장 빈번한 문의와 링크 공유 지원</p></div>
+        <div class="feat-item auto-in d5"><h3>04 · 통합 매뉴얼 검색</h3><p>키워드 하나로 사진·순서도·정비 영상 즉시 검색</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S23: Bridge ① (Xenie → Partnership, Slow) -->
+  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="전환: 함께 성장할 파트너십"
+    data-notes="배경 후 느린 템포로 텍스트가 페이드인됩니다.">
+    <div style="text-align:center;">
+      <h2 class="hero-title cinema-in" style="font-size:clamp(38px,4.8vw,84px);">2027년,<br><span class="accent-text">함께 성장할 파트너십</span></h2>
+    </div>
+  </section>
+
+  <!-- S23: Partnership ① — Table Format (1,000 vs Bigger 2,000) -->
+  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="2027 파트너십 ① (선결제 혜택 표)"
+    data-notes="표 형식으로 1,000만 원과 2,000만 원을 한눈에 대비합니다.\n2,000만 원 선결제 시 '5% 추가 예치금 지급'과 '+100만 원'을 가장 크게 강조하세요.">
+    <div>
+      <div class="eyebrow auto-in d1">2027 DEALER PARTNERSHIP</div>
+      <h2 class="slide-title auto-in d2">선결제 금액별 혜택</h2>
+      <table class="partner-table cinema-in">
+        <thead>
+          <tr>
+            <th style="width:20%;"></th>
+            <th class="col-1k">1,000만 원 선결제</th>
+            <th class="col-2k">2,000만 원 선결제</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-label">공통 혜택</td>
+            <td style="font-size:clamp(18px,1.5vw,24px);font-weight:700;color:var(--text-secondary);">외상거래 · 기한 연장 · 우선 주문</td>
+            <td style="font-size:clamp(18px,1.5vw,24px);font-weight:700;background:var(--accent-soft);">외상거래 · 기한 연장 · 우선 주문</td>
+          </tr>
+          <tr>
+            <td class="row-label">추가 혜택</td>
+            <td></td>
+            <td class="val-2k">
+              <div class="bonus-top-pill">5% 추가 예치금 지급</div>
+              <div class="bonus-mega">+100만 원</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- S25: Partnership ② — Common Benefits (Centered) -->
+  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="2027 파트너십 ② (공통 혜택)"
+    data-notes="공통 혜택 전용 텍스트 페이지입니다.">
+    <div style="text-align:center;">
+      <div class="eyebrow auto-in d1">2027 DEALER PARTNERSHIP</div>
+      <h2 class="slide-title auto-in d2">공통 혜택</h2>
+      <ul class="partner-common-list">
+        <li class="auto-in d2"><h3>외상거래</h3><p>승인 한도 내에서 유연하게 이용 가능</p></li>
+        <li class="auto-in d3"><h3>외상기한 증가</h3><p>여신 거래 대금 결제일을 4월 5일까지 연장</p></li>
+        <li class="auto-in d4"><h3>신제품 우선 주문</h3><p>2027 신제품 우선 주문 가능</p></li>
+        <li class="auto-in d5"><h3>신청 기간</h3><p>2027년 1월 1일 ~ 10일 · 담당 영업 관리자로 신청</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- S26: Ending Thank You (Centered, No Bike Image) -->
+  <section class="slide" data-section="04 · 피날레" data-title="10년 감사 · FUTURE RIDE"
+    data-notes="본편 마무리 감사 인사.">
+    <div class="center-stack">
+      <div class="eyebrow cinema-in">10th ANNIVERSARY</div>
+      <h1 class="hero-title cinema-in" style="font-size:clamp(48px,6.4vw,112px);">2027 <span class="glossy-future">FUTURE RIDE</span></h1>
+      <p class="slide-sub cinema-in" style="font-size:clamp(22px,2.2vw,36px);font-weight:600;margin-top:2vh;">지난 10년, 감사합니다.</p>
+    </div>
+  </section>
+
+  <!-- S27: Bridge ② (Raffle Cushion Ment, Slow) -->
+  <section class="slide" data-section="경품 추첨" data-title="전환: 2027년 격려 이벤트 안내"
+    data-notes="배경 후 느린 템포로 텍스트가 페이드인됩니다.">
+    <div style="text-align:center;">
+      <h2 class="hero-title cinema-in" style="font-size:clamp(34px,4.2vw,72px);line-height:1.3;">
+        2027년의 힘찬 출발을 응원하며,<br><span class="accent-text">작은 이벤트를 준비했습니다</span>
+      </h2>
+    </div>
+  </section>
+
+  <!-- ==================== 경품 추첨 × 3 (블루 / 그린 / 골드+금빛 섬광) ==================== -->
+
+  <section class="slide raffle-slide raffle-blue" data-section="경품 추첨" data-title="[추첨 ①] Qualisports 블루" data-max-step="2" data-step="0"
+    data-notes="[경품 추첨 ① — Qualisports 블루]\n0) ? 상자 → 1) 떨림 → 2) 축하드립니다! + 폭죽">
+    <div class="raffle-stage">
+      <div class="mystery-box-wrap"><div class="mystery-box">?</div></div>
+      <div class="raffle-win">
+        <h1 class="hero-title accent-text">축하드립니다!</h1>
+        <p class="slide-sub">2027년 힘찬 출발을 응원합니다</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide raffle-slide raffle-green" data-section="경품 추첨" data-title="[추첨 ②] Qualisports 그린" data-max-step="2" data-step="0"
+    data-notes="[경품 추첨 ② — Qualisports 그린]\n0) ? 상자 → 1) 떨림 → 2) 축하드립니다! + 중간 규모 폭죽">
+    <div class="raffle-stage">
+      <div class="mystery-box-wrap"><div class="mystery-box">?</div></div>
+      <div class="raffle-win">
+        <h1 class="hero-title" style="color:var(--quali-green);">축하드립니다!</h1>
+        <p class="slide-sub">2027년 더 큰 성장을 함께하겠습니다</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide raffle-slide raffle-gold" data-section="경품 추첨" data-title="[추첨 ③] 골드 (최대 상품)" data-max-step="2" data-step="0"
+    data-notes="[경품 추첨 ③ — 골드 + 금빛 섬광]\n0) 금빛 섬광 상자 → 1) 강렬한 떨림 → 2) 금빛 섬광 폭발 + 최대 규모 폭죽!">
+    <div class="gold-flash-overlay"></div>
+    <div class="raffle-stage">
+      <div class="mystery-box-wrap"><div class="mystery-box">?</div></div>
+      <div class="raffle-win">
+        <h1 class="hero-title gold-text" style="font-size:clamp(56px,7vw,126px);filter:drop-shadow(0 0 32px rgba(251,191,36,0.45));">축하드립니다!</h1>
+        <p class="slide-sub" style="font-size:clamp(22px,2.2vw,36px);">2027년 최고의 한 해를 응원합니다</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 안내: 2D 동선 식사 · 시승 위치 · 합본 ==================== -->
+
+  <!-- S30: Animated 2D Dining Floorplan -->
+  <section class="slide" data-section="행사 안내" data-title="점심 식사 안내 (2D 동선 애니메이션)"
+    data-notes="도면을 바탕으로 간결한 2D 평면도와 점선 동선 애니메이션을 제작했습니다.\nFR홀 및 메인 무대 뒤편 복도 건너편 별도 식사 공간 이용 안내.">
+    <div style="text-align:center;">
+      <div class="eyebrow auto-in d1">LUNCH GUIDE · 12:00 ~ 13:30</div>
+      <h2 class="slide-title auto-in d2">점심 식사 안내</h2>
+    </div>
+    <div class="single-map-wrap auto-in d3">
+      <svg class="floorplan-svg" viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left: Buffet Zone -->
+        <rect x="30" y="30" width="210" height="310" rx="18" fill="rgba(251,191,36,0.22)" stroke="#f59e0b" stroke-width="3"/>
+        <text x="135" y="192" text-anchor="middle" fill="#f59e0b" font-size="30" font-weight="900" font-family="Paperozi">뷔페</text>
+        <!-- Hallway -->
+        <rect x="260" y="30" width="120" height="370" rx="12" fill="rgba(148,163,184,0.10)"/>
+        <text x="320" y="210" text-anchor="middle" fill="var(--text-muted)" font-size="16" font-weight="700" font-family="Paperozi">이동 통로</text>
+        <!-- Right Top: Exhibition -->
+        <rect x="410" y="30" width="440" height="58" rx="12" fill="rgba(116,204,71,0.22)" stroke="#74cc47" stroke-width="2.5"/>
+        <text x="630" y="66" text-anchor="middle" fill="var(--quali-green)" font-size="19" font-weight="800" font-family="Paperozi">전시 공간</text>
+        <!-- FR Hall Seats -->
+        <rect x="410" y="102" width="440" height="72" rx="14" fill="rgba(56,189,248,0.18)" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="630" y="145" text-anchor="middle" fill="var(--text-primary)" font-size="22" font-weight="800" font-family="Paperozi">FR홀 식사 좌석</text>
+        <rect x="410" y="186" width="440" height="62" rx="14" fill="rgba(56,189,248,0.18)" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="630" y="224" text-anchor="middle" fill="var(--text-primary)" font-size="20" font-weight="800" font-family="Paperozi">FR홀 식사 좌석</text>
+        <!-- Main Stage -->
+        <rect x="520" y="264" width="220" height="46" rx="10" fill="rgba(249,115,22,0.24)" stroke="#f97316" stroke-width="2.5"/>
+        <text x="630" y="294" text-anchor="middle" fill="#fb923c" font-size="19" font-weight="800" font-family="Paperozi">메인 무대</text>
+        <!-- Separate Dining Area -->
+        <rect x="410" y="334" width="440" height="66" rx="14" fill="rgba(56,189,248,0.14)" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <text x="630" y="374" text-anchor="middle" fill="var(--text-primary)" font-size="21" font-weight="800" font-family="Paperozi">별도 식사 공간 (복도 건너편)</text>
+        <!-- Animated Flow Paths -->
+        <path class="flow-dash" d="M 520 287 L 320 287 L 320 140 L 246 140" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+        <path class="flow-dash" d="M 246 215 L 404 215" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+        <path class="flow-dash" d="M 320 287 L 320 368 L 404 368" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <p class="slide-sub" style="margin:0;">뷔페 이용 후 FR홀 좌석 또는 메인 무대 뒤편 복도 건너편 별도 식사 공간으로 이동</p>
+    </div>
+  </section>
+
+  <!-- S31: Test Ride Location Only -->
+  <section class="slide" data-section="행사 안내" data-title="시승체험식 위치 안내"
+    data-notes="13:30부터 평촌미관광장 농구장 맞은편 (마벨리에에서 도보 약 3분).">
+    <div style="text-align:center;">
+      <div class="eyebrow auto-in d1">TEST RIDE · 13:30 부터</div>
+      <h2 class="slide-title auto-in d2">시승체험식 위치 안내</h2>
+    </div>
+    <div class="single-map-wrap auto-in d3">
+      <img src="assets/images/map_testride.png" alt="시승 집결지 약도">
+      <p class="slide-sub" style="margin:0;">평촌미관광장 농구장 맞은편 (마벨리에에서 도보 약 3분)</p>
+    </div>
+  </section>
+
+  <!-- S32: Combined Venue Display -->
+  <section class="slide" data-section="행사 안내" data-title="식사 · 시승 위치 합본 (상시 표시용)"
+    data-notes="행사 종료 후 스크린에 상시 띄워두는 합본 안내 화면입니다.">
+    <div>
+      <div class="eyebrow auto-in d1">EVENT GUIDE</div>
+      <h2 class="slide-title auto-in d2">점심 식사 및 시승체험식 위치 안내</h2>
+      <div class="dual-map-grid auto-in d3">
+        <div class="dual-map-col">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span class="bike-name">점심 식사</span>
+            <span class="bike-name accent-text">12:00 ~ 13:30</span>
+          </div>
+          <svg viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="30" width="210" height="310" rx="18" fill="rgba(251,191,36,0.22)" stroke="#f59e0b" stroke-width="3"/>
+            <text x="135" y="192" text-anchor="middle" fill="#f59e0b" font-size="34" font-weight="900" font-family="Paperozi">뷔페</text>
+            <rect x="410" y="30" width="440" height="58" rx="12" fill="rgba(116,204,71,0.22)" stroke="#74cc47" stroke-width="2.5"/>
+            <text x="630" y="66" text-anchor="middle" fill="var(--quali-green)" font-size="22" font-weight="800" font-family="Paperozi">전시 공간</text>
+            <rect x="410" y="102" width="440" height="146" rx="14" fill="rgba(56,189,248,0.18)" stroke="var(--accent)" stroke-width="2.5"/>
+            <text x="630" y="183" text-anchor="middle" fill="var(--text-primary)" font-size="26" font-weight="800" font-family="Paperozi">FR홀 식사 좌석</text>
+            <rect x="520" y="264" width="220" height="46" rx="10" fill="rgba(249,115,22,0.24)" stroke="#f97316" stroke-width="2.5"/>
+            <text x="630" y="294" text-anchor="middle" fill="#fb923c" font-size="22" font-weight="800" font-family="Paperozi">메인 무대</text>
+            <rect x="410" y="334" width="440" height="66" rx="14" fill="rgba(56,189,248,0.14)" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="630" y="374" text-anchor="middle" fill="var(--text-primary)" font-size="22" font-weight="800" font-family="Paperozi">별도 식사 공간</text>
+            <path class="flow-dash" d="M 520 287 L 320 287 L 320 140 L 246 140" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+            <path class="flow-dash" d="M 246 215 L 404 215" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <path class="flow-dash" d="M 320 287 L 320 368 L 404 368" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <div class="bike-meta">FR홀 및 메인 무대 뒤편 별도 식사 공간</div>
+        </div>
+        <div class="dual-map-col">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span class="bike-name">시승체험식 위치</span>
+            <span class="bike-name accent-text">13:30 부터</span>
+          </div>
+          <img src="assets/images/map_testride.png" alt="시승 장소 약도">
+          <div class="bike-meta">평촌미관광장 농구장 맞은편 (도보 약 3분)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+`;
+
+(function initKeynote() {
+  const deckEl = document.getElementById('deck');
+  deckEl.innerHTML = SLIDES_HTML;
+
+  const slides = Array.from(deckEl.querySelectorAll('.slide'));
+  const crumbEl = document.getElementById('sectionCrumb');
+  const counterEl = document.getElementById('slideCounter');
+  const progressEl = document.getElementById('progressFill');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesBody = document.getElementById('notesBody');
+  const notesStepInfo = document.getElementById('notesStepInfo');
+  const overviewModal = document.getElementById('overviewModal');
+  const overviewGrid = document.getElementById('overviewGrid');
+  const themeBtn = document.getElementById('btnTheme');
+
+  let currentIdx = 0;
+
+  // Auto-upgrade S5 exploded image to GIF if added
+  const gifProbe = new Image();
+  gifProbe.onload = () => { const imgEl = document.getElementById('xautoExplodedImg'); if (imgEl) imgEl.src = 'assets/images/xauto_exploded.gif'; };
+  gifProbe.src = 'assets/images/xauto_exploded.gif';
+
+  // Videos
+  document.querySelectorAll('.video-stage').forEach(stage => {
+    const src = stage.dataset.videoSrc;
+    const video = stage.querySelector('video');
+    const playBtn = stage.querySelector('.js-play-toggle');
+    const restartBtn = stage.querySelector('.js-restart');
+    video.src = src;
+    video.addEventListener('loadeddata', () => stage.classList.add('has-video'));
+    video.addEventListener('error', () => stage.classList.remove('has-video'));
+    playBtn.addEventListener('click', (e) => { e.stopPropagation(); if (video.paused) video.play(); else video.pause(); });
+    restartBtn.addEventListener('click', (e) => { e.stopPropagation(); video.currentTime = 0; video.play(); });
+  });
+
+  // Overview grid
+  slides.forEach((s, i) => {
+    const item = document.createElement('div');
+    item.className = 'overview-item';
+    item.innerHTML = `<div class="ov-num">${String(i + 1).padStart(2, '0')} · ${s.dataset.section || ''}</div><div class="ov-title">${s.dataset.title || ''}</div>`;
+    item.addEventListener('click', () => { goToSlide(i, 0); overviewModal.classList.remove('open'); });
+    overviewGrid.appendChild(item);
+  });
+
+  // ---------- S2: Blue Light-Speed Warp ----------
+  const warpCanvas = document.getElementById('warpIntroCanvas');
+  const warpCtx = warpCanvas ? warpCanvas.getContext('2d') : null;
+  const warpLayoutEl = document.getElementById('warpFinalLayout');
+  let warpAnim = null, warpStart = 0;
+  const warpStars = Array.from({ length: 240 }, (_, i) => ({
+    x: ((Math.sin(i * 12.9898) * 43758.5453) % 1) * 2.2,
+    y: ((Math.cos(i * 78.233) * 43758.5453) % 1) * 2.2,
+    z: (i / 240) * 0.95 + 0.05,
+    sz: 1 + (i % 3) * 0.65
+  }));
+  function resizeWarp() {
+    if (!warpCanvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    warpCanvas.width = Math.floor(window.innerWidth * dpr);
+    warpCanvas.height = Math.floor(window.innerHeight * dpr);
+    if (warpCtx) warpCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeWarp);
+  resizeWarp();
+
+  function renderWarpFrame(now) {
+    if (!warpCtx) return;
+    const t = (now - warpStart) / 1000;
+    const W = window.innerWidth, H = window.innerHeight, cx = W / 2, cy = H / 2;
+    warpCtx.fillStyle = '#040812';
+    warpCtx.fillRect(0, 0, W, H);
+    const local = Math.min(1, t / 3.4);
+    const speed = 0.008 + Math.pow(local, 1.9) * 0.085;
+    for (const st of warpStars) {
+      st.z -= speed;
+      if (st.z <= 0.02) st.z = 1.0;
+      const px = cx + (st.x / st.z) * W * 0.48, py = cy + (st.y / st.z) * H * 0.48;
+      const pz = Math.min(1.0, st.z + speed * 3.2);
+      const ox = cx + (st.x / pz) * W * 0.48, oy = cy + (st.y / pz) * H * 0.48;
+      warpCtx.strokeStyle = 'rgba(56, 189, 248, 0.55)'; warpCtx.lineWidth = st.sz + 0.7;
+      warpCtx.beginPath(); warpCtx.moveTo(ox, oy); warpCtx.lineTo(px, py); warpCtx.stroke();
+      warpCtx.strokeStyle = 'rgba(224, 242, 254, 0.9)'; warpCtx.lineWidth = st.sz * 0.85;
+      warpCtx.beginPath(); warpCtx.moveTo(ox, oy); warpCtx.lineTo(px, py); warpCtx.stroke();
+    }
+    const coreR = 6 + Math.pow(local, 2.1) * Math.max(W, H) * 0.78;
+    const grad = warpCtx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.18, 'rgba(186, 230, 253, 0.85)');
+    grad.addColorStop(0.52, 'rgba(37, 130, 212, 0.42)');
+    grad.addColorStop(1, 'rgba(4, 8, 18, 0)');
+    warpCtx.fillStyle = grad;
+    warpCtx.fillRect(0, 0, W, H);
+    if (t >= 2.2 && warpLayoutEl && !warpLayoutEl.classList.contains('show')) warpLayoutEl.classList.add('show');
+    if (t > 4.2) return;
+    warpAnim = requestAnimationFrame(renderWarpFrame);
+  }
+  function startWarpIntro() { stopWarpIntro(); if (warpLayoutEl) warpLayoutEl.classList.remove('show'); warpStart = performance.now(); warpAnim = requestAnimationFrame(renderWarpFrame); }
+  function stopWarpIntro() { if (warpAnim) { cancelAnimationFrame(warpAnim); warpAnim = null; } }
+  document.getElementById('btnReplayWarp')?.addEventListener('click', (e) => { e.stopPropagation(); startWarpIntro(); });
+
+  // ---------- S6: Smooth 1km/h Speedometer (1s Delay, Slow & Fast Modes) ----------
+  let simRAF = null, simDelayTimer = null, simMode = 'slow', lastGear = 1;
+  function speedToGear(spd) {
+    if (spd < 6) return 1;
+    if (spd < 10) return 2;
+    if (spd < 14) return 3;
+    if (spd < 18) return 4;
+    if (spd < 21) return 5;
+    return 6;
+  }
+  function startSpeedSim(mode = 'slow', delayMs = 950) {
+    stopSpeedSim();
+    simMode = mode;
+    document.getElementById('btnSpeedSlow')?.classList.toggle('active-mode', mode === 'slow');
+    document.getElementById('btnSpeedFast')?.classList.toggle('active-mode', mode === 'fast');
+
+    const speedEl = document.getElementById('simSpeedVal');
+    const gearEl = document.getElementById('simGearNum');
+    const gaugePath = document.getElementById('gaugeFillPath');
+    const chips = Array.from(document.querySelectorAll('#gearStrip .gear-chip'));
+
+    const applyReadout = (val) => {
+      const rounded = Math.round(val);
+      const gear = speedToGear(rounded);
+      if (speedEl) speedEl.textContent = rounded;
+      if (gaugePath) gaugePath.style.strokeDashoffset = String(435 * (1 - Math.min(1, val / 26)));
+      if (gearEl) {
+        gearEl.textContent = `${gear}단`;
+        if (gear !== lastGear) {
+          gearEl.classList.remove('pop'); void gearEl.offsetWidth; gearEl.classList.add('pop');
+          setTimeout(() => gearEl.classList.remove('pop'), 220);
+        }
+      }
+      chips.forEach(c => c.classList.toggle('active', Number(c.dataset.g) === gear));
+      lastGear = gear;
+    };
+
+    lastGear = 1;
+    applyReadout(0);
+
+    simDelayTimer = setTimeout(() => {
+      const upDur = mode === 'fast' ? 2750 : 4100;
+      const holdDur = mode === 'fast' ? 750 : 1000;
+      const downDur = mode === 'fast' ? 2650 : 3950;
+      const total = upDur + holdDur + downDur;
+      const t0 = performance.now();
+      const loop = (now) => {
+        const elap = now - t0;
+        let spd = 0;
+        if (elap < upDur) {
+          const p = elap / upDur;
+          spd = 25 * (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+        } else if (elap < upDur + holdDur) {
+          spd = 25;
+        } else if (elap < total) {
+          const p = (elap - upDur - holdDur) / downDur;
+          spd = 25 * (1 - (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2));
+        } else {
+          applyReadout(0);
+          simRAF = null;
+          return;
+        }
+        applyReadout(spd);
+        simRAF = requestAnimationFrame(loop);
+      };
+      simRAF = requestAnimationFrame(loop);
+    }, delayMs);
+  }
+  function stopSpeedSim() {
+    if (simDelayTimer) { clearTimeout(simDelayTimer); simDelayTimer = null; }
+    if (simRAF) { cancelAnimationFrame(simRAF); simRAF = null; }
+  }
+  document.getElementById('btnSpeedSlow')?.addEventListener('click', (e) => { e.stopPropagation(); startSpeedSim('slow', 150); });
+  document.getElementById('btnSpeedFast')?.addEventListener('click', (e) => { e.stopPropagation(); startSpeedSim('fast', 150); });
+
+  // ---------- S7: Slower Uphill Comparison (1.1s Delay) ----------
+  let climbTimers = [];
+  function startClimbOnce() {
+    stopClimb();
+    const m = document.getElementById('bikeManualAnim');
+    const a = document.getElementById('bikeAutoAnim');
+    if (!m || !a) return;
+    m.classList.remove('run'); a.classList.remove('run');
+    void m.getBoundingClientRect();
+    climbTimers.push(setTimeout(() => m.classList.add('run'), 1100));
+    climbTimers.push(setTimeout(() => a.classList.add('run'), 6500));
+  }
+  function stopClimb() { climbTimers.forEach(clearTimeout); climbTimers = []; }
+  document.getElementById('btnReplayClimb')?.addEventListener('click', (e) => { e.stopPropagation(); startClimbOnce(); });
+
+  // ---------- S10: Warranty Number-Only Smash Flash (Longer Anticipation) ----------
+  let wTimers = [], wRAF = null;
+  function startWarrantySmash() {
+    stopWarrantySmash();
+    const numEl = document.getElementById('wNumOnly');
+    const sub = document.getElementById('warrantySubReveal');
+    if (!numEl) return;
+    if (sub) sub.classList.remove('show');
+    numEl.classList.remove('tremble', 'flash-sm', 'flash-lg');
+    numEl.textContent = '0km';
+
+    wTimers.push(setTimeout(() => {
+      const t0 = performance.now();
+      const dur = 1650;
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = Math.pow(p, 2.25);
+        numEl.textContent = `${Math.round(eased * 3000).toLocaleString()}km`;
+        if (p < 1) wRAF = requestAnimationFrame(tick);
+        else {
+          // 1) Pause clearly at 3,000km
+          wTimers.push(setTimeout(() => { numEl.classList.add('tremble'); }, 800));
+          // 2) Smash to 5,000km with number flash
+          wTimers.push(setTimeout(() => {
+            numEl.classList.remove('tremble');
+            numEl.textContent = '5,000km';
+            void numEl.offsetWidth;
+            numEl.classList.add('flash-sm');
+          }, 2200));
+          // 3) Pause clearly at 5,000km
+          wTimers.push(setTimeout(() => {
+            numEl.classList.remove('flash-sm');
+            numEl.classList.add('tremble');
+          }, 3450));
+          // 4) BIG Smash to 10,000km with bigger flash
+          wTimers.push(setTimeout(() => {
+            numEl.classList.remove('tremble');
+            numEl.textContent = '10,000km';
+            void numEl.offsetWidth;
+            numEl.classList.add('flash-lg');
+          }, 5050));
+          wTimers.push(setTimeout(() => { if (sub) sub.classList.add('show'); }, 6000));
+        }
+      };
+      wRAF = requestAnimationFrame(tick);
+    }, 550));
+  }
+  function stopWarrantySmash() { if (wRAF) { cancelAnimationFrame(wRAF); wRAF = null; } wTimers.forEach(clearTimeout); wTimers = []; }
+  document.getElementById('btnReplayWarranty')?.addEventListener('click', (e) => { e.stopPropagation(); startWarrantySmash(); });
+
+  // ---------- S14: MAX 4 (Slow Tremble) → 6 ----------
+  let maxTimer = null;
+  function updateMaxNum(step) {
+    const box = document.getElementById('maxNumBox');
+    if (!box) return;
+    if (maxTimer) { clearTimeout(maxTimer); maxTimer = null; }
+    box.classList.remove('shaking', 'pop-six');
+    if (step < 2) {
+      box.textContent = '4';
+    } else {
+      box.textContent = '4';
+      box.classList.add('shaking');
+      maxTimer = setTimeout(() => {
+        box.classList.remove('shaking');
+        box.textContent = '6';
+        void box.offsetWidth;
+        box.classList.add('pop-six');
+      }, 1550);
+    }
+  }
+
+  // ---------- Confetti Engine ----------
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const ctx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+  let confettiParticles = [], confettiAnim = null;
+  function resizeCanvas() { if (!confettiCanvas) return; confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function fireConfetti(tier) {
+    if (!ctx) return;
+    const count = tier === 'gold' ? 300 : (tier === 'green' ? 140 : 95);
+    const colors = tier === 'gold' ? ['#fde047','#fbbf24','#ffffff','#f59e0b','#fef08a']
+      : (tier === 'green' ? ['#74cc47','#34d399','#ffffff','#248ab8'] : ['#248ab8','#38bdf8','#ffffff','#74cc47']);
+    confettiParticles = Array.from({ length: count }, () => {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = (tier === 'gold' ? 6.5 : 4) + Math.random() * (tier === 'gold' ? 15 : 9);
+      return {
+        x: window.innerWidth * (tier === 'gold' ? (0.25 + Math.random() * 0.5) : 0.5),
+        y: window.innerHeight * 0.48,
+        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - (tier === 'gold' ? 8 : 5),
+        size: 6 + Math.random() * (tier === 'gold' ? 11 : 7),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 14, life: 1
+      };
+    });
+    if (confettiAnim) cancelAnimationFrame(confettiAnim);
+    const loop = () => {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      let alive = 0;
+      for (const p of confettiParticles) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.27; p.vx *= 0.99; p.rot += p.vrot; p.life -= 0.0075;
+        if (p.life > 0) {
+          alive++; ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65); ctx.restore();
+        }
+      }
+      if (alive > 0) confettiAnim = requestAnimationFrame(loop);
+      else ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    };
+    loop();
+  }
+  function clearConfetti() { if (confettiAnim) cancelAnimationFrame(confettiAnim); if (ctx) ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
+
+  // ---------- Per-Slide Step UI ----------
+  function updateStepEffects(active, step) {
+    // S3 History Scenes
+    const hScenes = active.querySelectorAll('.history-scene');
+    if (hScenes.length) {
+      hScenes.forEach(sc => sc.classList.toggle('show', Number(sc.dataset.hstep) === step));
+    }
+
+    // S14 MAX 4 -> 6
+    if (active.querySelector('#maxNumBox')) updateMaxNum(step);
+
+    // S21 Xenie Mobile Portrait Screens
+    const scrs = active.querySelectorAll('.phone-screen-img');
+    if (scrs.length) {
+      scrs.forEach(img => img.classList.toggle('active-scr', Number(img.dataset.scr) === step));
+      active.querySelectorAll('#phoneDots .phone-dot').forEach((d, i) => d.classList.toggle('on', i === step));
+    }
+
+    // S27-S29 Raffle Confetti
+    if (active.classList.contains('raffle-slide')) {
+      if (step === 2) fireConfetti(active.classList.contains('raffle-gold') ? 'gold' : (active.classList.contains('raffle-green') ? 'green' : 'blue'));
+      else clearConfetti();
+    } else clearConfetti();
+  }
+
+  function pauseAllVideos() { document.querySelectorAll('.video-stage video').forEach(v => { if (!v.paused) v.pause(); }); }
+
+  let prevSlideIdx = -1;
+  function renderState() {
+    const slideChanged = (prevSlideIdx !== currentIdx);
+    prevSlideIdx = currentIdx;
+
+    slides.forEach((s, i) => s.classList.toggle('active', i === currentIdx));
+    const active = slides[currentIdx];
+    const step = parseInt(active.dataset.step || '0', 10);
+    const maxStep = parseInt(active.dataset.maxStep || '0', 10);
+
+    updateStepEffects(active, step);
+
+    if (slideChanged) {
+      if (active.querySelector('#warpIntroCanvas')) startWarpIntro(); else stopWarpIntro();
+      if (active.querySelector('#simSpeedVal')) startSpeedSim('slow', 950); else stopSpeedSim();
+      if (active.querySelector('#bikeManualAnim')) startClimbOnce(); else stopClimb();
+      if (active.querySelector('#wNumOnly')) startWarrantySmash(); else stopWarrantySmash();
+    }
+
+    const isFullBleed = active.classList.contains('full-bleed');
+    document.getElementById('brandBar').style.opacity = isFullBleed ? '0' : '1';
+    crumbEl.textContent = active.dataset.section || '';
+    counterEl.textContent = `${currentIdx + 1} / ${slides.length}` + (maxStep > 0 ? ` (${step + 1}/${maxStep + 1})` : '');
+    progressEl.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
+    notesStepInfo.textContent = `SLIDE ${currentIdx + 1}/${slides.length}` + (maxStep > 0 ? ` · STEP ${step + 1}/${maxStep + 1}` : '');
+    notesBody.textContent = active.dataset.notes || '발표자 노트가 없습니다.';
+    Array.from(overviewGrid.children).forEach((el, i) => el.classList.toggle('current', i === currentIdx));
+
+    if (slideChanged) {
+      pauseAllVideos();
+      const vStage = active.querySelector('.video-stage.has-video');
+      if (vStage) { const vid = vStage.querySelector('video'); vid.currentTime = 0; vid.play().catch(() => {}); }
+    }
+  }
+
+  function goToSlide(idx, step = 0) {
+    currentIdx = Math.max(0, Math.min(slides.length - 1, idx));
+    const target = slides[currentIdx];
+    if (target.dataset.maxStep !== undefined) target.dataset.step = String(step);
+    renderState();
+  }
+  function next() {
+    const active = slides[currentIdx];
+    const step = parseInt(active.dataset.step || '0', 10);
+    const maxStep = parseInt(active.dataset.maxStep || '0', 10);
+    if (step < maxStep) { active.dataset.step = String(step + 1); renderState(); }
+    else if (currentIdx < slides.length - 1) goToSlide(currentIdx + 1, 0);
+  }
+  function prev() {
+    const active = slides[currentIdx];
+    const step = parseInt(active.dataset.step || '0', 10);
+    if (step > 0) { active.dataset.step = String(step - 1); renderState(); }
+    else if (currentIdx > 0) { const p = slides[currentIdx - 1]; goToSlide(currentIdx - 1, parseInt(p.dataset.maxStep || '0', 10)); }
+  }
+  function toggleTheme() {
+    const html = document.documentElement;
+    const nt = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    html.dataset.theme = nt;
+    themeBtn.textContent = nt === 'dark' ? '☀ 밝은 테마 (T)' : '🌙 어두운 테마 (T)';
+  }
+  themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀ 밝은 테마 (T)' : '🌙 어두운 테마 (T)';
+
+  document.getElementById('btnPrev').addEventListener('click', (e) => { e.stopPropagation(); prev(); });
+  document.getElementById('btnNext').addEventListener('click', (e) => { e.stopPropagation(); next(); });
+  themeBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleTheme(); });
+  document.getElementById('btnNotes').addEventListener('click', (e) => { e.stopPropagation(); notesDrawer.classList.toggle('open'); });
+  document.getElementById('btnGrid').addEventListener('click', (e) => { e.stopPropagation(); overviewModal.classList.toggle('open'); });
+  document.getElementById('btnFull').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  });
+  deckEl.addEventListener('click', (e) => { if (!e.target.closest('button') && !e.target.closest('.video-controls-bar')) next(); });
+  window.addEventListener('keydown', (e) => {
+    if (overviewModal.classList.contains('open')) { if (e.key === 'Escape' || e.key.toLowerCase() === 'g') overviewModal.classList.remove('open'); return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') { e.preventDefault(); prev(); }
+    else if (e.key.toLowerCase() === 't') toggleTheme();
+    else if (e.key.toLowerCase() === 'n') notesDrawer.classList.toggle('open');
+    else if (e.key.toLowerCase() === 'g') overviewModal.classList.toggle('open');
+    else if (e.key.toLowerCase() === 'r') {
+      const a = slides[currentIdx];
+      if (a.querySelector('#warpIntroCanvas')) startWarpIntro();
+      else if (a.querySelector('#simSpeedVal')) startSpeedSim(simMode, 150);
+      else if (a.querySelector('#bikeManualAnim')) startClimbOnce();
+      else if (a.querySelector('#wNumOnly')) startWarrantySmash();
+    } else if (e.key.toLowerCase() === 'f') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+  });
+
+  renderState();
+})();
