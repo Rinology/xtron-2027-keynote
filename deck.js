@@ -252,9 +252,9 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S9: LCD ② (3D PAS Folder Stack + USB-C Only, No AUTO/MANUAL) -->
-  <section class="slide" data-section="02 · X AUTO" data-title="LCD 상세 (PAS 5단계 · USB-C)"
-    data-notes="새롭게 개편된 PAS 5단계(ECO~TURBO) 입체 폴더와 USB Type-C 충전 기능만 깔끔하게 소개합니다.">
+  <!-- S9: LCD ② (3D PAS Folder Stack + Click to Reveal USB-C) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="LCD 상세 (PAS 5단계 · USB-C)" data-max-step="1" data-step="0"
+    data-notes="[2-Step]\n0) 새롭게 개편된 PAS 5단계(ECO~TURBO) 입체 폴더와 문구 표시.\n1) 클릭 → USB Type-C 충전 항목 등장.">
     <div class="lcd-detail-layout">
       <div class="pas-folder-stage auto-in d1">
         <div class="pas-folder" data-p="0"><span class="pas-folder-tab">ECO</span><img src="assets/images/xauto_display_main.png" alt="ECO"></div>
@@ -267,21 +267,48 @@ const SLIDES_HTML = `
         <div class="eyebrow">DISPLAY FEATURES</div>
         <ul class="lcd-compact-list">
           <li>새롭게 개편된 PAS 5단계<span class="sub" style="font-weight:700;"><span style="color:#10b981;">ECO</span> · <span style="color:#38bdf8;">TOUR</span> · <span style="color:#f59e0b;">SPORT</span> · <span style="color:#f97316;">SPORT+</span> · <span style="color:#ef4444;">TURBO</span></span></li>
-          <li>USB Type-C 충전<span class="sub">계기판 포트로 스마트폰 간편 충전</span></li>
+          <li class="usb-slow-item">USB Type-C 충전<span class="sub">계기판 포트로 스마트폰 간편 충전</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- S10: Warranty Center 75%-Width Smash Flash (Pause → Tremble → 5,000 → Pause → Big Tremble → 10,000) -->
+  <!-- S10: X AUTO Drivetrain (Carbon Belt | Dedicated Chain) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="카본 벨트 · 자동변속 전용 체인"
+    data-notes="보증 슬라이드 전, X AUTO에 적용되는 두 가지 구동 방식을 좌우로 소개합니다.\n투명 누끼 이미지 경로:\n- 좌측: assets/images/xauto_carbon_belt.png\n- 우측: assets/images/xauto_chain.png">
+    <div class="drive-wrap">
+      <div class="drive-header">
+        <div class="eyebrow auto-in d1">X AUTO DRIVETRAIN</div>
+        <h2 class="slide-title auto-in d2">목적에 맞춘 <span class="accent-text">2가지 구동 방식</span></h2>
+      </div>
+      <div class="drive-grid auto-in d3">
+        <div class="drive-col">
+          <div class="drive-visual">
+            <img src="assets/images/xauto_carbon_belt.png" alt="미쉐린 카본 벨트" onerror="this.style.display='none'">
+          </div>
+          <div class="drive-title">미쉐린 카본 벨트</div>
+          <div class="drive-desc">프로 eCVT · 프로 미니 eCVT<br>저소음 · 기름때 없는 깔끔한 관리</div>
+        </div>
+        <div class="drive-col">
+          <div class="drive-visual">
+            <img src="assets/images/xauto_chain.png" alt="자동변속 전용 체인" onerror="this.style.display='none'">
+          </div>
+          <div class="drive-title">자동변속 전용 체인</div>
+          <div class="drive-desc">시티 eCVT · 투어 eCVT<br>자동 변속 부하에 맞춘 전용 설계</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11: Warranty Center Smash Flash (A안: Giant Number Only -> Glossy + 1년 Below) -->
   <section class="slide" data-section="02 · X AUTO" data-title="보증(3천→5천→1만 파괴) 및 정기정비"
-    data-notes="1) 3,000까지 가속 후 잠시 정지 → 바들바들 떨다 5,000(숫자 섬광).\n2) 5,000에서 잠시 정지 → 크게 바들바들 떨다 10,000(대형 숫자 섬광 확정!).\n3) 하단에 등록 안내 및 '매 10,000km마다 점검' 등장.">
+    data-notes="1) 3,000까지 가속 후 잠시 정지 → 바들바들 떨다 5,000(숫자 섬광).\n2) 5,000에서 잠시 정지 → 크게 바들바들 떨다 10,000(대형 숫자 섬광 → 글로시).\n3) 하단에 '1년 기준' 안내 및 '매 10,000km마다 점검' 등장.">
     <div style="text-align:center;">
       <div class="eyebrow auto-in d1">무상보증 (예정)</div>
       <div class="warranty-center-wrap">
-        <div class="warranty-line"><span>1년 /</span><span class="w-num-only" id="wNumOnly">0km</span></div>
+        <div class="warranty-line"><span class="w-num-only" id="wNumOnly">0km</span></div>
         <div class="warranty-sub-stack" id="warrantySubReveal">
-          <p>제품 등록 시 모터·배터리와 동일 기준 적용 예정</p>
+          <p><strong>1년 기준</strong> · 제품 등록 시 모터·배터리와 동일 기준 적용 예정</p>
           <p>정기정비(필수) · <strong>매 10,000km마다 점검</strong></p>
         </div>
       </div>
@@ -291,24 +318,48 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S11: X AUTO Lineup (Slow Title Center → Top + 4 Models At Once) -->
-  <section class="slide" data-section="02 · X AUTO" data-title="X AUTO 라인업 (4종 동시 등장)" data-max-step="1" data-step="0"
-    data-notes="[2-Step]\n0) 배경 → 'X AUTO 라인업' 느린 템포 페이드인.\n1) 클릭 → 상단 이동 + 4개 모델 한 번에 등장.">
+  <!-- S12: X AUTO Lineup (Slow Title Center → Top + Belt 2 | Chain 2 Split) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="X AUTO 라인업 (벨트 2 · 체인 2 분할)" data-max-step="1" data-step="0"
+    data-notes="[2-Step]\n0) 배경 → 'X AUTO 라인업' 느린 템포 페이드인.\n1) 클릭 → 상단 이동 + 미쉐린 카본 벨트(2종) | 자동변속 전용 체인(2종) 분할 등장.">
     <div class="lineup-title-wrap">
       <div class="eyebrow cinema-in">2027 LINEUP</div>
       <h2 class="hero-title cinema-in" style="font-size:clamp(40px,5vw,86px);"><span class="accent-text">X AUTO</span> 라인업</h2>
     </div>
-    <div class="lineup-all-4">
-      <div class="open-bike"><img src="assets/images/xauto_pro_auto.png" alt="프로 오토"><div class="bike-name">프로 오토</div><div class="bike-meta">20″ · 미쉐린 카본 벨트</div></div>
-      <div class="open-bike"><img src="assets/images/xauto_pro_mini_auto.png" alt="프로 미니 오토"><div class="bike-name">프로 미니 오토</div><div class="bike-meta">16″ · 미쉐린 카본 벨트</div></div>
-      <div class="open-bike"><img src="assets/images/xauto_city_auto.png" alt="시티 오토"><div class="bike-name">시티 오토</div><div class="bike-meta">20″ · KMC 체인</div></div>
-      <div class="open-bike"><img src="assets/images/xauto_tour_auto.png" alt="투어 오토"><div class="bike-name">투어 오토</div><div class="bike-meta">20″ · KMC 체인</div></div>
+    <div class="lineup-split-4">
+      <div class="max-group is-a5">
+        <div class="max-group-head">
+          <span class="max-group-label">미쉐린 카본 벨트</span>
+          <span class="max-group-count">2종</span>
+        </div>
+        <div class="max-group-bikes cols-2">
+          <div class="open-bike"><img src="assets/images/xauto_pro_auto.png" alt="프로 eCVT"><div class="bike-name">프로 eCVT</div><div class="bike-meta">20″</div></div>
+          <div class="open-bike"><img src="assets/images/xauto_pro_mini_auto.png" alt="프로 미니 eCVT"><div class="bike-name">프로 미니 eCVT</div><div class="bike-meta">16″</div></div>
+        </div>
+      </div>
+      <div class="max-group is-tour">
+        <div class="max-group-head">
+          <span class="max-group-label">자동변속 전용 체인</span>
+          <span class="max-group-count">2종</span>
+        </div>
+        <div class="max-group-bikes cols-2">
+          <div class="open-bike"><img src="assets/images/xauto_city_auto.png" alt="시티 eCVT"><div class="bike-name">시티 eCVT</div><div class="bike-meta">20″</div></div>
+          <div class="open-bike"><img src="assets/images/xauto_tour_auto.png" alt="투어 eCVT"><div class="bike-name">투어 eCVT</div><div class="bike-meta">20″</div></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ==================== SECTION 3: 2027 업그레이드 ==================== -->
 
-  <!-- S12: Video 3 -->
+  <!-- S13: Bridge to Section 3 (Cushion Text) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="전환: 기존 라인업의 진화"
+    data-notes="X AUTO 라인업 소개 후, 2027 업그레이드 라인업 영상 재생 전 전환 슬라이드입니다.">
+    <div style="text-align:center;">
+      <h2 class="hero-title cinema-in" style="font-size:clamp(42px,5.4vw,94px);">기존 라인업의 <span class="accent-text">진화</span></h2>
+    </div>
+  </section>
+
+  <!-- S14: Video 3 -->
   <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="[영상 ③] 2027 업그레이드 라인업 영상"
     data-notes="[영상 ③] MAX 시리즈 및 자토바이 업그레이드 소개 영상 (20~30초).">
     <div class="video-stage" data-video-src="assets/videos/section3_lineup.mp4">
@@ -329,7 +380,7 @@ const SLIDES_HTML = `
 
   <!-- S13: EXA FORM A5 (Strictly Shifted Left, Zero Text Overlap) -->
   <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="EXA FORM A5 리어 에어샥"
-    data-notes="에어샥 피사체를 좌측으로 배치해 우측 문구와 겹치지 않게 정리했습니다.">
+    data-notes="에어샥 피사체를 좌측으로 배치해 우측 문구와 겹치지 않게 정리했습니다.\n코일샥에서 에어샥으로 바뀌며 승차감이 한 단계 부드러워진 점을 설명합니다.">
     <div class="studio-fullbleed">
       <img src="assets/images/exa_form_a5.png" alt="EXA FORM A5" class="bg-shift-left">
       <div class="studio-overlay right-grad">
@@ -340,9 +391,36 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S14: MAX Series (Slow Title → 4 Appear → Very Slow 4 Tremble→6 → New 2 Appear) -->
-  <section class="slide" data-section="03 · 2027 업그레이드" data-title="MAX 시리즈 4 → 6 (3-Step)" data-max-step="2" data-step="0"
-    data-notes="[3-Step 연출]\n0) 배경 → 'MAX 시리즈, 4종으로 완성되다' 느린 페이드인.\n1) 클릭 → 상단 이동 + 기존 4종.\n2) 클릭 → 4가 천천히 길게 떨다가 6으로 변경된 후 신규 2종이 느긋하게 등장.">
+  <!-- S14: Tour MAX Integrated Rear Rack (Wide Header + Load Test + Size Contrast) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="투어맥스 일체형 리어랙"
+    data-notes="상단에 '투어맥스 일체형 리어랙'과 하중테스트 완료를 간결하게 배치하고,\n나사 체결 → 일체형 용접의 변경점을 크기 대비로 강조합니다.\n투어맥스 일체형 리어랙 투명 누끼 이미지는 assets/images/integrated_rear_rack.png 경로에 넣으면 심리스로 자동 표시됩니다.">
+    <div class="rack-wrap">
+      <div class="rack-header">
+        <div class="eyebrow auto-in d1">2027 TOUR MAX UPGRADE</div>
+        <h2 class="rack-header-title auto-in d2">투어맥스 <span class="accent-text">일체형 리어랙</span></h2>
+        <div class="rack-load-text auto-in d3">하중테스트 완료</div>
+      </div>
+      <div class="rack-body">
+        <div class="rack-compare-col auto-in d3">
+          <div class="rack-before-line">
+            <span class="rack-tag">기존</span>
+            <span>나사 체결</span>
+          </div>
+          <div class="rack-after-line">
+            <span class="rack-after-arrow">→</span>
+            <span class="rack-after-val">일체형 용접</span>
+          </div>
+        </div>
+        <div class="rack-visual auto-in d2">
+          <img src="assets/images/integrated_rear_rack.png" alt="투어맥스 일체형 리어랙" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S15: MAX Series (Very Slow Title → 4 Appear → Very Slow 4 Tremble→6 → New 2 Appear) -->
+  <section class="slide max-series-slide" data-section="03 · 2027 업그레이드" data-title="MAX 시리즈 4 → 6 (3-Step)" data-max-step="2" data-step="0"
+    data-notes="[3-Step 기대감 연출]\n0) 배경 → 'MAX 시리즈, 4종으로 완성되다' 아주 느린 페이드인.\n1) 클릭 → 아주 느린 상단 이동 + 기존 4종 페이드인.\n2) 클릭 → 4가 천천히 길게 떨다가 6으로 변경된 후 신규 미니 2종(시티 미니 맥스, 투어 미니 맥스) 등장.">
     <div class="lineup-title-wrap">
       <div class="eyebrow cinema-in">2027 MAX SERIES</div>
       <h2 class="slide-title cinema-in">MAX 시리즈, <span class="max-num-box" id="maxNumBox">4</span>종으로 완성되다</h2>
@@ -366,11 +444,38 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S15: Tour MAX Integrated Rear Rack (Static Text Only, No Effects) -->
-  <section class="slide" data-section="03 · 2027 업그레이드" data-title="투어맥스 일체형 리어랙 변경"
-    data-notes="효과 없이 배경에 텍스트만 표시하는 간결한 안내 슬라이드입니다.">
-    <div style="text-align:center;">
-      <h2 class="hero-title" style="font-size:clamp(38px,4.8vw,84px);">투어맥스 일체형 리어랙으로 변경</h2>
+  <!-- S16: MAX Series Complete 6-Lineup (A5 4 | Tour Integrated Rack 2) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="MAX 시리즈 6종 완성 (A5 · 일체형 리어랙 분리)"
+    data-notes="6종 완성 샷을 한눈에 보여줍니다.\n좌측: EXA FORM A5 리어 에어샥 적용 4종 (신규 시티 미니 맥스는 블루 텍스트).\n우측: 일체형 리어랙 적용 2종 (신규 투어 미니 맥스는 그린 텍스트).">
+    <div>
+      <div style="text-align:center;">
+        <div class="eyebrow auto-in d1">2027 MAX SERIES · LINEUP</div>
+        <h2 class="slide-title auto-in d2">MAX 시리즈, <span class="accent-text">6종 완성</span></h2>
+      </div>
+      <div class="max-complete-grid auto-in d3">
+        <div class="max-group is-a5">
+          <div class="max-group-head">
+            <span class="max-group-label">EXA FORM A5 리어 에어샥</span>
+            <span class="max-group-count">4종</span>
+          </div>
+          <div class="max-group-bikes cols-4">
+            <div class="open-bike"><img src="assets/images/max_pro.png" alt="프로 맥스"><div class="bike-name">프로 맥스</div><div class="bike-meta">20″</div></div>
+            <div class="open-bike"><img src="assets/images/max_pro_mini.png" alt="프로 미니 맥스"><div class="bike-name">프로 미니 맥스</div><div class="bike-meta">16″</div></div>
+            <div class="open-bike"><img src="assets/images/max_city.png" alt="시티 맥스"><div class="bike-name">시티 맥스</div><div class="bike-meta">20″</div></div>
+            <div class="open-bike"><img src="assets/images/max_city_mini.png" alt="시티 미니 맥스"><div class="bike-name accent-text">시티 미니 맥스</div><div class="bike-meta">16″</div></div>
+          </div>
+        </div>
+        <div class="max-group is-tour">
+          <div class="max-group-head">
+            <span class="max-group-label">일체형 리어랙</span>
+            <span class="max-group-count">2종</span>
+          </div>
+          <div class="max-group-bikes cols-2">
+            <div class="open-bike"><img src="assets/images/max_tour.png" alt="투어 맥스"><div class="bike-name">투어 맥스</div><div class="bike-meta">20″</div></div>
+            <div class="open-bike"><img src="assets/images/max_tour_mini.png" alt="투어 미니 맥스"><div class="bike-name" style="color:var(--quali-green);">투어 미니 맥스</div><div class="bike-meta">16″</div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -482,20 +587,40 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S21: Xenie Portrait Mobile Interactive Demo Centered (5 Real Crisp Screens incl. Guide!) -->
-  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="제니 모바일 시연 (5-Step 실화면)" data-max-step="4" data-step="0"
-    data-notes="[5-Step 모바일 실화면 중앙 시연]\n0) 제니 시작 → 1) 전원 켜짐 질문 → 2) 배터리 체결 질문 → 3) 1차 진단 결과 → 4) 최종 상세 매뉴얼(2D 일러스트!).">
+  <!-- S23: Xenie Mobile + PC Dual Interactive Demo (5 Real Crisp Screens Synced) -->
+  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="제니 모바일 · PC 시연 (5-Step 실화면)" data-max-step="4" data-step="0"
+    data-notes="[5-Step 모바일 + PC 실화면 동시 시연]\n0) 제니 시작 → 1) 전원 켜짐 질문 → 2) 배터리 체결 질문 → 3) 1차 진단 결과 → 4) 최종 상세 매뉴얼.">
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;">
-      <div class="phone-frame solo-center auto-in d1">
-        <div class="phone-screen-wrap">
-          <img src="assets/images/xenie_mob_1.png" alt="제니 시작 화면" class="phone-screen-img active-scr" data-scr="0">
-          <img src="assets/images/xenie_mob_2.png" alt="제니 1단계 질문" class="phone-screen-img" data-scr="1">
-          <img src="assets/images/xenie_mob_3_no.png" alt="제니 2단계 질문" class="phone-screen-img" data-scr="2">
-          <img src="assets/images/xenie_mob_4_result.png" alt="제니 진단 결과" class="phone-screen-img" data-scr="3">
-          <img src="assets/images/xenie_mob_5_guide.png" alt="최종 매뉴얼 화면" class="phone-screen-img" data-scr="4">
+      <div class="xenie-dual-showcase auto-in d1">
+        <div class="xenie-device-col">
+          <div class="phone-frame dual-mob">
+            <div class="phone-screen-wrap">
+              <img src="assets/images/xenie_mob_1.png" alt="제니 모바일 시작 화면" class="phone-screen-img active-scr" data-scr="0">
+              <img src="assets/images/xenie_mob_2.png" alt="제니 모바일 1단계 질문" class="phone-screen-img" data-scr="1">
+              <img src="assets/images/xenie_mob_3_no.png" alt="제니 모바일 2단계 질문" class="phone-screen-img" data-scr="2">
+              <img src="assets/images/xenie_mob_4_result.png" alt="제니 모바일 진단 결과" class="phone-screen-img" data-scr="3">
+              <img src="assets/images/xenie_mob_5_guide.png" alt="제니 모바일 최종 매뉴얼 화면" class="phone-screen-img" data-scr="4">
+            </div>
+          </div>
+          <div class="xenie-device-label">모바일 화면</div>
+        </div>
+        <div class="xenie-device-col">
+          <div class="pc-frame">
+            <div class="pc-chrome-bar">
+              <span class="pc-dot"></span><span class="pc-dot"></span><span class="pc-dot"></span>
+            </div>
+            <div class="pc-screen-wrap">
+              <img src="assets/images/xenie_pc_1.png" alt="제니 PC 시작 화면" class="pc-screen-img active-scr" data-scr="0">
+              <img src="assets/images/xenie_pc_2.png" alt="제니 PC 1단계 질문" class="pc-screen-img" data-scr="1">
+              <img src="assets/images/xenie_pc_3_no.png" alt="제니 PC 2단계 질문" class="pc-screen-img" data-scr="2">
+              <img src="assets/images/xenie_pc_4_result.png" alt="제니 PC 진단 결과" class="pc-screen-img" data-scr="3">
+              <img src="assets/images/xenie_pc_5_guide.png" alt="제니 PC 최종 매뉴얼 화면" class="pc-screen-img" data-scr="4">
+            </div>
+          </div>
+          <div class="xenie-device-label">PC 화면</div>
         </div>
       </div>
-      <div class="phone-step-dots" id="phoneDots">
+      <div class="phone-step-dots" id="phoneDots" style="margin-top:2.2vh;">
         <span class="phone-dot on"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span>
       </div>
     </div>
@@ -526,9 +651,9 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S23: Partnership ① — Table Format (1,000 vs Bigger 2,000) -->
-  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="2027 파트너십 ① (선결제 혜택 표)"
-    data-notes="표 형식으로 1,000만 원과 2,000만 원을 한눈에 대비합니다.\n2,000만 원 선결제 시 '5% 추가 예치금 지급'과 '+100만 원'을 가장 크게 강조하세요.">
+  <!-- S28: Partnership ① — Table Format (2-Step: Blank -> Click to Count-Up +100만 원) -->
+  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="2027 파트너십 ① (선결제 혜택 표)" data-max-step="1" data-step="0"
+    data-notes="[2-Step]\n0) 표가 먼저 등장합니다. 2,000만 원 선결제의 추가 혜택 칸은 비어 있습니다.\n1) 클릭 → '5% 추가 예치금 지급'과 함께 +0만 원 → +100만 원 카운트업 후 전체 글로시 적용.\nR 키로 숫자 애니메이션만 다시 재생할 수 있습니다.">
     <div>
       <div class="eyebrow auto-in d1">2027 DEALER PARTNERSHIP</div>
       <h2 class="slide-title auto-in d2">선결제 금액별 혜택</h2>
@@ -550,8 +675,10 @@ const SLIDES_HTML = `
             <td class="row-label">추가 혜택</td>
             <td></td>
             <td class="val-2k">
-              <div class="bonus-top-pill">5% 추가 예치금 지급</div>
-              <div class="bonus-mega">+100만 원</div>
+              <div class="partner-bonus-reveal">
+                <div class="bonus-top-pill">5% 추가 예치금 지급</div>
+                <div class="bonus-mega"><span id="partnerBonusNum">+0만 원</span></div>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -559,7 +686,7 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S25: Partnership ② — Common Benefits (Centered) -->
+  <!-- S27: Partnership ② — Common Benefits (Centered) -->
   <section class="slide" data-section="04 · 제니 & 파트너십" data-title="2027 파트너십 ② (공통 혜택)"
     data-notes="공통 혜택 전용 텍스트 페이지입니다.">
     <div style="text-align:center;">
@@ -567,24 +694,14 @@ const SLIDES_HTML = `
       <h2 class="slide-title auto-in d2">공통 혜택</h2>
       <ul class="partner-common-list">
         <li class="auto-in d2"><h3>외상거래</h3><p>승인 한도 내에서 유연하게 이용 가능</p></li>
-        <li class="auto-in d3"><h3>외상기한 증가</h3><p>여신 거래 대금 결제일을 4월 5일까지 연장</p></li>
+        <li class="auto-in d3"><h3>외상기한 증가</h3><p>여신거래 대금 결제일 4/5까지 연장</p></li>
         <li class="auto-in d4"><h3>신제품 우선 주문</h3><p>2027 신제품 우선 주문 가능</p></li>
-        <li class="auto-in d5"><h3>신청 기간</h3><p>2027년 1월 1일 ~ 10일 · 담당 영업 관리자로 신청</p></li>
+        <li class="auto-in d5"><h3>신청 방법</h3><p>영업담당자에게 신청<br>(27년 1월 10일까지)</p></li>
       </ul>
     </div>
   </section>
 
-  <!-- S26: Ending Thank You (Centered, No Bike Image) -->
-  <section class="slide" data-section="04 · 피날레" data-title="10년 감사 · FUTURE RIDE"
-    data-notes="본편 마무리 감사 인사.">
-    <div class="center-stack">
-      <div class="eyebrow cinema-in">10th ANNIVERSARY</div>
-      <h1 class="hero-title cinema-in" style="font-size:clamp(48px,6.4vw,112px);">2027 <span class="glossy-future">FUTURE RIDE</span></h1>
-      <p class="slide-sub cinema-in" style="font-size:clamp(22px,2.2vw,36px);font-weight:600;margin-top:2vh;">지난 10년, 감사합니다.</p>
-    </div>
-  </section>
-
-  <!-- S27: Bridge ② (Raffle Cushion Ment, Slow) -->
+  <!-- S28: Bridge ② (Raffle Cushion Ment, Slow) -->
   <section class="slide" data-section="경품 추첨" data-title="전환: 2027년 격려 이벤트 안내"
     data-notes="배경 후 느린 템포로 텍스트가 페이드인됩니다.">
     <div style="text-align:center;">
@@ -642,11 +759,11 @@ const SLIDES_HTML = `
     <div class="single-map-wrap auto-in d3">
       <svg class="floorplan-svg" viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg">
         <!-- Left: Buffet Zone -->
-        <rect x="30" y="30" width="210" height="310" rx="18" fill="rgba(251,191,36,0.22)" stroke="#f59e0b" stroke-width="3"/>
-        <text x="135" y="192" text-anchor="middle" fill="#f59e0b" font-size="30" font-weight="900" font-family="Paperozi">뷔페</text>
-        <!-- Hallway -->
-        <rect x="260" y="30" width="120" height="370" rx="12" fill="rgba(148,163,184,0.10)"/>
-        <text x="320" y="210" text-anchor="middle" fill="var(--text-muted)" font-size="16" font-weight="700" font-family="Paperozi">이동 통로</text>
+        <rect x="30" y="30" width="205" height="310" rx="18" fill="rgba(251,191,36,0.22)" stroke="#f59e0b" stroke-width="3"/>
+        <text x="132" y="192" text-anchor="middle" fill="#f59e0b" font-size="30" font-weight="900" font-family="Paperozi">뷔페</text>
+        <!-- Hallway / Blocked Seats Zone -->
+        <rect x="255" y="30" width="125" height="310" rx="12" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.48)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="317" y="190" text-anchor="middle" fill="#f87171" font-size="18" font-weight="800" font-family="Paperozi">이용불가</text>
         <!-- Right Top: Exhibition -->
         <rect x="410" y="30" width="440" height="58" rx="12" fill="rgba(116,204,71,0.22)" stroke="#74cc47" stroke-width="2.5"/>
         <text x="630" y="66" text-anchor="middle" fill="var(--quali-green)" font-size="19" font-weight="800" font-family="Paperozi">전시 공간</text>
@@ -658,15 +775,14 @@ const SLIDES_HTML = `
         <!-- Main Stage -->
         <rect x="520" y="264" width="220" height="46" rx="10" fill="rgba(249,115,22,0.24)" stroke="#f97316" stroke-width="2.5"/>
         <text x="630" y="294" text-anchor="middle" fill="#fb923c" font-size="19" font-weight="800" font-family="Paperozi">메인 무대</text>
-        <!-- Separate Dining Area -->
-        <rect x="410" y="334" width="440" height="66" rx="14" fill="rgba(56,189,248,0.14)" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"/>
-        <text x="630" y="374" text-anchor="middle" fill="var(--text-primary)" font-size="21" font-weight="800" font-family="Paperozi">별도 식사 공간 (복도 건너편)</text>
-        <!-- Animated Flow Paths -->
-        <path class="flow-dash" d="M 520 287 L 320 287 L 320 140 L 246 140" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-        <path class="flow-dash" d="M 246 215 L 404 215" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
-        <path class="flow-dash" d="M 320 287 L 320 368 L 404 368" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+        <!-- Bottom FR Hall Seats -->
+        <rect x="410" y="334" width="440" height="66" rx="14" fill="rgba(56,189,248,0.18)" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="630" y="374" text-anchor="middle" fill="var(--text-primary)" font-size="21" font-weight="800" font-family="Paperozi">FR홀 식사 좌석</text>
+        <!-- Animated Bypass Flow Path (around bottom of blocked area) -->
+        <path class="flow-dash" d="M 410 215 L 395 215 L 395 368 L 132 368 L 132 344" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="flow-dash" d="M 162 344 L 162 382 L 404 382" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <p class="slide-sub" style="margin:0;">뷔페 이용 후 FR홀 좌석 또는 메인 무대 뒤편 복도 건너편 별도 식사 공간으로 이동</p>
+      <p class="slide-sub" style="margin:0;">이용불가 구역을 우회하여 뷔페 하단으로 이동 후 FR홀 식사 좌석 이용</p>
     </div>
   </section>
 
@@ -683,7 +799,17 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S32: Combined Venue Display -->
+  <!-- S34: Ending Thank You (Centered, After Test Ride Guide) -->
+  <section class="slide" data-section="04 · 피날레" data-title="10년 감사 · FUTURE RIDE"
+    data-notes="식사·시승 안내 후 본편 마무리 감사 인사. 다음 슬라이드(S35)는 행사 종료 후 상시 표시용입니다.">
+    <div class="center-stack">
+      <div class="eyebrow cinema-in">10th ANNIVERSARY</div>
+      <h1 class="hero-title cinema-in" style="font-size:clamp(48px,6.4vw,112px);">2027 <span class="glossy-future">FUTURE RIDE</span></h1>
+      <p class="slide-sub cinema-in" style="font-size:clamp(22px,2.2vw,36px);font-weight:600;margin-top:2vh;">지난 10년, 감사합니다.</p>
+    </div>
+  </section>
+
+  <!-- S35: Combined Venue Display -->
   <section class="slide" data-section="행사 안내" data-title="식사 · 시승 위치 합본 (상시 표시용)"
     data-notes="행사 종료 후 스크린에 상시 띄워두는 합본 안내 화면입니다.">
     <div>
@@ -696,21 +822,22 @@ const SLIDES_HTML = `
             <span class="bike-name accent-text">12:00 ~ 13:30</span>
           </div>
           <svg viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg">
-            <rect x="30" y="30" width="210" height="310" rx="18" fill="rgba(251,191,36,0.22)" stroke="#f59e0b" stroke-width="3"/>
-            <text x="135" y="192" text-anchor="middle" fill="#f59e0b" font-size="34" font-weight="900" font-family="Paperozi">뷔페</text>
+            <rect x="30" y="30" width="205" height="310" rx="18" fill="rgba(251,191,36,0.22)" stroke="#f59e0b" stroke-width="3"/>
+            <text x="132" y="192" text-anchor="middle" fill="#f59e0b" font-size="34" font-weight="900" font-family="Paperozi">뷔페</text>
+            <rect x="255" y="30" width="125" height="310" rx="12" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.48)" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="317" y="190" text-anchor="middle" fill="#f87171" font-size="22" font-weight="800" font-family="Paperozi">이용불가</text>
             <rect x="410" y="30" width="440" height="58" rx="12" fill="rgba(116,204,71,0.22)" stroke="#74cc47" stroke-width="2.5"/>
             <text x="630" y="66" text-anchor="middle" fill="var(--quali-green)" font-size="22" font-weight="800" font-family="Paperozi">전시 공간</text>
             <rect x="410" y="102" width="440" height="146" rx="14" fill="rgba(56,189,248,0.18)" stroke="var(--accent)" stroke-width="2.5"/>
             <text x="630" y="183" text-anchor="middle" fill="var(--text-primary)" font-size="26" font-weight="800" font-family="Paperozi">FR홀 식사 좌석</text>
             <rect x="520" y="264" width="220" height="46" rx="10" fill="rgba(249,115,22,0.24)" stroke="#f97316" stroke-width="2.5"/>
             <text x="630" y="294" text-anchor="middle" fill="#fb923c" font-size="22" font-weight="800" font-family="Paperozi">메인 무대</text>
-            <rect x="410" y="334" width="440" height="66" rx="14" fill="rgba(56,189,248,0.14)" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"/>
-            <text x="630" y="374" text-anchor="middle" fill="var(--text-primary)" font-size="22" font-weight="800" font-family="Paperozi">별도 식사 공간</text>
-            <path class="flow-dash" d="M 520 287 L 320 287 L 320 140 L 246 140" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-            <path class="flow-dash" d="M 246 215 L 404 215" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
-            <path class="flow-dash" d="M 320 287 L 320 368 L 404 368" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+            <rect x="410" y="334" width="440" height="66" rx="14" fill="rgba(56,189,248,0.18)" stroke="var(--accent)" stroke-width="2.5"/>
+            <text x="630" y="374" text-anchor="middle" fill="var(--text-primary)" font-size="22" font-weight="800" font-family="Paperozi">FR홀 식사 좌석</text>
+            <path class="flow-dash" d="M 410 215 L 395 215 L 395 368 L 132 368 L 132 344" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="flow-dash" d="M 162 344 L 162 382 L 404 382" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <div class="bike-meta">FR홀 및 메인 무대 뒤편 별도 식사 공간</div>
+          <div class="bike-meta">이용불가 구역 우회 후 FR홀 식사 좌석 이용</div>
         </div>
         <div class="dual-map-col">
           <div style="display:flex;justify-content:space-between;align-items:baseline;">
@@ -923,7 +1050,7 @@ const SLIDES_HTML = `
     const sub = document.getElementById('warrantySubReveal');
     if (!numEl) return;
     if (sub) sub.classList.remove('show');
-    numEl.classList.remove('tremble', 'flash-sm', 'flash-lg');
+    numEl.classList.remove('tremble', 'flash-sm', 'flash-lg', 'glossy-future');
     numEl.textContent = '0km';
 
     wTimers.push(setTimeout(() => {
@@ -956,7 +1083,11 @@ const SLIDES_HTML = `
             void numEl.offsetWidth;
             numEl.classList.add('flash-lg');
           }, 5050));
-          wTimers.push(setTimeout(() => { if (sub) sub.classList.add('show'); }, 6000));
+          wTimers.push(setTimeout(() => {
+            numEl.classList.remove('flash-lg');
+            numEl.classList.add('glossy-future');
+            if (sub) sub.classList.add('show');
+          }, 6050));
         }
       };
       wRAF = requestAnimationFrame(tick);
@@ -964,6 +1095,37 @@ const SLIDES_HTML = `
   }
   function stopWarrantySmash() { if (wRAF) { cancelAnimationFrame(wRAF); wRAF = null; } wTimers.forEach(clearTimeout); wTimers = []; }
   document.getElementById('btnReplayWarranty')?.addEventListener('click', (e) => { e.stopPropagation(); startWarrantySmash(); });
+
+  // ---------- Partnership Bonus Count-Up (+0만 원 -> +100만 원 Glossy) ----------
+  let bonusRAF = null, bonusTimer = null;
+  function startBonusCount(delayMs = 120) {
+    stopBonusCount();
+    const el = document.getElementById('partnerBonusNum');
+    if (!el) return;
+    el.classList.remove('glossy-future');
+    el.textContent = '+0만 원';
+    bonusTimer = setTimeout(() => {
+      const t0 = performance.now();
+      const dur = 1250;
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = `+${Math.round(eased * 100)}만 원`;
+        if (p < 1) bonusRAF = requestAnimationFrame(tick);
+        else {
+          el.textContent = '+100만 원';
+          el.classList.add('glossy-future');
+          bonusRAF = null;
+        }
+      };
+      bonusRAF = requestAnimationFrame(tick);
+    }, delayMs);
+  }
+  function stopBonusCount() {
+    if (bonusTimer) { clearTimeout(bonusTimer); bonusTimer = null; }
+    if (bonusRAF) { cancelAnimationFrame(bonusRAF); bonusRAF = null; }
+  }
+  document.getElementById('btnReplayBonus')?.addEventListener('click', (e) => { e.stopPropagation(); startBonusCount(); });
 
   // ---------- S14: MAX 4 (Slow Tremble) → 6 ----------
   let maxTimer = null;
@@ -1041,11 +1203,21 @@ const SLIDES_HTML = `
     // S14 MAX 4 -> 6
     if (active.querySelector('#maxNumBox')) updateMaxNum(step);
 
-    // S21 Xenie Mobile Portrait Screens
-    const scrs = active.querySelectorAll('.phone-screen-img');
+    // S23 Xenie Mobile + PC Dual Screens
+    const scrs = active.querySelectorAll('.phone-screen-img, .pc-screen-img');
     if (scrs.length) {
       scrs.forEach(img => img.classList.toggle('active-scr', Number(img.dataset.scr) === step));
       active.querySelectorAll('#phoneDots .phone-dot').forEach((d, i) => d.classList.toggle('on', i === step));
+    }
+
+    // S28 Partnership Bonus Count-Up (Step 0 blank -> Step 1 count up)
+    if (active.querySelector('#partnerBonusNum')) {
+      if (step === 1) startBonusCount(120);
+      else {
+        stopBonusCount();
+        const bEl = document.getElementById('partnerBonusNum');
+        if (bEl) { bEl.classList.remove('glossy-future'); bEl.textContent = '+0만 원'; }
+      }
     }
 
     // S27-S29 Raffle Confetti
@@ -1074,6 +1246,7 @@ const SLIDES_HTML = `
       if (active.querySelector('#simSpeedVal')) startSpeedSim('slow', 950); else stopSpeedSim();
       if (active.querySelector('#bikeManualAnim')) startClimbOnce(); else stopClimb();
       if (active.querySelector('#wNumOnly')) startWarrantySmash(); else stopWarrantySmash();
+      if (!active.querySelector('#partnerBonusNum')) stopBonusCount();
     }
 
     const isFullBleed = active.classList.contains('full-bleed');
@@ -1143,6 +1316,7 @@ const SLIDES_HTML = `
       else if (a.querySelector('#simSpeedVal')) startSpeedSim(simMode, 150);
       else if (a.querySelector('#bikeManualAnim')) startClimbOnce();
       else if (a.querySelector('#wNumOnly')) startWarrantySmash();
+      else if (a.querySelector('#partnerBonusNum')) startBonusCount();
     } else if (e.key.toLowerCase() === 'f') {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
       else document.exitFullscreen().catch(() => {});
