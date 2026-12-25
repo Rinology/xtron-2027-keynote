@@ -13,9 +13,9 @@
 const SLIDES_HTML = `
   <!-- ==================== SECTION 1: 10주년 ==================== -->
 
-  <!-- S1: Video 1 (78s Integrated XTRON Glitch + 10th Anniversary + FUTURE RIDE Intro -> Auto Fade to S2) -->
-  <section class="slide full-bleed" data-section="01 · 10주년" data-title="[영상 ①] XTRON 글리치 · FUTURE RIDE 인트로 (78초)"
-    data-notes="[영상 ①] 3초 XTRON 로고 글리치 + 10주년 · FUTURE RIDE 통합 인트로 (1분 18초).\n영상이 끝나면 자동으로 페이드인/아웃되며 바로 '퀄리스포츠의 첫 출발' 2번 슬라이드로 이어집니다.">
+  <!-- S1: Video 1 (75s Integrated 10th Anniversary + FUTURE RIDE Intro -> Auto Fade to S2) -->
+  <section class="slide full-bleed" data-section="01 · 10주년" data-title="[영상 ①] 10주년 · FUTURE RIDE 인트로 (75초)"
+    data-notes="[영상 ①] 10주년 기념 + FUTURE RIDE 통합 인트로 (1분 15초).\n0~60초 본편 영상 → 60~75초 로고·FUTURE RIDE 네온 홀드 & 페이드아웃.\n영상이 끝나면 자동으로 페이드인/아웃되며 바로 '퀄리스포츠의 첫 출발' 2번 슬라이드로 이어집니다.">
     <div class="video-stage" data-video-src="assets/videos/section1_10th.mp4" data-auto-next="true">
       <video playsinline preload="metadata"></video>
       <div class="video-fallback">
@@ -128,14 +128,14 @@ const SLIDES_HTML = `
   <!-- S4: Video 2 -->
   <section class="slide full-bleed" data-section="02 · X AUTO" data-title="[영상 ②] X AUTO 소개 영상"
     data-notes="[영상 ②] X AUTO 주행 소개 영상 (20~30초).">
-    <div class="video-stage" data-video-src="assets/videos/section2_xauto.mp4">
+    <div class="video-stage" data-video-src="XTRON_eCVT.mp4">
       <video playsinline preload="metadata"></video>
       <div class="video-fallback">
         <div class="play-badge">▶</div>
         <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 02 · VIDEO ② (20~30초)</div>
         <h2>X AUTO ADAPTIVE eCVT 주행 영상</h2>
         <p>물리 변속기 없이 속도에 맞춰 자동으로 기어가 바뀌는 주행 장면을 재생합니다.</p>
-        <div class="video-path-chip">assets/videos/section2_xauto.mp4</div>
+        <div class="video-path-chip">XTRON_eCVT.mp4</div>
       </div>
       <div class="video-controls-bar">
         <button type="button" class="js-play-toggle">▶ 재생 / 일시정지</button>
@@ -289,12 +289,13 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S10: X AUTO Drivetrain (Carbon Belt | Dedicated Chain) -->
+  <!-- S10: X AUTO Drivetrain (Carbon Belt | Dedicated Chain — Balanced Zero-Bias Copy) -->
   <section class="slide" data-section="02 · X AUTO" data-title="카본 벨트 · 자동변속 전용 체인"
-    data-notes="보증 슬라이드 전, X AUTO에 적용되는 두 가지 구동 방식을 좌우로 소개합니다.\n투명 누끼 이미지 경로:\n- 좌측: assets/images/xauto_carbon_belt.png\n- 우측: assets/images/xauto_chain.png">
+    data-notes="사장님들, 제가 직접 두 모델 다 주행해봤는데 실제 주행감 차이는 전혀 안 느껴집니다.\n둘 다 eCVT 싱글 직결 구조라 변속 이탈 걱정이 없고, 저소음·고내구성에 정비까지 똑같이 편합니다.\n차체 프레임 구조에 딱 맞게 매칭한 차이일 뿐이니, 고객분께 모델 취향대로 자신 있게 추천하시면 됩니다.">
     <div class="drive-wrap">
       <div class="drive-header">
-        <h2 class="slide-title auto-in d1">목적에 맞춘 <span class="accent-text">2가지 구동 방식</span></h2>
+        <h2 class="slide-title auto-in d1">프레임에 맞춘 <span class="accent-text">2가지 구동 방식</span></h2>
+        <p class="slide-sub auto-in d2" style="margin-top:1.2vh;">실제 주행감은 동일합니다 · <strong style="color:var(--text-primary);font-weight:700;">저소음 · 이탈 걱정 ZERO · 고내구성 · 간편한 정비</strong></p>
       </div>
       <div class="drive-grid auto-in d3">
         <div class="drive-col">
@@ -302,14 +303,14 @@ const SLIDES_HTML = `
             <img src="assets/images/xauto_carbon_belt.png" alt="미쉐린 카본 벨트" onerror="this.style.display='none'">
           </div>
           <div class="drive-title">미쉐린 카본 벨트</div>
-          <div class="drive-desc">프로 eCVT · 프로 미니 eCVT<br>저소음 · 기름때 없는 깔끔한 관리</div>
+          <div class="drive-desc">프로 eCVT · 프로 미니 eCVT</div>
         </div>
         <div class="drive-col">
           <div class="drive-visual">
             <img src="assets/images/xauto_chain.png" alt="자동변속 전용 체인" onerror="this.style.display='none'">
           </div>
           <div class="drive-title">자동변속 전용 체인</div>
-          <div class="drive-desc">시티 eCVT · 투어 eCVT<br>자동 변속 부하에 맞춘 전용 설계</div>
+          <div class="drive-desc">시티 eCVT · 투어 eCVT</div>
         </div>
       </div>
     </div>
@@ -599,14 +600,14 @@ const SLIDES_HTML = `
   <!-- S19: Video 4 -->
   <section class="slide full-bleed" data-section="04 · 제니 & 파트너십" data-title="[영상 ④] 엑스트론 가이드 영상"
     data-notes="[영상 ④] 엑스트론 가이드(AS) 소개 영상 (20~30초).">
-    <div class="video-stage" data-video-src="assets/videos/section4_guide.mp4">
+    <div class="video-stage" data-video-src="XTRON_GUIDE.mp4">
       <video playsinline preload="metadata"></video>
       <div class="video-fallback">
         <div class="play-badge">▶</div>
         <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 04 · VIDEO ④ (20~30초)</div>
         <h2>엑스트론 온라인 진단 가이드 영상</h2>
         <p>매장에서 고객과 함께 답을 찾는 가이드 소개 영상 슬롯입니다.</p>
-        <div class="video-path-chip">assets/videos/section4_guide.mp4</div>
+        <div class="video-path-chip">XTRON_GUIDE.mp4</div>
       </div>
       <div class="video-controls-bar">
         <button type="button" class="js-play-toggle">▶ 재생 / 일시정지</button>
