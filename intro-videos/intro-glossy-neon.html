@@ -538,15 +538,15 @@
     const starSpeed = t < 2.0 ? 120 : (t < 15.0 ? 85 : (t >= 31.2 && t <= 48.5 ? 82 : (t > 48.5 ? 18 : 42)));
     drawStars(t, smoothstep(t, 0.05, 0.9) * 0.88, starSpeed, (t >= 31.2 && t <= 48.5) ? '#bae6fd' : 'rainbow');
 
-    // Layer 0: Crisp 2.0s Cosmic Space Warp Launch
-    const warpIntroA = windowFade(t, 0.05, 0.6, 1.5, 2.5);
+    // Layer 0: Crisp 2.0s Cosmic Space Warp Launch (cleanly dissolves BEFORE diagonal beams enter!)
+    const warpIntroA = windowFade(t, 0.05, 0.55, 1.35, 2.15);
     if (warpIntroA > 0.005) {
       drawHyperspeed(t, warpIntroA * 0.78, lerp(0.65, 1.45, smoothstep(t, 0.1, 1.9)));
-      drawStarFlare(CX, CY, lerp(50, 180, smoothstep(t, 0.1, 1.8)), '#7dd3fc', warpIntroA * 0.55, 4.8);
+      drawStarFlare(CX, CY, lerp(50, 175, smoothstep(t, 0.1, 1.85)), '#7dd3fc', warpIntroA * 0.52, 4.8);
     }
 
-    // Layer 1: Diagonal Rainbow Beams (continuous from KTX -> EXTEND -> smoothly hands off to Hyperspeed!)
-    const beamOpenQ = windowFade(t, 1.5, 3.2, 22.2, 23.8) * 0.62;
+    // Layer 1: Diagonal Rainbow Beams (delayed until 2.35s so zero directional clash with warp!)
+    const beamOpenQ = windowFade(t, 2.35, 4.10, 22.2, 23.8) * 0.56;
     const beamKtxExt = windowFade(t, 30.8, 32.0, 38.2, 39.8) * 0.36;
     const beamFin   = smoothstep(t, 48.4, 50.4) * 0.22;
     drawRainbowBeams(t, Math.max(beamOpenQ, beamKtxExt, beamFin), t < 15.0 ? 1.48 : 0.92);
@@ -877,28 +877,182 @@
   // FOREGROUND SCENE CONTENT RENDERERS (Over unified seamless background!)
   // =========================================================================
 
+  // Backlit Dark Silhouette Sunburst ("함께 달려온 [10년] 의 이야기" climax effect!)
+  function drawBacklitSilhouetteBurst(leftTxt, heroTxt, rightTxt, p, t) {
+    const pin = clamp(p / 0.22, 0, 1);
+    const pout = clamp((p - 0.80) / 0.20, 0, 1);
+    const fade = easeOutCubic(pin) * (1 - pout);
+    if (fade <= 0.005) return;
+
+    const heroScale = lerp(1.24, 1.0, easeOutExpo(pin)) * lerp(1.0, 1.05, p);
+    const floorY = CY + 178;
+
+    ctx.save();
+    // 1) Deep contrast backdrop veil so radial sunburst pops dramatically
+    ctx.fillStyle = `rgba(3, 8, 24, ${0.74 * fade})`;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2) Blazing radial blue-white sunburst beams from behind hero text
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const coreGlow = ctx.createRadialGradient(CX, CY - 10, 20, CX, CY - 10, 860);
+    coreGlow.addColorStop(0, `rgba(255, 255, 255, ${0.88 * fade})`);
+    coreGlow.addColorStop(0.22, `rgba(125, 211, 252, ${0.62 * fade})`);
+    coreGlow.addColorStop(0.55, `rgba(37, 99, 235, ${0.30 * fade})`);
+    coreGlow.addColorStop(1, 'rgba(3, 8, 24, 0)');
+    ctx.fillStyle = coreGlow;
+    ctx.fillRect(0, 0, W, H);
+
+    const rayCount = 38;
+    const rotBase = t * 0.09;
+    for (let i = 0; i < rayCount; i++) {
+      const ang = (i / rayCount) * Math.PI * 2 + rotBase + Math.sin(i * 2.17) * 0.06;
+      const spread = (i % 3 === 0 ? 0.048 : 0.022);
+      const len = 1280;
+      const rayA = (i % 2 === 0 ? 0.42 : 0.22) * fade * (0.85 + 0.15 * Math.sin(t * 7 + i));
+      const rg = ctx.createLinearGradient(CX, CY - 10, CX + Math.cos(ang) * len, CY - 10 + Math.sin(ang) * len);
+      rg.addColorStop(0, `rgba(255, 255, 255, ${rayA * 1.3})`);
+      rg.addColorStop(0.35, `rgba(186, 230, 253, ${rayA})`);
+      rg.addColorStop(0.75, `rgba(56, 189, 248, ${rayA * 0.45})`);
+      rg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = rg;
+      ctx.beginPath();
+      ctx.moveTo(CX, CY - 10);
+      ctx.lineTo(CX + Math.cos(ang - spread) * len, CY - 10 + Math.sin(ang - spread) * len);
+      ctx.lineTo(CX + Math.cos(ang + spread) * len, CY - 10 + Math.sin(ang + spread) * len);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 3) Dark glossy floor + electric horizon light reflection
+    const floorGrad = ctx.createLinearGradient(0, floorY, 0, H);
+    floorGrad.addColorStop(0, `rgba(4, 10, 28, ${0.86 * fade})`);
+    floorGrad.addColorStop(1, `rgba(2, 5, 16, ${0.96 * fade})`);
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(0, floorY, W, H - floorY);
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const reflGlow = ctx.createRadialGradient(CX, floorY + 24, 10, CX, floorY + 24, 520);
+    reflGlow.addColorStop(0, `rgba(186, 230, 253, ${0.55 * fade})`);
+    reflGlow.addColorStop(0.5, `rgba(56, 189, 248, ${0.22 * fade})`);
+    reflGlow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = reflGlow;
+    ctx.fillRect(0, floorY - 8, W, 220);
+
+    const hLine = ctx.createLinearGradient(0, floorY, W, floorY);
+    hLine.addColorStop(0, 'rgba(56,189,248,0)');
+    hLine.addColorStop(0.25, `rgba(125,211,252,${0.55 * fade})`);
+    hLine.addColorStop(0.5, `rgba(255,255,255,${0.92 * fade})`);
+    hLine.addColorStop(0.75, `rgba(125,211,252,${0.55 * fade})`);
+    hLine.addColorStop(1, 'rgba(56,189,248,0)');
+    ctx.fillStyle = hLine;
+    ctx.fillRect(0, floorY - 2, W, 4);
+    ctx.restore();
+
+    // 4) Faint inverted floor reflection of the hero text
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, floorY, W, H - floorY);
+    ctx.clip();
+    ctx.translate(CX, floorY + 125);
+    ctx.scale(heroScale, -heroScale * 0.55);
+    ctx.transform(1, 0, -0.10, 1, 0, 0);
+    ctx.font = '900 290px "Paperozi", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.globalAlpha = 0.24 * fade;
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText(heroTxt, 0, 0);
+    ctx.restore();
+
+    // 5) Giant Backlit Dark Silhouette Hero Text ("10년") with blazing white-cyan rim
+    ctx.save();
+    ctx.translate(CX, CY + 8);
+    ctx.scale(heroScale, heroScale);
+    ctx.transform(1, 0, -0.10, 1, 0, 0);
+    ctx.font = '900 290px "Paperozi", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '-8px';
+    ctx.globalAlpha = fade;
+
+    // Outer backlit cyan halo stroke
+    ctx.lineJoin = 'round';
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 14;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 10;
+    ctx.strokeText(heroTxt, 0, 0);
+
+    // Deep dark silhouette interior fill (high contrast against white sunburst!)
+    ctx.shadowBlur = 0;
+    const silGrad = ctx.createLinearGradient(0, -145, 0, 145);
+    silGrad.addColorStop(0, '#0c1b3a');
+    silGrad.addColorStop(0.45, '#071128');
+    silGrad.addColorStop(1, '#162d5c');
+    ctx.fillStyle = silGrad;
+    ctx.fillText(heroTxt, 0, 0);
+
+    // Crisp inner cyan rim highlight
+    ctx.strokeStyle = 'rgba(186, 230, 253, 0.72)';
+    ctx.lineWidth = 2.5;
+    ctx.strokeText(heroTxt, 0, 0);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.restore();
+
+    // 6) Left-Top Framing Cyan Text ("함께 달려온")
+    const sideIn = easeOutExpo(clamp((p - 0.06) / 0.22, 0, 1));
+    ctx.save();
+    ctx.translate(CX - 520 + lerp(-95, 0, sideIn), CY - 78);
+    ctx.transform(1, 0, -0.10, 1, 0, 0);
+    ctx.font = '900 76px "Paperozi", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '-2px';
+    ctx.globalAlpha = fade * sideIn;
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(4, 15, 42, 0.92)';
+    ctx.lineWidth = 11;
+    ctx.strokeText(leftTxt, 0, 0);
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = '#bae6fd';
+    ctx.fillText(leftTxt, 0, 0);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.restore();
+
+    // 7) Right-Bottom Framing Cyan Text ("의 이야기")
+    const rightIn = easeOutExpo(clamp((p - 0.12) / 0.22, 0, 1));
+    ctx.save();
+    ctx.translate(CX + 510 + lerp(95, 0, rightIn), CY + 96);
+    ctx.transform(1, 0, -0.10, 1, 0, 0);
+    ctx.font = '900 76px "Paperozi", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '-2px';
+    ctx.globalAlpha = fade * rightIn;
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(4, 15, 42, 0.92)';
+    ctx.lineWidth = 11;
+    ctx.strokeText(rightTxt, 0, 0);
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = '#bae6fd';
+    ctx.fillText(rightTxt, 0, 0);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.restore();
+
+    ctx.restore();
+  }
+
   // 01. OPENING (00.0 – 08.0s): Slow, Majestic Movie-Cinematic Dawn Opening!
   function renderOpeningFG(t) {
-    // Slow, graceful multi-directional light rays expanding from darkness
-    if (t < 4.5) {
-      const pBurst = norm(t, 0.25, 3.6);
-      const fadeRays = 1 - norm(t, 2.8, 4.4);
-      ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      for (const r of dawnRays) {
-        const lp = clamp((pBurst - r.delay) / (1 - r.delay), 0, 1);
-        if (lp <= 0) continue;
-        const d0 = lerp(0, 320, easeInCubic(lp)) * r.speed;
-        const d1 = d0 + r.length * easeOutCubic(lp);
-        const x0 = CX + Math.cos(r.angle) * d0, y0 = CY + Math.sin(r.angle) * d0;
-        const x1 = CX + Math.cos(r.angle) * d1, y1 = CY + Math.sin(r.angle) * d1;
-        const g = ctx.createLinearGradient(x0, y0, x1, y1);
-        g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.4, '#ffffff');
-        g.addColorStop(0.75, r.color); g.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.globalAlpha = r.alpha * fadeRays * 0.75; ctx.strokeStyle = g;
-        ctx.lineWidth = r.width; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-      }
-      ctx.restore();
+    // Gentle single ambient center glow dissolving smoothly after the 2.0s warp launch
+    if (t < 2.2) {
+      const glowA = (1 - smoothstep(t, 0.0, 2.0)) * 0.42;
+      drawStarFlare(CX, CY, lerp(165, 240, t / 2.2), '#7dd3fc', glowA, 4.4);
     }
 
     // 1.4 – 4.0s: Slow cinematic "2017년부터 함께 달려온" (tight Paperozi tracking!)
@@ -1380,18 +1534,9 @@
         scale: lerp(1.06, 1.0, easeOutExpo(p2)), alpha: easeOutCubic(p2) * fade, color: '#ffffff'
       });
     }
-    // Beat 3 (36.2 – 37.8s): "멈추지 않은" / "10년의 이야기"
+    // Beat 3 (42.4 – 44.0s global): Backlit Dark Silhouette Sunburst — "함께 달려온 [10년] 의 이야기"
     else if (lt < 5.4) {
-      const p = (lt - 3.8) / 1.6, pin = clamp(p / 0.26, 0, 1), pout = clamp((p - 0.80) / 0.20, 0, 1);
-      const fade = easeOutCubic(pin) * (1 - pout);
-
-      drawCleanText('멈추지 않은', CX, CY - 118, {
-        size: 52, weight: 600, tracking: 2, alpha: fade * 0.92, color: '#e2e8f0'
-      });
-      drawColorIgniteText('10년의 이야기', CX, CY + 30, clamp((p - 0.20) / 0.42, 0, 1), t, PAL.white, PAL.violet, {
-        size: 196, tracking: -4, alpha: fade, scale: lerp(1.12, 1.0, easeOutExpo(pin)),
-        glowColor: '#a78bfa', glowBlur: 14
-      });
+      drawBacklitSilhouetteBurst('함께 달려온', '10년', '의 이야기', (lt - 3.8) / 1.6, t);
     }
     // Beat 4 (37.8 – 40.4s): Word-by-word sequential "여러분의" -> "믿음이 만든" -> "빛나는 10년" (WITH YOUR TRUST deleted!)
     else if (lt < 8.0) {
