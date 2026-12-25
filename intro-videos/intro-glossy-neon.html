@@ -419,7 +419,8 @@
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(-0.56);
-      ctx.globalAlpha = a.alpha * alpha;
+      const lifeA = Math.sin(clamp(cycleT / 2.2, 0, 1) * Math.PI);
+      ctx.globalAlpha = a.alpha * alpha * lifeA;
       const tg = ctx.createLinearGradient(-a.trail, 0, 0, 0);
       tg.addColorStop(0, 'rgba(0,0,0,0)');
       tg.addColorStop(0.7, a.color);
@@ -581,6 +582,10 @@
     // Layer 6: Cosmic Blue Hyperspeed (constant boost=1.0 -> silky smooth from 33.0s into 48.55s Big Bang!)
     const hyperA = windowFade(t, 33.0, 34.8, 47.9, 48.65);
     drawHyperspeed(t, hyperA * 0.90, 1.0);
+
+    // Unified Continuous Soft Center Vignette (ZERO per-cut brightness blinking across the entire 60s!)
+    const vigA = smoothstep(t, 2.2, 3.8) * 0.50;
+    if (vigA > 0.005) drawDarkVignette(vigA, 920);
   }
 
   // =========================================================================
@@ -895,7 +900,6 @@
     if (t >= 1.4 && t < 4.1) {
       const p = (t - 1.4) / 2.7;
       const al = smoothstep(p, 0.0, 0.30) * (1 - smoothstep(p, 0.74, 1.0));
-      drawDarkVignette(0.48, 860);
       drawCleanText('2017년부터 함께 달려온', CX, CY, {
         size: 86, weight: 700, tracking: -2,
         scale: lerp(0.96, 1.02, p), alpha: al, color: '#f8fafc'
@@ -906,7 +910,6 @@
     if (t >= 3.9 && t < 6.1) {
       const p = (t - 3.9) / 2.2;
       const pout = smoothstep(p, 0.74, 1.0);
-      drawDarkVignette(0.52, 860);
       drawEngravedText('10년의 이야기', CX, CY, clamp(p / 0.45, 0, 1), t, {
         clean: true, size: 132, weight: 900, tracking: -3,
         alpha: 1 - pout, color: '#ffffff'
@@ -917,7 +920,6 @@
     if (t >= 5.9) {
       const p = (t - 5.9) / 2.1;
       const al = smoothstep(p, 0.0, 0.30) * (1 - smoothstep(p, 0.76, 1.0));
-      drawDarkVignette(0.55, 800);
       drawThemedGlossyText('10TH ANNIVERSARY', CX, CY, t, {
         size: 94, weight: 900, italic: false, tracking: 3,
         scale: lerp(0.96, 1.03, p), alpha: al,
@@ -933,7 +935,6 @@
     if (t < 10.05) {
       const p = (t - 8.0) / 2.05;
       const pin = clamp(p / 0.2, 0, 1), pout = clamp((p - 0.78) / 0.22, 0, 1);
-      drawDarkVignette(0.55, 820);
       drawThemedGlossyText('첫 번째', CX - 160, CY - 95, t, {
         size: 165, rot: -0.09, skewX: -0.14,
         scale: lerp(2.4, 1.0, easeOutExpo(pin)) * lerp(1.0, 1.25, pout),
@@ -948,7 +949,6 @@
     } else {
       const p = (t - 10.05) / 1.95;
       const pin = clamp(p / 0.2, 0, 1), pout = clamp((p - 0.8) / 0.2, 0, 1);
-      drawDarkVignette(0.58, 860);
       drawThemedGlossyText('새로운', CX + 170, CY - 100, t, {
         size: 185, rot: 0.08, skewX: 0.12,
         scale: lerp(2.5, 1.0, easeOutExpo(pin)) * lerp(1.0, 1.25, pout),
@@ -991,7 +991,6 @@
       const slideOut = easeInExpo(pout) * -1400;
       const fade = 1 - pout;
 
-      drawDarkVignette(0.58, 940);
       const mScale = isMorphed ? lerp(1.18, 1.0, easeOutExpo(clamp(mp / 0.22, 0, 1))) : lerp(1.60, 1.0, easeOutExpo(pQ));
       drawThemedGlossyText(label, CX + leftX + slideOut, CY + 6, t, {
         size, italic: false, tracking: -4, scale: mScale, alpha: easeOutCubic(pQ) * fade,
@@ -1027,7 +1026,6 @@
       const p = (t - 18.0) / 1.5;
       const pin = clamp(p / 0.24, 0, 1), pout = clamp((p - 0.80) / 0.20, 0, 1);
       const fade = easeOutCubic(pin) * (1 - pout);
-      drawDarkVignette(0.60, 960);
 
       // Expanding magenta-coral horizon bars splitting top & bottom
       const barY = lerp(24, 175, easeOutExpo(pin));
@@ -1054,7 +1052,6 @@
       const pin = clamp(p / 0.24, 0, 1), pout = clamp((p - 0.80) / 0.20, 0, 1);
       const fade = easeOutCubic(pin) * (1 - pout);
       const glideX = lerp(-260, 40, easeOutCubic(p)) + lerp(0, 420, easeInExpo(pout));
-      drawDarkVignette(0.58, 940);
 
       // Panoramic horizontal light streak gliding behind QTOUR
       ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = fade * 0.55;
@@ -1081,7 +1078,6 @@
     ctx.save(); ctx.translate(sx, sy);
 
     if (lt < 2.35) {
-      drawDarkVignette(0.56, 860);
       if (lt < 1.18) {
         const p = lt / 1.18, pin = clamp(p / 0.22, 0, 1), pout = clamp((p - 0.78) / 0.22, 0, 1);
         drawThemedGlossyText('한계를 넘어', CX, CY - 20, t, {
@@ -1263,7 +1259,6 @@
   function renderBatteryExtendFG(t) {
     const lt = t - 28.8; // 0..9.8s
     if (lt < 5.65) {
-      drawDarkVignette(0.54, 920);
       if (lt < 1.85) {
         // 28.8 – 30.65s: Centered Seatpost 2D Illustration ABOVE "싯포스트에서" (snappy charge!)
         const p = lt / 1.85;
@@ -1295,7 +1290,6 @@
       const ep = (lt - 6.20) / 3.60;
       const pin = clamp(ep / 0.20, 0, 1);
       const pout = smoothstep(ep, 0.56, 0.95);
-      drawDarkVignette(0.50 * (1 - pout), 880);
       for (let e = 1; e <= 3; e++) {
         const eProg = clamp((ep - e * 0.08) / 0.76, 0, 1);
         if (eProg <= 0) continue;
@@ -1324,8 +1318,13 @@
     const [sx, sy] = getShake(t, [33.7, 35.7, 37.5, 39.1], 9, 0.16);
     ctx.save(); ctx.translate(sx, sy);
 
-    const portalA = windowFade(t, 33.7, 34.3, 41.1, 41.7);
-    const portalColA = lt >= 5.4 ? '#facc15' : (lt >= 3.8 ? '#a78bfa' : '#38bdf8');
+    const portalA = windowFade(t, 33.7, 34.5, 40.9, 41.7);
+    const uV = smoothstep(lt, 3.3, 4.2);
+    const uG = smoothstep(lt, 4.9, 5.8);
+    const pR = Math.round(lerp(lerp(56, 167, uV), 250, uG));
+    const pG = Math.round(lerp(lerp(189, 139, uV), 204, uG));
+    const pB = Math.round(lerp(lerp(248, 250, uV), 21, uG));
+    const portalColA = `rgb(${pR},${pG},${pB})`;
     drawClearCenterPortal(t, portalA * 0.92, portalColA, '#60a5fa', 495);
 
     // Beat 1 (32.4 – 34.4s): Clean "2017년부터" -> "2027년까지" (TEN YEAR TIMELINE deleted!)
@@ -1412,7 +1411,6 @@
   // 07. GRAND FINALE (41.7 – 50.0s): Big "미래를 달리다" FIRST -> Extended Glossy FUTURE RIDE + Logo!
   function renderFinaleFG(t) {
     const lt = t - 41.7; // 0..8.3s
-    drawDarkVignette(0.50, 920);
 
     // 41.7 – 43.65s (46.6 – 48.55s global): "미래를 달리다" -> Full-Screen Big Bang Whiteout!
     if (lt < 1.95) {
