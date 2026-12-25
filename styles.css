@@ -279,7 +279,7 @@ html, body {
     padding-left: 1vw;
 }
 .history-year-pill {
-    font-size: clamp(16px, 1.35vw, 22px);
+    font-size: clamp(14px, 1.22vw, 20px);
     font-weight: 700;
     letter-spacing: 0.2em;
     color: var(--m-accent, var(--accent));
@@ -288,7 +288,7 @@ html, body {
     transition: opacity 0.95s ease 0.28s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
 }
 .history-split-name {
-    font-size: clamp(68px, 8.2vw, 148px);
+    font-size: clamp(61px, 7.35vw, 132px);
     font-weight: 900;
     line-height: 0.96;
     letter-spacing: -0.035em;
@@ -322,7 +322,7 @@ html, body {
     transform-origin: right center;
 }
 .history-split-headline {
-    font-size: clamp(30px, 3vw, 52px);
+    font-size: clamp(27px, 2.7vw, 47px);
     font-weight: 800;
     line-height: 1.22;
     letter-spacing: -0.02em;
@@ -334,7 +334,7 @@ html, body {
     transition: opacity 1.0s ease 0.86s, transform 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.86s;
 }
 .history-split-desc {
-    font-size: clamp(20px, 1.85vw, 31px);
+    font-size: clamp(18px, 1.66vw, 28px);
     font-weight: 500;
     line-height: 1.5;
     white-space: nowrap;
