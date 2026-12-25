@@ -270,16 +270,16 @@ const SLIDES_HTML = `
     data-notes="[2-Step]\n0) 새롭게 개편된 PAS 5단계(ECO~TURBO) 입체 폴더와 문구 표시.\n1) 클릭 → USB Type-C 충전 항목 등장.">
     <div class="lcd-detail-layout">
       <div class="pas-folder-stage auto-in d1">
-        <div class="pas-folder" data-p="0"><span class="pas-folder-tab">ECO</span><img src="assets/images/xauto_display_main.png" alt="ECO"></div>
-        <div class="pas-folder" data-p="1"><span class="pas-folder-tab">TOUR</span><img src="assets/images/xauto_display_main.png" alt="TOUR"></div>
-        <div class="pas-folder" data-p="2"><span class="pas-folder-tab">SPORT</span><img src="assets/images/xauto_display_main.png" alt="SPORT"></div>
-        <div class="pas-folder" data-p="3"><span class="pas-folder-tab">SPORT+</span><img src="assets/images/xauto_display_main.png" alt="SPORT+"></div>
-        <div class="pas-folder" data-p="4"><span class="pas-folder-tab">TURBO</span><img src="assets/images/xauto_display_main.png" alt="TURBO"></div>
+        <div class="pas-folder" data-p="0"><span class="pas-folder-tab">ECO</span><img src="assets/images/lcd_pas_eco.png" alt="ECO"></div>
+        <div class="pas-folder" data-p="1"><span class="pas-folder-tab">TOUR</span><img src="assets/images/lcd_pas_tour.png" alt="TOUR"></div>
+        <div class="pas-folder" data-p="2"><span class="pas-folder-tab">SPORT</span><img src="assets/images/lcd_pas_sport.png" alt="SPORT"></div>
+        <div class="pas-folder" data-p="3"><span class="pas-folder-tab">SPORT+</span><img src="assets/images/lcd_pas_sport_plus.png" alt="SPORT+"></div>
+        <div class="pas-folder" data-p="4"><span class="pas-folder-tab">TURBO</span><img src="assets/images/lcd_pas_turbo.png" alt="TURBO"></div>
       </div>
       <div class="auto-in d2">
         <div class="eyebrow">DISPLAY FEATURES</div>
         <ul class="lcd-compact-list">
-          <li>새롭게 개편된 PAS 5단계<span class="sub" style="font-weight:700;"><span style="color:#10b981;">ECO</span> · <span style="color:#38bdf8;">TOUR</span> · <span style="color:#f59e0b;">SPORT</span> · <span style="color:#f97316;">SPORT+</span> · <span style="color:#ef4444;">TURBO</span></span></li>
+          <li>새롭게 개편된 PAS 5단계<span class="sub" style="font-weight:700;"><span style="color:#22c55e;">ECO</span> · <span style="color:#eab308;">TOUR</span> · <span style="color:#3b82f6;">SPORT</span> · <span style="color:#a855f7;">SPORT+</span> · <span style="color:#dc2626;">TURBO</span></span></li>
           <li class="usb-slow-item">USB Type-C 충전<span class="sub">계기판 포트로 스마트폰 간편 충전</span></li>
         </ul>
       </div>

@@ -522,12 +522,12 @@ html, body {
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28); display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
 .pas-folder-tab { align-self: flex-start; padding: 4px 14px; border-radius: 999px; background: var(--pas-color, var(--accent)); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; }
-.pas-folder img { width: 100%; height: 22vh; object-fit: contain; filter: var(--pas-filter, none); }
-.pas-folder[data-p="0"] { --pas-color: #10b981; --pas-filter: hue-rotate(-30deg) saturate(1.1); transform: translate(-11vw, 5vh) rotateY(14deg) scale(0.84); z-index: 1; }
-.pas-folder[data-p="1"] { --pas-color: #38bdf8; --pas-filter: hue-rotate(0deg); transform: translate(-5.5vw, 2.5vh) rotateY(8deg) scale(0.9); z-index: 2; }
-.pas-folder[data-p="2"] { --pas-color: #f59e0b; --pas-filter: hue-rotate(150deg) saturate(1.15); transform: translate(0, 0) rotateY(0deg) scale(0.96); z-index: 3; }
-.pas-folder[data-p="3"] { --pas-color: #f97316; --pas-filter: hue-rotate(175deg) saturate(1.25); transform: translate(5.5vw, -2.5vh) rotateY(-8deg) scale(1.0); z-index: 4; }
-.pas-folder[data-p="4"] { --pas-color: #ef4444; --pas-filter: hue-rotate(200deg) saturate(1.35); transform: translate(11vw, -5vh) rotateY(-14deg) scale(1.06); z-index: 5; }
+.pas-folder img { width: 100%; height: 22vh; object-fit: contain; border-radius: 10px; }
+.pas-folder[data-p="0"] { --pas-color: #22c55e; transform: translate(-11vw, 5vh) rotateY(14deg) scale(0.84); z-index: 1; }
+.pas-folder[data-p="1"] { --pas-color: #eab308; transform: translate(-5.5vw, 2.5vh) rotateY(8deg) scale(0.9); z-index: 2; }
+.pas-folder[data-p="2"] { --pas-color: #3b82f6; transform: translate(0, 0) rotateY(0deg) scale(0.96); z-index: 3; }
+.pas-folder[data-p="3"] { --pas-color: #a855f7; transform: translate(5.5vw, -2.5vh) rotateY(-8deg) scale(1.0); z-index: 4; }
+.pas-folder[data-p="4"] { --pas-color: #dc2626; transform: translate(11vw, -5vh) rotateY(-14deg) scale(1.06); z-index: 5; }
 
 .lcd-compact-list { list-style: none; display: flex; flex-direction: column; gap: 2.6vh; margin-top: 2.5vh; }
 .lcd-compact-list li { font-size: clamp(20px, 1.8vw, 30px); font-weight: 700; line-height: 1.3; }
