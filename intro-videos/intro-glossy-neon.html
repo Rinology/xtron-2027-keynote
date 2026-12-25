@@ -785,7 +785,7 @@
     // Layer 1: Diagonal Rainbow Beams (constant speedMul=1.12 -> ZERO jump at 15s; fades smoothly for Q3S->QTOUR shift!)
     const beamOpenQ  = windowFade(t, 2.05, 4.20, 18.0, 20.2) * 0.56;
     const beamKtxExt = windowFade(t, 30.8, 32.2, 33.2, 34.8) * 0.36;
-    const beamFin    = smoothstep(t, 48.6, 51.0) * 0.22;
+    const beamFin    = smoothstep(t, 48.6, 51.0) * 0.12;
     drawRainbowBeams(t, Math.max(beamOpenQ, beamKtxExt, beamFin), 1.12);
 
     // Layer 2: Soft Wave Tunnel (evolves smoothly from Q3 -> Q3S -> QMAX, and returns for Seatpost!)
@@ -1510,8 +1510,13 @@
         drawShatterBurst(CX, CY - 40, sp, '#e879f9');
         drawFlash(Math.exp(-Math.pow(sp / 0.22, 2)) * 0.30, '#f5d0fe');
       } else if (lt < 2.50) {
+        // Subtle radial blue energy pulse (no repetitive horizontal comet!)
         const bp = (lt - 2.25) / 0.25;
-        drawStarFlare(lerp(-200, W + 200, easeOutCubic(bp)), CY, 130, '#38bdf8', Math.sin(bp * Math.PI) * 0.72, 5.2);
+        const pa = Math.sin(bp * Math.PI);
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = lerp(5, 1, bp); ctx.globalAlpha = pa * 0.55;
+        ctx.beginPath(); ctx.arc(CX, CY, lerp(60, 520, easeOutCubic(bp)), 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
       } else {
         // 31.3 – 34.45s (3.15s): Snappy KTX Battery Illustration + "KTX형 배터리로" (on continuous cosmic blue!)
         const p = (lt - 2.50) / 3.15;
@@ -1522,8 +1527,35 @@
         });
       }
     } else if (lt < 6.20) {
+      // Multi-directional shooting-star streaks fanning across varied angles (replaces repetitive single horizontal comet!)
       const bp = (lt - 5.65) / 0.55;
-      drawStarFlare(lerp(-240, W + 240, easeOutCubic(bp)), CY, 110, '#38bdf8', Math.sin(bp * Math.PI) * 0.42, 5.0);
+      const comets = [
+        { x0: -120, y0: H * 0.22, x1: W + 160, y1: H * 0.62, d: 0.00, w: 3.6, col: '#bae6fd' },
+        { x0: -140, y0: H * 0.78, x1: W + 140, y1: H * 0.28, d: 0.08, w: 3.0, col: '#38bdf8' },
+        { x0: W * 0.15, y0: -80,  x1: W * 0.92, y1: H + 80,  d: 0.14, w: 2.6, col: '#ffffff' },
+        { x0: W + 120, y0: H * 0.34, x1: -140, y1: H * 0.70, d: 0.10, w: 2.8, col: '#7dd3fc' },
+        { x0: W * 0.05, y0: H + 60,  x1: W * 0.85, y1: -80,  d: 0.18, w: 2.4, col: '#e0f2fe' }
+      ];
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (const c of comets) {
+        const cp = clamp((bp - c.d) / (1 - c.d), 0, 1);
+        if (cp <= 0 || cp >= 1) continue;
+        const headP = easeOutCubic(cp);
+        const tailP = easeOutCubic(clamp(cp - 0.26, 0, 1));
+        const hx = lerp(c.x0, c.x1, headP), hy = lerp(c.y0, c.y1, headP);
+        const tx = lerp(c.x0, c.x1, tailP), ty = lerp(c.y0, c.y1, tailP);
+        const ca = Math.sin(cp * Math.PI);
+        const cg = ctx.createLinearGradient(tx, ty, hx, hy);
+        cg.addColorStop(0, 'rgba(56,189,248,0)');
+        cg.addColorStop(0.65, c.col);
+        cg.addColorStop(1, '#ffffff');
+        ctx.strokeStyle = cg; ctx.lineWidth = c.w; ctx.lineCap = 'round';
+        ctx.globalAlpha = ca * 0.82;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.globalAlpha = ca * 0.92;
+        ctx.beginPath(); ctx.arc(hx, hy, c.w * 1.15, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
     } else if (lt < 9.80) {
       // 35.0 – 38.6s: EXTEND (3.6s) on the SAME continuous cosmic blue -> seamlessly hands off to Hyperspeed!
       const ep = (lt - 6.20) / 3.60;
@@ -1638,7 +1670,7 @@
         });
       } else {
         const p = (bp - 1.56) / 1.04, pin = clamp(p / 0.28, 0, 1), pout = clamp((p - 0.78) / 0.22, 0, 1);
-        drawTextLightScatter(CX, CY, t, easeOutCubic(pin) * (1 - pout) * 0.90, '250, 195, 40', 540);
+        drawTextLightScatter(CX, CY, t, easeOutCubic(pin) * (1 - pout) * 1.38, '250, 198, 42', 640);
         drawColorIgniteText('빛나는 10년', CX, CY, clamp((p - 0.14) / 0.46, 0, 1), t, PAL.white, PAL.gold, {
           size: 176, tracking: -4, alpha: easeOutCubic(pin) * (1 - pout),
           scale: lerp(1.16, 1.0, easeOutExpo(pin)), glowColor: '#facc15', glowBlur: 14
@@ -1726,11 +1758,11 @@
       ctx.restore();
     }
 
-    // Centerpiece tight keynote Paperozi FUTURE RIDE — ultra-slow 3.6s cinematic fade-in + Volumetric Light Scatter!
+    // Centerpiece tight keynote Paperozi FUTURE RIDE — ultra-slow 3.6s fade-in + subtle delicate scatter!
     const pHero = smoothstep(ft, 1.65, 5.25);
     if (pHero > 0.01) {
       const slowDrift = norm(ft, 1.65, 11.45);
-      drawTextLightScatter(CX, CY + 20, t, pHero * 0.82, '56, 189, 248', 680);
+      drawTextLightScatter(CX, CY + 20, t, pHero * 0.34, '56, 189, 248', 620);
       drawColorIgniteText('FUTURE RIDE', CX, CY + 24, smoothstep(ft, 2.85, 5.95), t, PAL.white, PAL.blue, {
         size: 194, weight: 900, italic: false, tracking: -5,
         scale: lerp(0.95, 1.04, slowDrift), alpha: pHero,
