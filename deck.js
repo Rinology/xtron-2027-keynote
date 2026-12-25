@@ -48,9 +48,9 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S3: 10-Year History (6-Step: Q1 Left-Text/Right-Photo, Q3S Left-Photo/Right-Text, Q MAX, PRO/PRO MAX, Bridge) -->
-  <section class="slide" data-section="01 · 10주년" data-title="10년 히스토리 (Q1 → 현재는?)" data-max-step="5" data-step="0"
-    data-notes="[6-Step 구성]\n0) '퀄리스포츠의 첫 출발' 한 줄.\n1) Q1 (2017) — 좌 텍스트 · 우 사진 (화이트 Q1 스튜디오 컷).\n2) Q3S (2019) — 좌 사진 · 우 텍스트 (그레이 Q3S 스튜디오 컷).\n3) '선택의 폭을 넓히다' + Q MAX(2021).\n4) '본격적인 엑스트론의 시대' + PRO(2024) · PRO MAX(2026) 천천히 등장.\n5) '엑스트론의 현재는?' 느린 페이드인 → 다음 클릭으로 X AUTO 영상 재생!">
+  <!-- S3: 10-Year History (7-Step: Q1, Q3S, Q MAX, Q TOUR, PRO/PRO MAX, Bridge) -->
+  <section class="slide" data-section="01 · 10주년" data-title="10년 히스토리 (Q1 → 현재는?)" data-max-step="6" data-step="0"
+    data-notes="[7-Step 구성]\n0) '퀄리스포츠의 첫 출발' 한 줄.\n1) Q1 (2017) — 좌 텍스트 · 우 사진 (화이트 Q1).\n2) Q3S (2019) — 좌 사진 · 우 텍스트 (그레이 Q3S).\n3) Q MAX (2021) — 좌 텍스트 · 우 사진 (블루 Q MAX · 풀서스펜션).\n4) Q TOUR (2023) — 좌 사진 · 우 텍스트 (실버 Q TOUR · 36V 20Ah 탑재).\n5) '본격적인 엑스트론의 시대' + PRO(2024) · PRO MAX(2026) 천천히 등장.\n6) '엑스트론의 현재는?' 느린 페이드인 → 다음 클릭으로 X AUTO 영상 재생!">
     <div class="history-stage">
       <div class="history-scene show" data-hstep="0">
         <h2 class="hero-title auto-in d1" style="font-size:clamp(36px,4.8vw,86px);white-space:nowrap;">퀄리스포츠의 <span class="accent-text">첫 출발</span></h2>
@@ -86,16 +86,37 @@ const SLIDES_HTML = `
         </div>
       </div>
 
-      <div class="history-scene" data-hstep="3">
-        <h2 class="slide-title history-dual-title">선택의 폭을 넓히다</h2>
-        <img src="assets/images/03_2021_q_max.png" alt="Q MAX" class="q1-hero-img">
-        <div class="history-label-block">
-          <div class="history-model-name" style="font-size:clamp(34px,4vw,62px);">Q MAX</div>
-          <div class="history-model-year">2021</div>
+      <div class="history-scene is-split" data-hstep="3">
+        <div class="history-split">
+          <div class="history-copy">
+            <div class="history-year-pill">2021 · FULL SUSPENSION</div>
+            <div class="history-split-name">Q MAX</div>
+            <div class="history-accent-bar"></div>
+            <h3 class="history-split-headline">풀서스펜션으로 완성한 승차감</h3>
+            <p class="history-split-desc">노면 충격을 부드럽게 흡수하는<br>풀서스펜션 폴딩 전기자전거</p>
+          </div>
+          <div class="history-photo-wrap">
+            <img src="assets/images/03_2021_q_max.png" alt="Q MAX Blue" class="history-cutout-img">
+          </div>
         </div>
       </div>
 
-      <div class="history-scene" data-hstep="4">
+      <div class="history-scene is-split is-reversed" data-hstep="4">
+        <div class="history-split is-reversed">
+          <div class="history-photo-wrap">
+            <img src="assets/images/03b_2023_q_tour.png" alt="Q TOUR Silver" class="history-cutout-img">
+          </div>
+          <div class="history-copy">
+            <div class="history-year-pill">2023 · LONG RANGE</div>
+            <div class="history-split-name">Q TOUR</div>
+            <div class="history-accent-bar"></div>
+            <h3 class="history-split-headline">36V 20Ah 대용량 배터리 탑재</h3>
+            <p class="history-split-desc">한 번의 충전으로 더 멀리 달리는<br>장거리 투어링 전기자전거</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-scene" data-hstep="5">
         <h2 class="slide-title history-dual-title">본격적인 엑스트론의 시대</h2>
         <div class="history-dual">
           <div class="history-dual-item">
@@ -115,7 +136,7 @@ const SLIDES_HTML = `
         </div>
       </div>
 
-      <div class="history-scene" data-hstep="5">
+      <div class="history-scene" data-hstep="6">
         <h2 class="hero-title history-final-q" style="font-size:clamp(40px,5.2vw,92px);">엑스트론의 <span class="accent-text">현재는?</span></h2>
       </div>
     </div>
