@@ -162,13 +162,24 @@
   const canvas = document.getElementById('stage');
   const ctx = canvas.getContext('2d', { alpha: false });
   const W = 1920, H = 1080, CX = W / 2, CY = H / 2;
-  const DURATION = 75.0;
+  const PRE_INTRO = 0.0;
+  const DURATION = 75.0; // Clean 75s Neon Intro (no glitch pre-intro)
 
-  // High-res upscaled XTRON x qualisports brand logo
+  // High-res upscaled XTRON x qualisports brand logo + XTRON glitch pre-intro logos
   const logoImg = new Image();
   let logoReady = false;
   logoImg.onload = () => { logoReady = logoImg.naturalWidth > 0; };
   logoImg.src = '../assets/images/logo_hi_full.png?v=12';
+
+  const xtronLogoImg = new Image();
+  let xtronLogoReady = false;
+  xtronLogoImg.onload = () => { xtronLogoReady = xtronLogoImg.naturalWidth > 0; };
+  xtronLogoImg.src = '../assets/images/xtron_hi_logo.png';
+
+  const xtronMarkImg = new Image();
+  let xtronMarkReady = false;
+  xtronMarkImg.onload = () => { xtronMarkReady = xtronMarkImg.naturalWidth > 0; };
+  xtronMarkImg.src = '../assets/images/xtron_x_mark.png';
 
   // Deterministic PRNG
   function mulberry32(seed) {
@@ -1824,29 +1835,166 @@
   }
 
   // =========================================================================
+  // 00. PRE-INTRO: XTRON Logo Digital Glitch (0.00 - 3.00s) -> Explodes into Warp!
+  // =========================================================================
+  function renderXtronGlitchPreIntro(t) {
+    // Pure pitch black stage
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, W, H);
+
+    // Deterministic per-frame pseudo-random generator (30fps quantized for crisp digital glitch)
+    const frameSeed = Math.floor(t * 30) + 1;
+    const gr = mulberry32(frameSeed * 7919 + 4242);
+
+    const isMark = t >= 1.65;
+    const img = isMark ? xtronMarkImg : xtronLogoImg;
+    const ready = isMark ? xtronMarkReady : xtronLogoReady;
+
+    // Glitch intensity schedule (bursts at 0.14-0.42s, 0.78-1.04s, 1.32-1.65s, 1.65-1.92s, 2.24-2.46s, 2.64-3.00s)
+    const burst = (a, b) => (t >= a && t <= b ? Math.sin(((t - a) / (b - a)) * Math.PI) : 0);
+    const gAmp = Math.max(
+      burst(0.10, 0.42) * 0.95,
+      burst(0.76, 1.04) * 0.85,
+      burst(1.30, 1.66) * 1.15,
+      burst(1.64, 1.92) * 1.10,
+      burst(2.22, 2.48) * 0.90,
+      smoothstep(t, 2.62, 2.96) * 1.35
+    );
+
+    // Subtle cyan energy glow building behind X mark right before warp launch
+    if (isMark) {
+      const glowP = smoothstep(t, 1.75, 2.95);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const rg = ctx.createRadialGradient(CX, CY, 10, CX, CY, lerp(260, 620, glowP));
+      rg.addColorStop(0, `rgba(56, 189, 248, ${0.28 * glowP})`);
+      rg.addColorStop(0.5, `rgba(37, 99, 235, ${0.12 * glowP})`);
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    if (ready) {
+      const srcW = isMark ? img.naturalWidth * 0.915 : img.naturalWidth; // crop tiny T-bar edge on x_mark
+      const srcH = img.naturalHeight;
+      const baseScale = isMark
+        ? lerp(0.94, 1.14, smoothstep(t, 1.65, 2.92)) * (1 + smoothstep(t, 2.82, 3.0) * 0.55)
+        : lerp(0.97, 1.03, norm(t, 0.0, 1.65));
+      const drawW = (isMark ? 430 : 940) * baseScale;
+      const drawH = drawW * (srcH / srcW);
+      const x0 = CX - drawW / 2;
+      const y0 = CY - drawH / 2;
+
+      // Micro flicker alpha on heavy glitch frames
+      const fadeIn = smoothstep(t, 0.02, 0.14);
+      const flicker = (gAmp > 0.65 && gr() > 0.78) ? 0.52 : 1.0;
+
+      // Offscreen tinted RGB chromatic split during glitch bursts (subtle cyan + magenta edge)
+      if (gAmp > 0.12) {
+        const shift = (8 + gr() * 26) * gAmp;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = fadeIn * clamp(gAmp * 0.42, 0, 0.50);
+        ctx.filter = 'drop-shadow(0 0 10px rgba(56,189,248,0.9))';
+        ctx.drawImage(img, 0, 0, srcW, srcH, x0 - shift, y0 + (gr() - 0.5) * 6 * gAmp, drawW, drawH);
+        ctx.filter = 'drop-shadow(0 0 10px rgba(236,72,153,0.85))';
+        ctx.drawImage(img, 0, 0, srcW, srcH, x0 + shift, y0 + (gr() - 0.5) * 6 * gAmp, drawW, drawH);
+        ctx.filter = 'none';
+        ctx.restore();
+      }
+
+      // Main crisp white logo rendered in horizontal glitch slices!
+      const slices = gAmp > 0.08 ? 18 : 1;
+      ctx.save();
+      ctx.globalAlpha = fadeIn * flicker;
+      for (let s = 0; s < slices; s++) {
+        const syNorm = s / slices;
+        const shNorm = 1 / slices;
+        const sy = syNorm * srcH;
+        const sh = shNorm * srcH;
+        const dy = y0 + syNorm * drawH;
+        const dh = shNorm * drawH + 1;
+        const hitSlice = gAmp > 0.08 && gr() < (0.35 + gAmp * 0.45);
+        const dxOffset = hitSlice ? (gr() - 0.5) * 95 * gAmp : 0;
+        ctx.drawImage(img, 0, sy, srcW, sh, x0 + dxOffset, dy, drawW, dh);
+      }
+      ctx.restore();
+
+      // Thin horizontal digital tear / static scan bars during intense glitch moments
+      if (gAmp > 0.25) {
+        ctx.save();
+        const barCount = Math.floor(4 + gAmp * 10);
+        for (let b = 0; b < barCount; b++) {
+          const by = y0 - 40 + gr() * (drawH + 80);
+          const bh = 2 + gr() * 7;
+          const bw = 120 + gr() * 540;
+          const bx = x0 - 120 + gr() * (drawW + 240 - bw);
+          ctx.fillStyle = gr() > 0.35 ? 'rgba(255,255,255,0.65)' : (gr() > 0.5 ? 'rgba(56,189,248,0.65)' : 'rgba(0,0,0,0.92)');
+          ctx.fillRect(bx, by, bw, bh);
+        }
+        ctx.restore();
+      }
+    }
+
+    // Subtle dark scanline texture across full frame
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
+    for (let y = 0; y < H; y += 6) ctx.fillRect(0, y, W, 1);
+    ctx.restore();
+
+    // Crisp white-cyan glitch flash at 2.86 - 3.00s bridging directly into Cosmic Warp Launch!
+    if (t > 2.84) {
+      const fp = smoothstep(t, 2.84, 3.00);
+      ctx.save();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.globalAlpha = fp * 0.88;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+  }
+
+  // =========================================================================
   // Master Dispatcher & HUD Controls
   // =========================================================================
   function getSceneName(t) {
-    if (t < 2.0)  return '00 COSMIC WARP LAUNCH';
-    if (t < 10.0) return '01 OPENING · 10년의 이야기';
-    if (t < 14.0) return '02 도전에서 기준까지';
-    if (t < 23.2) return '03 Q-SERIES';
-    if (t < 28.4) return '04 48V PERFORMANCE';
-    if (t < 38.6) return '05 배터리 진화 → EXTEND';
-    if (t < 46.6) return '06 10년의 여정 · 믿음';
+    if (t < PRE_INTRO) return '00 XTRON LOGO GLITCH';
+    const mt = t - PRE_INTRO;
+    if (mt < 2.0)  return '00 COSMIC WARP LAUNCH';
+    if (mt < 10.0) return '01 OPENING · 10년의 이야기';
+    if (mt < 14.0) return '02 도전에서 기준까지';
+    if (mt < 23.2) return '03 Q-SERIES';
+    if (mt < 28.4) return '04 48V PERFORMANCE';
+    if (mt < 38.6) return '05 배터리 진화 → EXTEND';
+    if (mt < 46.6) return '06 10년의 여정 · 믿음';
     return '07 FUTURE RIDE FINALE';
   }
 
   function renderFrame(t) {
-    renderUnifiedBackground(t);
-    if (t < 2.0)       return; // Crisp 2.0s Cosmic Warp Launch!
-    else if (t < 10.0) renderOpeningFG(t - 2.0);
-    else if (t < 14.0) renderChallengeFG(t - 2.0);
-    else if (t < 23.2) renderQSeriesFG(t - 2.0);
-    else if (t < 28.4) renderPerformanceFG(t - 2.0);
-    else if (t < 38.6) renderBatteryExtendFG(t);
-    else if (t < 46.6) renderJourneyFG(t - 4.9);
-    else               renderFinaleFG(t - 4.9);
+    if (t < PRE_INTRO) {
+      renderXtronGlitchPreIntro(t);
+      return;
+    }
+    const mt = t - PRE_INTRO;
+    renderUnifiedBackground(mt);
+    if (mt < 2.0) {
+      // Smooth flash decay right at 3.00s -> 3.35s coming out of XTRON glitch
+      if (mt < 0.35) {
+        ctx.save();
+        ctx.fillStyle = '#e0f2fe';
+        ctx.globalAlpha = (1 - easeOutCubic(mt / 0.35)) * 0.82;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+      return;
+    }
+    else if (mt < 10.0) renderOpeningFG(mt - 2.0);
+    else if (mt < 14.0) renderChallengeFG(mt - 2.0);
+    else if (mt < 23.2) renderQSeriesFG(mt - 2.0);
+    else if (mt < 28.4) renderPerformanceFG(mt - 2.0);
+    else if (mt < 38.6) renderBatteryExtendFG(mt);
+    else if (mt < 46.6) renderJourneyFG(mt - 4.9);
+    else                renderFinaleFG(mt - 4.9);
   }
 
   let playing = true;
@@ -1864,9 +2012,16 @@
   const bgmAudio = document.getElementById('bgm-audio');
   const urlParams = new URLSearchParams(window.location.search);
   const isExportMode = urlParams.get('export') === '1';
+  const isEmbedMode = urlParams.get('embed') === '1';
+  let embedEndedNotified = false;
+
+  if (isEmbedMode) {
+    hud.style.display = 'none';
+    playing = false;
+  }
 
   function syncAudio(playNow) {
-    if (!bgmAudio || isExportMode) return;
+    if (!bgmAudio || isExportMode || isEmbedMode) return;
     if (Math.abs((bgmAudio.currentTime || 0) - currentTime) > 0.15) {
       try { bgmAudio.currentTime = clamp(currentTime, 0, DURATION); } catch (_) {}
     }
@@ -1891,11 +2046,49 @@
       } else {
         currentTime += dt;
       }
-      if (currentTime >= DURATION) { currentTime = DURATION; playing = false; syncAudio(false); }
+      if (currentTime >= DURATION) {
+        currentTime = DURATION;
+        playing = false;
+        syncAudio(false);
+        if (isEmbedMode && !embedEndedNotified) {
+          embedEndedNotified = true;
+          try { window.parent.postMessage({ type: 'neonIntroEnded' }, '*'); } catch (_) {}
+        }
+      }
     }
     renderFrame(currentTime);
     updateHUD();
     requestAnimationFrame(tick);
+  }
+
+  if (isEmbedMode) {
+    window.addEventListener('message', (e) => {
+      const msg = e.data && e.data.type;
+      if (msg === 'neonPlay') {
+        if (currentTime >= DURATION - 0.05) currentTime = 0;
+        embedEndedNotified = false;
+        playing = true;
+        syncAudio(true);
+      } else if (msg === 'neonPause') {
+        playing = false;
+        syncAudio(false);
+      } else if (msg === 'neonToggle') {
+        if (currentTime >= DURATION - 0.05) currentTime = 0;
+        embedEndedNotified = false;
+        playing = !playing;
+        syncAudio(playing);
+      } else if (msg === 'neonRestart') {
+        currentTime = 0;
+        embedEndedNotified = false;
+        playing = true;
+        syncAudio(true);
+      } else if (msg === 'neonStop') {
+        playing = false;
+        currentTime = 0;
+        embedEndedNotified = false;
+        syncAudio(false);
+      }
+    });
   }
 
   btnPlay.addEventListener('click', () => {
@@ -1942,9 +2135,9 @@
     const fps = parseInt(urlParams.get('fps') || '30', 10);
     const dur = parseFloat(urlParams.get('dur') || String(DURATION));
     const totalFrames = Math.round(fps * dur);
-    // Wait until logo image finishes loading (max 3s)
+    // Wait until all logo images finish loading (max 3s)
     const tStart = performance.now();
-    while (!logoReady && performance.now() - tStart < 3000) {
+    while ((!logoReady || !xtronLogoReady || !xtronMarkReady) && performance.now() - tStart < 3000) {
       await new Promise(r => setTimeout(r, 50));
     }
     for (let f = 0; f < totalFrames; f++) {

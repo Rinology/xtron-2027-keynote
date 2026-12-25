@@ -13,21 +13,16 @@
 const SLIDES_HTML = `
   <!-- ==================== SECTION 1: 10주년 ==================== -->
 
-  <!-- S1: Video 1 (75s Integrated 10th Anniversary + FUTURE RIDE Intro -> Auto Fade to S2) -->
-  <section class="slide full-bleed" data-section="01 · 10주년" data-title="[영상 ①] 10주년 · FUTURE RIDE 인트로 (75초)"
-    data-notes="[영상 ①] 10주년 기념 + FUTURE RIDE 통합 인트로 (1분 15초).\n0~60초 본편 영상 → 60~75초 로고·FUTURE RIDE 네온 홀드 & 페이드아웃.\n영상이 끝나면 자동으로 페이드인/아웃되며 바로 '퀄리스포츠의 첫 출발' 2번 슬라이드로 이어집니다.">
-    <div class="video-stage" data-video-src="assets/videos/section1_10th.mp4" data-auto-next="true">
-      <video playsinline preload="metadata"></video>
-      <div class="video-fallback">
-        <div class="play-badge">▶</div>
-        <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 01 · INTRO VIDEO (75초)</div>
-        <h2>10주년 기념 · FUTURE RIDE 인트로</h2>
-        <p>아래 경로에 MP4 영상을 배치하면 이 슬라이드에서 바로 재생됩니다.</p>
-        <div class="video-path-chip">assets/videos/section1_10th.mp4</div>
-      </div>
-      <div class="video-controls-bar">
-        <button type="button" class="js-play-toggle">▶ 재생 / 일시정지</button>
-        <button type="button" class="js-restart" style="background:rgba(255,255,255,0.16);color:#fff;">↺ 처음부터</button>
+  <!-- S1: Native HTML 75s Integrated Neon Intro (Full Resolution Canvas -> Auto Fade to S2) -->
+  <section class="slide full-bleed" data-section="01 · 10주년" data-title="[영상 ①] 10주년 · FUTURE RIDE 네온 인트로 (HTML 75초)"
+    data-notes="[영상 ①] 고해상도 네온 인트로 HTML 직접 연동 (1분 15초).\n하단 재생 버튼을 누르면 75초 음원과 함께 재생되고, 끝나면 자동으로 페이드아웃/페이드인되며 2번 슬라이드('퀄리스포츠의 첫 출발')로 넘어갑니다.">
+    <div class="neon-intro-stage" style="position:relative;width:100%;height:100%;background:#000;">
+      <iframe id="neonIntroFrame" src="intro-videos/intro-glossy-neon.html?embed=1"
+        allow="autoplay"
+        style="width:100%;height:100%;border:0;display:block;background:#000;pointer-events:none;"></iframe>
+      <div class="video-controls-bar" id="neonControlsBar" style="display:flex;z-index:25;transition:opacity 0.35s;">
+        <button type="button" id="btnNeonPlay">▶ 재생 / 일시정지</button>
+        <button type="button" id="btnNeonRestart" style="background:rgba(255,255,255,0.16);color:#fff;">↺ 처음부터</button>
       </div>
     </div>
   </section>
@@ -331,6 +326,7 @@ const SLIDES_HTML = `
   <section class="slide has-fx-bg" data-section="02 · X AUTO" data-title="보증(3천→5천→1만 파괴) 및 정기정비" data-max-step="1" data-step="0"
     data-notes="[2-Step 구성]\n0) 진입 시 흐릿한 인트로 배경 효과와 함께 0km 대기 상태.\n1) 다음(→/클릭) → 3,000 → 5,000 → 10,000km 스매시 카운트업 + 하단 안내 등장.\nR 키로 언제든 다시 재생할 수 있습니다.">
     <canvas class="slide-fx-canvas fx-blur-soft" id="warrantyBgFxCanvas"></canvas>
+    <canvas class="slide-fx-canvas" id="warrantyShatterCanvas" style="z-index:4;"></canvas>
     <div style="text-align:center;position:relative;z-index:2;">
       <div class="eyebrow auto-in d1">무상보증 (예정)</div>
       <div class="warranty-center-wrap">
@@ -537,10 +533,11 @@ const SLIDES_HTML = `
         </div>
       </div>
       <div class="urban-card-slot u-mini">
-        <div class="urban-top-badge" style="color:var(--accent);">28.5Ah 장착 가능</div>
+        <div class="urban-top-badge" style="color:#c084fc;">28.5Ah 장착 가능</div>
         <div class="urban-img-box"><img src="assets/images/urban_mini.png" alt="엑스트론 어반 미니"></div>
         <div class="urban-meta-fixed">
           <div class="bike-name accent-text" style="font-size:clamp(24px,2.3vw,38px);">엑스트론 어반 미니</div>
+          <div class="bike-meta urban-new-meta">16″ <span class="new-text-tag">NEW</span></div>
         </div>
       </div>
     </div>
@@ -552,7 +549,7 @@ const SLIDES_HTML = `
     <div class="studio-fullbleed">
       <img src="assets/images/mega_battery.png" alt="48V 28.5Ah Mega Battery" class="bg-shift-right">
       <div class="studio-overlay left-grad">
-        <h2 class="hero-title auto-in d1" style="color:#ffffff;font-size:clamp(42px,5.2vw,92px);">48V <span style="color:#38bdf8;">28.5Ah</span></h2>
+        <h2 class="hero-title auto-in d1" style="color:#ffffff;font-size:clamp(42px,5.2vw,92px);">48V <span style="color:#c084fc;">28.5Ah</span></h2>
         <p class="auto-in d2" style="font-size:clamp(19px,1.8vw,30px);color:#cbd5e1;margin-top:2vh;line-height:1.5;">
           20Ah 대비 <strong style="color:#ffffff;font-size:1.18em;">+42.5%</strong> 대용량 메가배터리<br>X AUTO · MAX · 어반 미니 선택 장착 출고
         </p>
@@ -603,7 +600,7 @@ const SLIDES_HTML = `
   <!-- S19: Video 4 -->
   <section class="slide full-bleed" data-section="04 · 제니 & 파트너십" data-title="[영상 ④] 엑스트론 가이드 영상"
     data-notes="[영상 ④] 엑스트론 가이드(AS) 소개 영상 (20~30초).">
-    <div class="video-stage" data-video-src="XTRON_GUIDE.mp4">
+    <div class="video-stage" data-video-src="XTRON_GUIDE.mp4" data-auto-next="true">
       <video playsinline preload="metadata"></video>
       <div class="video-fallback">
         <div class="play-badge">▶</div>
@@ -633,7 +630,23 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S23: Xenie Mobile + PC Dual Interactive Demo (5 Real Crisp Screens Synced) -->
+  <!-- S29: Xenie 4 Features Dedicated Text Slide -->
+  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="제니 4대 기능 안내"
+    data-notes="제니에 포함된 4가지 핵심 기능을 먼저 안내한 뒤, 다음 슬라이드에서 모바일·PC 실화면 시연으로 이어집니다.">
+    <div>
+      <div style="text-align:center;">
+        <h2 class="slide-title auto-in d1">클릭 몇 번으로 찾는 <span class="accent-text">정확한 정비 해답</span></h2>
+      </div>
+      <div class="features-4-grid">
+        <div class="feat-item auto-in d2"><h3>01 · 스무고개 자가진단</h3><p>증상을 선택해 원인과 해결 가이드로 즉시 연결</p></div>
+        <div class="feat-item auto-in d3"><h3>02 · 부품별 가이드</h3><p>자전거 위치에 따른 자주 묻는 증상과 점검법</p></div>
+        <div class="feat-item auto-in d4"><h3>03 · 빠른 답변 (FAQ)</h3><p>현장에서 가장 빈번한 문의와 링크 공유 지원</p></div>
+        <div class="feat-item auto-in d5"><h3>04 · 통합 매뉴얼 검색</h3><p>키워드 하나로 사진·순서도·정비 영상 즉시 검색</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S30: Xenie Mobile + PC Dual Interactive Demo (5 Real Crisp Screens Synced) -->
   <section class="slide" data-section="04 · 제니 & 파트너십" data-title="제니 모바일 · PC 시연 (5-Step 실화면)" data-max-step="4" data-step="0"
     data-notes="[5-Step 모바일 + PC 실화면 동시 시연]\n0) 제니 시작 → 1) 전원 켜짐 질문 → 2) 배터리 체결 질문 → 3) 1차 진단 결과 → 4) 최종 상세 매뉴얼.">
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;">
@@ -668,22 +681,6 @@ const SLIDES_HTML = `
       </div>
       <div class="phone-step-dots" id="phoneDots" style="margin-top:2.2vh;">
         <span class="phone-dot on"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- S22: Xenie 4 Features Dedicated Text Slide -->
-  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="제니 4대 기능 안내"
-    data-notes="제니에 포함된 4가지 핵심 기능을 텍스트 전용 페이지로 깔끔하게 안내합니다.">
-    <div>
-      <div style="text-align:center;">
-        <h2 class="slide-title auto-in d1">클릭 몇 번으로 찾는 <span class="accent-text">정확한 정비 해답</span></h2>
-      </div>
-      <div class="features-4-grid">
-        <div class="feat-item auto-in d2"><h3>01 · 스무고개 자가진단</h3><p>증상을 선택해 원인과 해결 가이드로 즉시 연결</p></div>
-        <div class="feat-item auto-in d3"><h3>02 · 부품별 가이드</h3><p>자전거 위치에 따른 자주 묻는 증상과 점검법</p></div>
-        <div class="feat-item auto-in d4"><h3>03 · 빠른 답변 (FAQ)</h3><p>현장에서 가장 빈번한 문의와 링크 공유 지원</p></div>
-        <div class="feat-item auto-in d5"><h3>04 · 통합 매뉴얼 검색</h3><p>키워드 하나로 사진·순서도·정비 영상 즉시 검색</p></div>
       </div>
     </div>
   </section>
@@ -911,132 +908,46 @@ const SLIDES_HTML = `
   const themeBtn = document.getElementById('btnTheme');
   const sfxBtn = document.getElementById('btnSfx');
 
-  // ---------- Subtle Keynote SFX Engine (Web Audio API + Real eCVT Shift Audio) ----------
+  // ---------- Minimal Keynote SFX (Auto-Shift eCVT + Smash Impacts Only) ----------
   const KeynoteSFX = (() => {
     let enabled = true;
-    let ac = null;
-    let pinkBuf = null;
-
-    function getCtx() {
-      if (!enabled) return null;
-      if (!ac) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-        ac = new AudioCtx();
-      }
-      if (ac.state === 'suspended') ac.resume().catch(() => {});
-      return ac;
+    function updateBtn() {
+      if (sfxBtn) sfxBtn.textContent = enabled ? '🔊 효과음 (M)' : '🔇 효과음 꺼짐 (M)';
     }
+    updateBtn();
 
-    function getPinkBuffer(ctx) {
-      if (pinkBuf && pinkBuf.sampleRate === ctx.sampleRate) return pinkBuf;
-      const len = ctx.sampleRate * 2;
-      const buf = ctx.createBuffer(2, len, ctx.sampleRate);
-      for (let ch = 0; ch < 2; ch++) {
-        const out = buf.getChannelData(ch);
-        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        for (let i = 0; i < len; i++) {
-          const white = Math.random() * 2 - 1;
-          b0 = 0.99886 * b0 + white * 0.0555179;
-          b1 = 0.99332 * b1 + white * 0.0750759;
-          b2 = 0.96900 * b2 + white * 0.1538520;
-          b3 = 0.86650 * b3 + white * 0.3104856;
-          b4 = 0.55000 * b4 + white * 0.5329522;
-          b5 = -0.7616 * b5 - white * 0.0168980;
-          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.05;
-          b6 = white * 0.115926;
-        }
-      }
-      pinkBuf = buf;
-      return buf;
+    function makePool(src, count = 3) {
+      return {
+        idx: 0,
+        items: Array.from({ length: count }, () => { const a = new Audio(src); a.preload = 'auto'; return a; })
+      };
     }
-
-    function playNoiseSweep(dur, fStart, fPeak, fEnd, vol, q = 0.9) {
-      const ctx = getCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const src = ctx.createBufferSource();
-      src.buffer = getPinkBuffer(ctx);
-      const filt = ctx.createBiquadFilter();
-      filt.type = 'bandpass';
-      filt.Q.setValueAtTime(q, now);
-      filt.frequency.setValueAtTime(fStart, now);
-      filt.frequency.exponentialRampToValueAtTime(fPeak, now + dur * 0.38);
-      filt.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
-
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(vol, now + dur * 0.30);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-      src.connect(filt);
-      filt.connect(gain);
-      gain.connect(ctx.destination);
-      src.start(now, Math.random() * 0.8, dur + 0.02);
-    }
-
-    function playSoftSub(fStart, fEnd, dur, vol) {
-      const ctx = getCtx();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(fStart, now);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(24, fEnd), now + dur * 0.55);
-
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(vol, now + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
-    }
-
-    // Real XTRON eCVT shift audio pool (allows rapid overlapping gear shifts!)
-    const ecvtPool = Array.from({ length: 4 }, () => {
-      const a = new Audio('assets/audio/ecvt_shift.wav');
-      a.preload = 'auto';
-      return a;
-    });
-    let ecvtIdx = 0;
+    const ecvtPool = makePool('assets/audio/ecvt_shift.wav', 4);
+    const smashPool = makePool('assets/audio/audiogen/impact.wav', 3);
 
     return {
-      isEnabled: () => enabled,
       toggle: () => {
         enabled = !enabled;
-        if (!enabled) ecvtPool.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (_) {} });
-        if (sfxBtn) sfxBtn.textContent = enabled ? '🔊 효과음 (M)' : '🔇 효과음 꺼짐 (M)';
+        if (!enabled) {
+          ecvtPool.items.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (_) {} });
+          smashPool.items.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (_) {} });
+        }
+        updateBtn();
         return enabled;
       },
-      // 1) Ultra-subtle silky breeze for normal slide transitions
-      softAir: () => playNoiseSweep(0.26, 360, 1450, 420, 0.14, 0.8),
-      // 2) Clean, dry air tap for step-by-step clicks
-      stepTap: () => {
-        playNoiseSweep(0.14, 550, 2100, 680, 0.13, 1.0);
-        playSoftSub(88, 48, 0.09, 0.09);
-      },
-      // 3) Warm cinema air swell for section transition title slides
-      sectionSwell: () => {
-        playNoiseSweep(0.62, 220, 1650, 320, 0.24, 0.75);
-        playSoftSub(68, 36, 0.42, 0.14);
-      },
-      // 4) Restrained weighty impact for key hero moments (Warranty 10,000km, MAX 6, +120만 원, Finale)
       heroImpact: (scale = 1.0) => {
-        playSoftSub(92, 34, 0.55, 0.28 * scale);
-        playNoiseSweep(0.45, 320, 2200, 380, 0.22 * scale, 0.8);
+        if (!enabled) return;
+        const a = smashPool.items[smashPool.idx++ % smashPool.items.length];
+        try {
+          a.pause();
+          a.currentTime = 0;
+          a.volume = Math.min(1.0, 0.72 * scale);
+          a.play().catch(() => {});
+        } catch (_) {}
       },
-      // 5) Celebratory paper confetti pop for raffle draws
-      confettiPop: (isGold = false) => {
-        playSoftSub(115, 42, 0.22, isGold ? 0.26 : 0.20);
-        playNoiseSweep(0.55, 900, 4200, 1200, isGold ? 0.28 : 0.22, 0.65);
-      },
-      // 6) Authentic extracted XTRON eCVT mechanical shift sound!
       ecvtShift: (gear = 2) => {
         if (!enabled) return;
-        const a = ecvtPool[ecvtIdx++ % ecvtPool.length];
+        const a = ecvtPool.items[ecvtPool.idx++ % ecvtPool.items.length];
         try {
           a.pause();
           a.currentTime = 0;
@@ -1046,7 +957,7 @@ const SLIDES_HTML = `
         } catch (_) {}
       },
       stopEcvt: () => {
-        ecvtPool.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (_) {} });
+        ecvtPool.items.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (_) {} });
       }
     };
   })();
@@ -1057,6 +968,62 @@ const SLIDES_HTML = `
   const gifProbe = new Image();
   gifProbe.onload = () => { const imgEl = document.getElementById('xautoExplodedImg'); if (imgEl) imgEl.src = 'assets/images/xauto_exploded.gif'; };
   gifProbe.src = 'assets/images/xauto_exploded.gif';
+
+  // Native HTML Neon Intro (S1) bridge — Audio played directly in parent window so file:// never blocks sound!
+  const neonFrame = document.getElementById('neonIntroFrame');
+  const neonAudio = new Audio('intro-videos/neon_master_75s_dynamic.wav');
+  neonAudio.preload = 'auto';
+  let neonPlaying = false;
+
+  function postToNeon(type) {
+    try { neonFrame?.contentWindow?.postMessage({ type }, '*'); } catch (_) {}
+  }
+  function playNeonIntro(restart = false) {
+    if (restart || neonAudio.ended || neonAudio.currentTime >= 74.9) {
+      neonAudio.currentTime = 0;
+      postToNeon('neonRestart');
+    } else {
+      postToNeon('neonPlay');
+    }
+    neonPlaying = true;
+    neonAudio.play().catch(() => {});
+  }
+  function pauseNeonIntro() {
+    neonPlaying = false;
+    neonAudio.pause();
+    postToNeon('neonPause');
+  }
+  function stopNeonIntro() {
+    neonPlaying = false;
+    neonAudio.pause();
+    try { neonAudio.currentTime = 0; } catch (_) {}
+    postToNeon('neonStop');
+  }
+
+  document.getElementById('btnNeonPlay')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (neonPlaying && !neonAudio.paused) pauseNeonIntro();
+    else playNeonIntro(false);
+  });
+  document.getElementById('btnNeonRestart')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playNeonIntro(true);
+  });
+  neonAudio.addEventListener('ended', () => {
+    neonPlaying = false;
+    if (slides[currentIdx]?.querySelector('#neonIntroFrame')) {
+      goToSlide(currentIdx + 1, 0);
+    }
+  });
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'neonIntroEnded') {
+      neonPlaying = false;
+      neonAudio.pause();
+      if (slides[currentIdx]?.querySelector('#neonIntroFrame')) {
+        goToSlide(currentIdx + 1, 0);
+      }
+    }
+  });
 
   // Videos
   document.querySelectorAll('.video-stage').forEach(stage => {
@@ -1260,9 +1227,10 @@ const SLIDES_HTML = `
         else {
           // 1) Pause clearly at 3,000km
           wTimers.push(setTimeout(() => { numEl.classList.add('tremble'); }, 800));
-          // 2) Smash to 5,000km with number flash
+          // 2) Shatter 3,000km -> 5,000km
           wTimers.push(setTimeout(() => {
             numEl.classList.remove('tremble');
+            fireWarrantyShatter('sm');
             numEl.textContent = '5,000km';
             void numEl.offsetWidth;
             numEl.classList.add('flash-sm');
@@ -1273,9 +1241,10 @@ const SLIDES_HTML = `
             numEl.classList.remove('flash-sm');
             numEl.classList.add('tremble');
           }, 3450));
-          // 4) BIG Smash to 10,000km with bigger flash
+          // 4) BIG Shatter 5,000km -> 10,000km
           wTimers.push(setTimeout(() => {
             numEl.classList.remove('tremble');
+            fireWarrantyShatter('lg');
             numEl.textContent = '10,000km';
             void numEl.offsetWidth;
             numEl.classList.add('flash-lg');
@@ -1291,7 +1260,94 @@ const SLIDES_HTML = `
       wRAF = requestAnimationFrame(tick);
     }, 550));
   }
-  function stopWarrantySmash() { if (wRAF) { cancelAnimationFrame(wRAF); wRAF = null; } wTimers.forEach(clearTimeout); wTimers = []; }
+  function stopWarrantySmash() { if (wRAF) { cancelAnimationFrame(wRAF); wRAF = null; } wTimers.forEach(clearTimeout); wTimers = []; stopWarrantyShatter(); }
+
+  // Shatter Burst (ported from intro-glossy-neon.html drawShatterBurst for 3,000 -> 5,000 -> 10,000km)
+  let shatterRAF = null;
+  function fireWarrantyShatter(tier = 'sm') {
+    stopWarrantyShatter();
+    const canvas = document.getElementById('warrantyShatterCanvas');
+    const numEl = document.getElementById('wNumOnly');
+    if (!canvas || !numEl) return;
+    const rect = numEl.getBoundingClientRect();
+    const cx = rect.width > 0 ? rect.left + rect.width * 0.5 : window.innerWidth * 0.5;
+    const cy = rect.height > 0 ? rect.top + rect.height * 0.5 : window.innerHeight * 0.45;
+    const spreadX = Math.max(240, rect.width * 0.85);
+    const spreadY = Math.max(80, rect.height * 0.72);
+    const isLg = tier === 'lg';
+    const count = isLg ? 72 : 48;
+    const dur = isLg ? 0.78 : 0.62;
+    const bits = Array.from({ length: count }, (_, i) => {
+      const r1 = Math.sin(i * 12.9898 + (isLg ? 7.1 : 1.3)) * 43758.5453;
+      const r2 = Math.sin(i * 78.233 + (isLg ? 3.7 : 2.9)) * 43758.5453;
+      const r3 = Math.sin(i * 39.425 + 5.1) * 43758.5453;
+      const f1 = r1 - Math.floor(r1), f2 = r2 - Math.floor(r2), f3 = r3 - Math.floor(r3);
+      return {
+        x: (f1 - 0.5) * spreadX,
+        y: (f2 - 0.5) * spreadY,
+        vx: (f1 - 0.5) * (isLg ? 1280 : 960),
+        vy: (f2 - 0.5) * (isLg ? 820 : 620) - (isLg ? 140 : 90),
+        size: (isLg ? 9 : 7) + f3 * (isLg ? 22 : 16),
+        rot: f1 * Math.PI * 2,
+        vrot: (f2 - 0.5) * 12,
+        sides: f3 > 0.48 ? 3 : 4,
+        color: f3 > 0.36 ? (isLg ? '#38bdf8' : '#7dd3fc') : '#ffffff'
+      };
+    });
+    const t0 = performance.now();
+    const loop = (now) => {
+      const info = sizeFxCanvas(canvas);
+      if (!info) return;
+      const { ctx: c, W, H } = info;
+      const p = (now - t0) / (dur * 1000);
+      c.clearRect(0, 0, W, H);
+      if (p >= 1) { shatterRAF = null; return; }
+
+      // Brief radial energy ring on shatter impact
+      if (p < 0.55) {
+        const rp = p / 0.55;
+        const ease = 1 - Math.pow(1 - rp, 3);
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        c.strokeStyle = isLg ? '#7dd3fc' : '#bae6fd';
+        c.lineWidth = Math.max(1, (isLg ? 5 : 3.5) * (1 - rp));
+        c.globalAlpha = Math.sin(rp * Math.PI) * (isLg ? 0.5 : 0.35);
+        c.beginPath(); c.arc(cx, cy, 50 + ease * (isLg ? 380 : 260), 0, Math.PI * 2); c.stroke();
+        c.restore();
+      }
+
+      // Flying polygonal glass shards with gravity + rotation
+      c.save();
+      c.translate(cx, cy);
+      for (const b of bits) {
+        const px = b.x + b.vx * p;
+        const py = b.y + b.vy * p + 420 * p * p;
+        c.save();
+        c.translate(px, py);
+        c.rotate(b.rot + b.vrot * p);
+        c.globalAlpha = Math.max(0, (1 - p) * 0.92);
+        c.fillStyle = b.color;
+        c.beginPath();
+        for (let s = 0; s < b.sides; s++) {
+          const ang = (s / b.sides) * Math.PI * 2;
+          const x1 = Math.cos(ang) * b.size, y1 = Math.sin(ang) * b.size;
+          if (s === 0) c.moveTo(x1, y1); else c.lineTo(x1, y1);
+        }
+        c.closePath();
+        c.fill();
+        c.restore();
+      }
+      c.restore();
+
+      shatterRAF = requestAnimationFrame(loop);
+    };
+    shatterRAF = requestAnimationFrame(loop);
+  }
+  function stopWarrantyShatter() {
+    if (shatterRAF) { cancelAnimationFrame(shatterRAF); shatterRAF = null; }
+    const canvas = document.getElementById('warrantyShatterCanvas');
+    if (canvas) { const c = canvas.getContext('2d'); c && c.clearRect(0, 0, canvas.width, canvas.height); }
+  }
   function resetWarrantyUI() {
     stopWarrantySmash();
     const numEl = document.getElementById('wNumOnly');
@@ -1664,7 +1720,6 @@ const SLIDES_HTML = `
 
   function fireConfetti(tier) {
     if (!ctx) return;
-    KeynoteSFX.confettiPop(tier === 'gold');
     const count = tier === 'gold' ? 300 : (tier === 'green' ? 140 : 95);
     const colors = tier === 'gold' ? ['#fde047','#fbbf24','#ffffff','#f59e0b','#fef08a']
       : (tier === 'green' ? ['#74cc47','#34d399','#ffffff','#248ab8'] : ['#248ab8','#38bdf8','#ffffff','#74cc47']);
@@ -1768,9 +1823,7 @@ const SLIDES_HTML = `
   function pauseAllVideos() { document.querySelectorAll('.video-stage video').forEach(v => { if (!v.paused) v.pause(); }); }
 
   let prevSlideIdx = -1;
-  let prevStepVal = -1;
   function renderState() {
-    const isInitialLoad = (prevSlideIdx === -1);
     const slideChanged = (prevSlideIdx !== currentIdx);
     prevSlideIdx = currentIdx;
 
@@ -1778,30 +1831,8 @@ const SLIDES_HTML = `
     const active = slides[currentIdx];
     const step = parseInt(active.dataset.step || '0', 10);
     const maxStep = parseInt(active.dataset.maxStep || '0', 10);
-    const stepChanged = (!slideChanged && prevStepVal !== step);
-    prevStepVal = step;
 
     updateStepEffects(active, step);
-
-    // Trigger subtle Keynote SFX (automatically muted on initial load & video slides!)
-    if (!isInitialLoad && !active.querySelector('.video-stage')) {
-      const title = active.dataset.title || '';
-      const sec = active.dataset.section || '';
-      if (slideChanged) {
-        if (title.startsWith('전환:')) KeynoteSFX.sectionSwell();
-        else if (sec.includes('피날레')) KeynoteSFX.heroImpact(0.85);
-        else KeynoteSFX.softAir();
-      } else if (stepChanged) {
-        const isRaffleBurst = active.classList.contains('raffle-slide') && step === 2;
-        const isUrbanBurst = active.querySelector('#urbanFxCanvas') && step === 1;
-        const isSpeedPlay = active.querySelector('#simSpeedVal') && step === 1;
-        const isWarrantyPlay = active.querySelector('#wNumOnly') && step === 1;
-        const isBonusPlay = active.querySelector('#partnerBonusNum') && step === 1;
-        if (isUrbanBurst) KeynoteSFX.sectionSwell();
-        else if (isBonusPlay) KeynoteSFX.heroImpact(0.82);
-        else if (!isRaffleBurst && !isSpeedPlay && !isWarrantyPlay) KeynoteSFX.stepTap();
-      }
-    }
 
     if (slideChanged) {
       if (active.querySelector('#warpIntroCanvas')) startWarpIntro(); else stopWarpIntro();
@@ -1826,6 +1857,9 @@ const SLIDES_HTML = `
 
     if (slideChanged) {
       pauseAllVideos();
+      if (!active.querySelector('#neonIntroFrame')) {
+        stopNeonIntro();
+      }
       const vStage = active.querySelector('.video-stage.has-video');
       if (vStage) { const vid = vStage.querySelector('video'); vid.currentTime = 0; vid.play().catch(() => {}); }
     }
