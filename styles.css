@@ -78,6 +78,107 @@ html, body {
 .slide.active { opacity: 1; pointer-events: auto; transform: translateY(0); z-index: 2; }
 .slide.full-bleed { padding: 0; }
 
+/* ---------- Per-Section Subtle Geometric Background Patterns (Center-Cleared Ambient Perimeter) ---------- */
+.slide:not(.full-bleed)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+    opacity: 0.72;
+}
+
+/* 01 · 10주년 — Blueprint Tech Grid + 45° Diagonal Hairlines */
+.slide[data-section="01 · 10주년"]:not(.full-bleed)::before {
+    background-image:
+        linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+        repeating-linear-gradient(-45deg, transparent 0 118px, rgba(56, 189, 248, 0.04) 118px 119px);
+    background-size: 64px 64px, 64px 64px, auto;
+}
+[data-theme="light"] .slide[data-section="01 · 10주년"]:not(.full-bleed)::before {
+    background-image:
+        linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        repeating-linear-gradient(-45deg, transparent 0 118px, rgba(0, 102, 204, 0.035) 118px 119px);
+}
+
+/* 02 · X AUTO — Whisper-Soft Concentric eCVT Orbits (No Center Crosshair) */
+.slide[data-section="02 · X AUTO"]:not(.full-bleed)::before {
+    background-image:
+        repeating-radial-gradient(circle at 50% 50%, transparent 0 96px, rgba(56, 189, 248, 0.042) 96px 97px);
+}
+[data-theme="light"] .slide[data-section="02 · X AUTO"]:not(.full-bleed)::before {
+    background-image:
+        repeating-radial-gradient(circle at 50% 50%, transparent 0 96px, rgba(0, 102, 204, 0.038) 96px 97px);
+}
+
+/* 03 · 2027 업그레이드 — Isometric Diamond Structural Lattice */
+.slide[data-section="03 · 2027 업그레이드"]:not(.full-bleed)::before {
+    background-image:
+        repeating-linear-gradient(30deg, transparent 0 68px, rgba(56, 189, 248, 0.045) 68px 69px),
+        repeating-linear-gradient(-30deg, transparent 0 68px, rgba(148, 163, 184, 0.045) 68px 69px);
+}
+[data-theme="light"] .slide[data-section="03 · 2027 업그레이드"]:not(.full-bleed)::before {
+    background-image:
+        repeating-linear-gradient(30deg, transparent 0 68px, rgba(0, 102, 204, 0.04) 68px 69px),
+        repeating-linear-gradient(-30deg, transparent 0 68px, rgba(15, 23, 42, 0.038) 68px 69px);
+}
+
+/* 04 · 제니 & 파트너십 — Precision AI Dot Matrix + Soft Emerald-Cyan Nodes */
+.slide[data-section="04 · 제니 & 파트너십"]:not(.full-bleed)::before {
+    background-image:
+        radial-gradient(circle, rgba(56, 189, 248, 0.14) 1.25px, transparent 1.25px),
+        radial-gradient(circle, rgba(116, 204, 71, 0.11) 1.5px, transparent 1.5px);
+    background-size: 36px 36px, 108px 108px;
+    background-position: 0 0, 18px 18px;
+}
+[data-theme="light"] .slide[data-section="04 · 제니 & 파트너십"]:not(.full-bleed)::before {
+    background-image:
+        radial-gradient(circle, rgba(0, 102, 204, 0.11) 1.25px, transparent 1.25px),
+        radial-gradient(circle, rgba(5, 150, 105, 0.09) 1.5px, transparent 1.5px);
+}
+
+/* 경품 추첨 — Subtle Celebratory Radial Sunburst Rays */
+.slide[data-section="경품 추첨"]:not(.full-bleed)::before {
+    background-image:
+        repeating-conic-gradient(from 0deg at 50% 50%, rgba(251, 191, 36, 0.04) 0deg 4deg, transparent 4deg 18deg),
+        repeating-radial-gradient(circle at 50% 50%, transparent 0 110px, rgba(251, 191, 36, 0.035) 110px 111px);
+}
+[data-theme="light"] .slide[data-section="경품 추첨"]:not(.full-bleed)::before {
+    background-image:
+        repeating-conic-gradient(from 0deg at 50% 50%, rgba(217, 119, 6, 0.04) 0deg 4deg, transparent 4deg 18deg),
+        repeating-radial-gradient(circle at 50% 50%, transparent 0 110px, rgba(217, 119, 6, 0.035) 110px 111px);
+}
+
+/* 행사 안내 — Clean Architectural Floorplan Micro-Grid */
+.slide[data-section="행사 안내"]:not(.full-bleed)::before {
+    background-image:
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+}
+[data-theme="light"] .slide[data-section="행사 안내"]:not(.full-bleed)::before {
+    background-image:
+        linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+/* 04 · 피날레 — Serene Horizontal Horizon Lines + Subtle Star Dust */
+.slide[data-section="04 · 피날레"]:not(.full-bleed)::before {
+    background-image:
+        repeating-linear-gradient(0deg, transparent 0 38px, rgba(56, 189, 248, 0.042) 38px 39px),
+        radial-gradient(circle, rgba(224, 242, 254, 0.12) 1px, transparent 1px);
+    background-size: auto, 76px 76px;
+}
+[data-theme="light"] .slide[data-section="04 · 피날레"]:not(.full-bleed)::before {
+    background-image:
+        repeating-linear-gradient(0deg, transparent 0 38px, rgba(0, 102, 204, 0.038) 38px 39px),
+        radial-gradient(circle, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+}
+
 /* ---------- Auto-Entrance & Slow Deliberate Stagger ---------- */
 .auto-in { opacity: 0; transform: translateY(22px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
 .slide.active .auto-in { opacity: 1; transform: translateY(0); }
@@ -217,6 +318,8 @@ html, body {
     overflow: hidden;
 }
 .history-split {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     align-items: center;
@@ -247,6 +350,8 @@ html, body {
     transform: translateX(0) scale(1);
 }
 .history-cutout-img {
+    position: relative;
+    z-index: 1;
     height: 65vh;
     max-width: none;
     width: auto;
@@ -254,6 +359,74 @@ html, body {
     display: block;
     filter: var(--hero-drop);
     pointer-events: none;
+}
+
+/* Subtle Per-Model Blurred Ambient Backdrop behind Q1 ~ Q TOUR Bikes */
+.theme-q1 .history-photo-wrap::before,
+.theme-q3s .history-photo-wrap::before,
+.theme-qmax .history-photo-wrap::before,
+.theme-qtour .history-photo-wrap::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 50%;
+    width: min(44vw, 620px);
+    height: min(40vh, 420px);
+    transform: translate(-50%, -48%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 45% 42%, var(--bike-glow-a, rgba(148, 163, 184, 0.14)) 0%, var(--bike-glow-b, rgba(56, 189, 248, 0.08)) 46%, transparent 74%);
+    filter: blur(66px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease 0.35s;
+}
+.theme-q1 .history-photo-wrap::after,
+.theme-q3s .history-photo-wrap::after,
+.theme-qmax .history-photo-wrap::after,
+.theme-qtour .history-photo-wrap::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    bottom: 2vh;
+    width: min(36vw, 500px);
+    height: 10vh;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, var(--bike-floor-glow, rgba(148, 163, 184, 0.16)) 0%, transparent 72%);
+    filter: blur(34px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.6s ease 0.5s;
+}
+.history-scene.show.theme-q1 .history-photo-wrap::before,
+.history-scene.show.theme-q3s .history-photo-wrap::before,
+.history-scene.show.theme-qmax .history-photo-wrap::before,
+.history-scene.show.theme-qtour .history-photo-wrap::before {
+    opacity: 1;
+    animation: historyAmbientBreath 11s ease-in-out infinite alternate;
+}
+.history-scene.show.theme-q1 .history-photo-wrap::after,
+.history-scene.show.theme-q3s .history-photo-wrap::after,
+.history-scene.show.theme-qmax .history-photo-wrap::after,
+.history-scene.show.theme-qtour .history-photo-wrap::after {
+    opacity: 1;
+}
+@keyframes historyAmbientBreath {
+    0%   { transform: translate(-50%, -48%) scale(0.96); }
+    100% { transform: translate(-48%, -51%) scale(1.06); }
+}
+.theme-q1 { --bike-glow-a: rgba(226, 232, 240, 0.14); --bike-glow-b: rgba(56, 189, 248, 0.08); --bike-floor-glow: rgba(226, 232, 240, 0.15); }
+.theme-q3s { --bike-glow-a: rgba(148, 163, 184, 0.15); --bike-glow-b: rgba(100, 116, 139, 0.10); --bike-floor-glow: rgba(148, 163, 184, 0.15); }
+.theme-qmax { --bike-glow-a: rgba(59, 130, 246, 0.20); --bike-glow-b: rgba(56, 189, 248, 0.10); --bike-floor-glow: rgba(59, 130, 246, 0.18); }
+.theme-qtour { --bike-glow-a: rgba(219, 234, 254, 0.15); --bike-glow-b: rgba(148, 163, 184, 0.09); --bike-floor-glow: rgba(203, 213, 225, 0.16); }
+[data-theme="light"] .theme-q1 .history-photo-wrap::before,
+[data-theme="light"] .theme-q3s .history-photo-wrap::before,
+[data-theme="light"] .theme-qmax .history-photo-wrap::before,
+[data-theme="light"] .theme-qtour .history-photo-wrap::before {
+    filter: blur(58px);
+    opacity: 0.45;
 }
 .history-copy {
     position: relative;
@@ -516,7 +689,7 @@ html, body {
 .slide.active .lcd-glide-copy { opacity: 1; transform: translateX(0); }
 
 /* ---------- S9: 3D PAS Folder Stack ---------- */
-.lcd-detail-layout { display: grid; grid-template-columns: 1.3fr 0.95fr; align-items: center; gap: 4vw; height: 100%; }
+.lcd-detail-layout { display: grid; grid-template-columns: 1.15fr 1.05fr; align-items: center; gap: 4.5vw; height: 100%; }
 .pas-folder-stage { position: relative; height: 58vh; display: flex; align-items: center; justify-content: center; perspective: 1100px; }
 .pas-folder {
     position: absolute; width: min(23vw, 290px); border-radius: 20px; padding: 14px 14px 18px;
@@ -531,9 +704,9 @@ html, body {
 .pas-folder[data-p="3"] { --pas-color: #a855f7; transform: translate(5.5vw, -2.5vh) rotateY(-8deg) scale(1.0); z-index: 4; }
 .pas-folder[data-p="4"] { --pas-color: #dc2626; transform: translate(11vw, -5vh) rotateY(-14deg) scale(1.06); z-index: 5; }
 
-.lcd-compact-list { list-style: none; display: flex; flex-direction: column; gap: 2.6vh; margin-top: 2.5vh; }
-.lcd-compact-list li { font-size: clamp(20px, 1.8vw, 30px); font-weight: 700; line-height: 1.3; }
-.lcd-compact-list li .sub { display: block; font-size: clamp(14px, 1.2vw, 19px); font-weight: 400; color: var(--text-secondary); margin-top: 4px; }
+.lcd-compact-list { list-style: none; display: flex; flex-direction: column; gap: 4.2vh; margin-top: 0; }
+.lcd-compact-list li { font-size: clamp(28px, 2.75vw, 48px); font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; }
+.lcd-compact-list li .sub { display: block; font-size: clamp(18px, 1.65vw, 28px); font-weight: 500; color: var(--text-secondary); margin-top: 10px; line-height: 1.45; }
 .lcd-compact-list li.usb-slow-item {
     opacity: 0; transform: translateY(18px);
     transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
@@ -818,8 +991,11 @@ html, body {
     pointer-events: none; z-index: 0;
 }
 .slide-fx-canvas.fx-blur-soft {
-    filter: blur(22px);
-    opacity: 0.42;
+    filter: blur(36px);
+    opacity: 0.22;
+}
+.w-num-only.glossy-future {
+    filter: drop-shadow(0 0 13px rgba(56, 189, 248, 0.28)) drop-shadow(0 1px 5px rgba(255, 255, 255, 0.12));
 }
 .max-stage-body, .urban-row-stage { position: relative; z-index: 2; }
 
@@ -974,10 +1150,14 @@ html, body {
 .bonus-top-pill { font-size: clamp(15px, 1.35vw, 22px); font-weight: 800; color: var(--accent); margin-bottom: 6px; letter-spacing: 0.04em; }
 .bonus-mega { font-size: clamp(54px, 6.2vw, 108px); font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -0.04em; }
 #partnerBonusNum { display: inline-block; transform-origin: center center; }
-#partnerBonusNum.bonus-pop { animation: bonusPopLanding 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+#partnerBonusNum.bonus-pop { animation: bonusPopLanding 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+#partnerBonusNum.glossy-future.bonus-pop {
+    animation: bonusPopLanding 0.72s cubic-bezier(0.22, 1, 0.36, 1), glossyLightMove 4.8s ease-in-out infinite;
+}
+#partnerFxCanvas { z-index: 4; }
 @keyframes bonusPopLanding {
     0%   { transform: scale(1); filter: brightness(1); }
-    35%  { transform: scale(1.13); filter: brightness(1.45) drop-shadow(0 0 24px rgba(56, 189, 248, 0.65)); }
+    35%  { transform: scale(1.16); filter: brightness(1.6) drop-shadow(0 0 28px rgba(56, 189, 248, 0.75)); }
     100% { transform: scale(1); filter: brightness(1); }
 }
 
