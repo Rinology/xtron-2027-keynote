@@ -210,21 +210,46 @@ html, body {
 .history-model-name { font-size: clamp(28px, 3vw, 48px); font-weight: 800; letter-spacing: -0.02em; color: var(--accent); line-height: 1.15; }
 .history-model-year { font-size: clamp(13px, 1.05vw, 17px); font-weight: 700; letter-spacing: 0.14em; color: var(--text-muted); margin-top: 3px; }
 
-/* S3 Editorial Split Layouts (Q1: Left Text / Right Photo, Q3S: Left Photo / Right Text) */
+/* S3 Full-Bleed Editorial Split Layouts (Q1: Left Text / Right Bike, Q3S: Left Bike / Right Text) */
 .history-scene.is-split {
-    padding: 0 6.5vw;
+    padding: 0 7vw;
     text-align: left;
+    overflow: hidden;
 }
 .history-split {
     display: grid;
     grid-template-columns: 0.92fr 1.18fr;
     align-items: center;
-    gap: 5vw;
+    gap: 4.5vw;
     width: 100%;
-    max-width: 1520px;
+    max-width: 1560px;
 }
 .history-split.is-reversed {
     grid-template-columns: 1.18fr 0.92fr;
+}
+.history-photo-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(34px) scale(0.96);
+    transition: opacity 1.15s ease 0.25s, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+.history-split.is-reversed .history-photo-wrap {
+    transform: translateX(-34px) scale(0.96);
+}
+.history-scene.show .history-photo-wrap {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+.history-cutout-img {
+    height: 64vh;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    filter: var(--hero-drop);
+    pointer-events: none;
 }
 .history-copy {
     display: flex;
@@ -233,7 +258,7 @@ html, body {
     text-align: left;
     gap: 1.6vh;
 }
-.history-split.is-reversed .history-copy {
+.history-scene.is-reversed .history-copy {
     align-items: flex-end;
     text-align: right;
 }
@@ -244,7 +269,7 @@ html, body {
     color: var(--accent);
     opacity: 0;
     transform: translateX(-24px);
-    transition: opacity 0.95s ease 0.2s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    transition: opacity 0.95s ease 0.28s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
 }
 .history-split-name {
     font-size: clamp(64px, 7.6vw, 132px);
@@ -254,7 +279,7 @@ html, body {
     color: var(--text-primary);
     opacity: 0;
     transform: translateX(-28px);
-    transition: opacity 1.05s ease 0.42s, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.42s;
+    transition: opacity 1.05s ease 0.48s, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.48s;
 }
 .history-accent-bar {
     width: clamp(56px, 5.2vw, 88px);
@@ -265,9 +290,9 @@ html, body {
     opacity: 0;
     transform: scaleX(0);
     transform-origin: left center;
-    transition: opacity 0.85s ease 0.68s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.68s;
+    transition: opacity 0.85s ease 0.72s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.72s;
 }
-.history-split.is-reversed .history-accent-bar {
+.history-scene.is-reversed .history-accent-bar {
     background: linear-gradient(270deg, var(--accent), transparent);
     transform-origin: right center;
 }
@@ -279,7 +304,7 @@ html, body {
     color: var(--accent);
     opacity: 0;
     transform: translateX(-24px);
-    transition: opacity 1.0s ease 0.82s, transform 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.82s;
+    transition: opacity 1.0s ease 0.86s, transform 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.86s;
 }
 .history-split-desc {
     font-size: clamp(17px, 1.5vw, 25px);
@@ -288,12 +313,12 @@ html, body {
     color: var(--text-secondary);
     opacity: 0;
     transform: translateX(-20px);
-    transition: opacity 1.0s ease 1.0s, transform 1.0s cubic-bezier(0.22, 1, 0.36, 1) 1.0s;
+    transition: opacity 1.0s ease 1.04s, transform 1.0s cubic-bezier(0.22, 1, 0.36, 1) 1.04s;
 }
-.history-split.is-reversed .history-year-pill,
-.history-split.is-reversed .history-split-name,
-.history-split.is-reversed .history-split-headline,
-.history-split.is-reversed .history-split-desc {
+.history-scene.is-reversed .history-year-pill,
+.history-scene.is-reversed .history-split-name,
+.history-scene.is-reversed .history-split-headline,
+.history-scene.is-reversed .history-split-desc {
     transform: translateX(28px);
 }
 .history-scene.show .history-year-pill,
@@ -306,40 +331,6 @@ html, body {
 .history-scene.show .history-accent-bar {
     opacity: 1;
     transform: scaleX(1);
-}
-
-.history-photo-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transform: translateX(34px) scale(0.96);
-    transition: opacity 1.2s ease 0.32s, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
-}
-.history-split.is-reversed .history-photo-wrap {
-    transform: translateX(-34px) scale(0.96);
-}
-.history-scene.show .history-photo-wrap {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-}
-.history-photo-frame {
-    position: relative;
-    width: 100%;
-    max-width: 920px;
-    aspect-ratio: 4 / 3;
-    overflow: visible;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-}
-.history-photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-    -webkit-mask-image: radial-gradient(ellipse 68% 66% at 52% 54%, #000 54%, rgba(0, 0, 0, 0.85) 72%, transparent 98%);
-    mask-image: radial-gradient(ellipse 68% 66% at 52% 54%, #000 54%, rgba(0, 0, 0, 0.85) 72%, transparent 98%);
 }
 
 /* ---------- Seamless Media ---------- */

@@ -39,7 +39,7 @@ const SLIDES_HTML = `
       <canvas id="warpIntroCanvas"></canvas>
       <div class="warp-final-layout" id="warpFinalLayout">
         <img src="assets/images/logo_dark_bg.png" alt="XTRON x qualisports" class="wf-logo">
-        <div class="wf-eyebrow">10th ANNIVERSARY · 2017 — 2027</div>
+        <div class="wf-eyebrow">10th ANNIVERSARY</div>
         <h1 class="wf-title">2027 <span class="glossy-future">FUTURE RIDE</span></h1>
       </div>
       <div class="replay-bar">
@@ -66,19 +66,15 @@ const SLIDES_HTML = `
             <p class="history-split-desc">일상의 이동을 바꾼<br>16인치 컴팩트 폴딩 전기자전거</p>
           </div>
           <div class="history-photo-wrap">
-            <div class="history-photo-frame">
-              <img src="assets/images/01_2017_q1_studio.jpg" alt="Q1 White">
-            </div>
+            <img src="assets/images/01_2017_q1_studio.png" alt="Q1 White" class="history-cutout-img">
           </div>
         </div>
       </div>
 
-      <div class="history-scene is-split" data-hstep="2">
+      <div class="history-scene is-split is-reversed" data-hstep="2">
         <div class="history-split is-reversed">
           <div class="history-photo-wrap">
-            <div class="history-photo-frame">
-              <img src="assets/images/02_2019_q3s_studio.jpg" alt="Q3S Grey">
-            </div>
+            <img src="assets/images/02_2019_q3s_studio.png" alt="Q3S Grey" class="history-cutout-img">
           </div>
           <div class="history-copy">
             <div class="history-year-pill">2019 · LINEUP EXPANSION</div>
