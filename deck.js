@@ -13,15 +13,15 @@
 const SLIDES_HTML = `
   <!-- ==================== SECTION 1: 10주년 ==================== -->
 
-  <!-- S1: Video 1 (90s Integrated 10th Anniversary + 2027 FUTURE RIDE Intro) -->
-  <section class="slide full-bleed" data-section="01 · 10주년" data-title="[영상 ①] 10주년 · 2027 FUTURE RIDE 인트로 (90초)"
-    data-notes="[영상 ①] 10주년 기념 + 2027 FUTURE RIDE 통합 인트로 (90초).\n0~60초 본편 영상 → 60~90초 10TH ANNIVERSARY · FUTURE RIDE 네온 홀드 & 음악 페이드아웃.\n발표자 등단 및 인사 후 클릭하면 바로 '퀄리스포츠의 첫 출발' 10년 히스토리로 넘어갑니다.">
-    <div class="video-stage" data-video-src="assets/videos/section1_10th.mp4">
+  <!-- S1: Video 1 (75s Integrated 10th Anniversary + FUTURE RIDE Intro -> Auto Fade to S2) -->
+  <section class="slide full-bleed" data-section="01 · 10주년" data-title="[영상 ①] 10주년 · FUTURE RIDE 인트로 (75초)"
+    data-notes="[영상 ①] 10주년 기념 + FUTURE RIDE 통합 인트로 (1분 15초).\n0~60초 본편 영상 → 60~75초 로고·FUTURE RIDE 네온 홀드 & 페이드아웃.\n영상이 끝나면 자동으로 페이드인/아웃되며 바로 '퀄리스포츠의 첫 출발' 2번 슬라이드로 이어집니다.">
+    <div class="video-stage" data-video-src="assets/videos/section1_10th.mp4" data-auto-next="true">
       <video playsinline preload="metadata"></video>
       <div class="video-fallback">
         <div class="play-badge">▶</div>
-        <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 01 · INTRO VIDEO (90초)</div>
-        <h2>10주년 기념 · 2027 FUTURE RIDE 인트로</h2>
+        <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 01 · INTRO VIDEO (75초)</div>
+        <h2>10주년 기념 · FUTURE RIDE 인트로</h2>
         <p>아래 경로에 MP4 영상을 배치하면 이 슬라이드에서 바로 재생됩니다.</p>
         <div class="video-path-chip">assets/videos/section1_10th.mp4</div>
       </div>
@@ -894,7 +894,17 @@ const SLIDES_HTML = `
     const playBtn = stage.querySelector('.js-play-toggle');
     const restartBtn = stage.querySelector('.js-restart');
     video.src = src;
-    video.addEventListener('loadeddata', () => stage.classList.add('has-video'));
+    video.addEventListener('loadeddata', () => {
+      stage.classList.add('has-video');
+      if (stage.closest('.slide')?.classList.contains('active') && video.paused) {
+        video.play().catch(() => {});
+      }
+    });
+    video.addEventListener('ended', () => {
+      if (stage.dataset.autoNext === 'true' && stage.closest('.slide')?.classList.contains('active')) {
+        goToSlide(currentIdx + 1, 0);
+      }
+    });
     video.addEventListener('error', () => stage.classList.remove('has-video'));
     playBtn.addEventListener('click', (e) => { e.stopPropagation(); if (video.paused) video.play(); else video.pause(); });
     restartBtn.addEventListener('click', (e) => { e.stopPropagation(); video.currentTime = 0; video.play(); });
