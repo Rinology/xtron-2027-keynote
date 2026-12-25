@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XTRON 2027 FUTURE RIDE — 10th Anniversary 60s Intro (Ver.12)</title>
+<style>
+  @font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-1Thin.woff2') format('woff2');
+    font-weight: 100; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-2ExtraLight.woff2') format('woff2');
+    font-weight: 200; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2') format('woff2');
+    font-weight: 300; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');
+    font-weight: 400; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');
+    font-weight: 500; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');
+    font-weight: 600; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+    font-weight: 700; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+    font-weight: 800; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Paperozi';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
+    font-weight: 900; font-display: swap;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: 'Paperozi', -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none;
+  }
+  #stage-wrap {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #000;
+  }
+  canvas#stage {
+    width: 100vw;
+    height: 56.25vw;
+    max-height: 100vh;
+    max-width: 177.78vh;
+    display: block;
+    background: #000;
+    box-shadow: 0 0 80px rgba(0, 140, 255, 0.16);
+  }
+  #hud {
+    position: fixed;
+    left: 50%; bottom: 20px;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 18px;
+    background: rgba(6, 11, 24, 0.82);
+    border: 1px solid rgba(148, 197, 255, 0.18);
+    border-radius: 999px;
+    backdrop-filter: blur(14px);
+    color: #e8f1ff;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 20;
+    transition: opacity 0.35s ease;
+  }
+  #hud.idle { opacity: 0.14; }
+  #hud:hover { opacity: 1 !important; }
+  #hud button {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-family: 'Paperozi', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  #hud button:hover {
+    background: rgba(56, 189, 248, 0.28);
+    border-color: rgba(56, 189, 248, 0.7);
+  }
+  #scrubber {
+    width: 280px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+  #time-readout {
+    min-width: 96px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: #93c5fd;
+  }
+  #scene-tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    min-width: 190px;
+    text-align: center;
+  }
+  .font-preload {
+    position: fixed; opacity: 0; pointer-events: none; left: -9999px;
+    font-family: 'Paperozi';
+  }
+</style>
+</head>
+<body>
+<div class="font-preload" style="font-weight:900;">10TH ANNIVERSARY FUTURE RIDE 엑스트론 PRO MAX VOLT PERFORMANCE EXTEND</div>
+<div class="font-preload" style="font-weight:800;">Q1 Q2 Q3 Q3S QMAX QTOUR 2017년부터 함께 달려온 10년의 이야기 첫 번째 도전에서 새로운 기준까지</div>
+<div class="font-preload" style="font-weight:700;">한계를 넘어 퍼포먼스의 시대로 48V 싯포스트에서 KTX형 배터리로 현재의 더 넓게 확장하다 새로운 표준</div>
+<div class="font-preload" style="font-weight:600;">QUALISPORTS에서 XTRON까지의 여정 멈추지 않은 여러분의 믿음이 만든 빛나는 10년 미래를 달리다</div>
+
+<div id="stage-wrap">
+  <canvas id="stage" width="1920" height="1080"></canvas>
+</div>
+
+<div id="hud">
+  <button id="btn-play">Pause</button>
+  <button id="btn-restart">Restart</button>
+  <input id="scrubber" type="range" min="0" max="46" step="0.01" value="0">
+  <span id="time-readout">00.00 / 46.00s</span>
+  <span id="scene-tag">01 OPENING</span>
+  <button id="btn-fs">Fullscreen</button>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const W = 1920, H = 1080, CX = W / 2, CY = H / 2;
+  const DURATION = 46.0;
+
+  // High-res upscaled XTRON x qualisports brand logo
+  const logoImg = new Image();
+  let logoReady = false;
+  logoImg.onload = () => { logoReady = logoImg.naturalWidth > 0; };
+  logoImg.src = '../assets/images/logo_hi_full.png?v=12';
+
+  // Deterministic PRNG
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rng = mulberry32(20271200);
+
+  // Math & Easing
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const norm = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const smoothstep = (t, a, b) => {
+    const x = norm(t, a, b);
+    return x * x * (3 - 2 * x);
+  };
+  const windowFade = (t, inA, inB, outA, outB) => smoothstep(t, inA, inB) * (1 - smoothstep(t, outA, outB));
+  const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+  const easeInCubic = x => x * x * x;
+  const easeOutExpo = x => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+  const easeInExpo = x => (x === 0 ? 0 : Math.pow(2, 10 * x - 10));
+  const easeOutBack = x => {
+    const c1 = 1.70158, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  };
+
+  const rainbowColors = [
+    '#38bdf8', '#22d3ee', '#34d399', '#facc15', '#fb7185', '#e879f9', '#818cf8', '#60a5fa'
+  ];
+
+  // Pre-generated particle datasets
+  const dawnRays = Array.from({ length: 52 }, (_, i) => ({
+    angle: (i / 52) * Math.PI * 2 + (rng() - 0.5) * 0.12,
+    speed: 0.8 + rng() * 1.1,
+    width: 1.4 + rng() * 4.2,
+    length: 360 + rng() * 960,
+    delay: rng() * 0.45,
+    color: i % 3 === 0 ? '#ffffff' : rainbowColors[i % rainbowColors.length],
+    alpha: 0.5 + rng() * 0.5
+  }));
+
+  const stars = Array.from({ length: 280 }, () => ({
+    x: rng() * W, y: rng() * H,
+    z: 0.18 + rng() * 1.0,
+    size: 0.8 + rng() * 2.6,
+    twinkle: rng() * Math.PI * 2,
+    hue: rng() * 360
+  }));
+
+  const rainbowBeams = Array.from({ length: 20 }, (_, i) => ({
+    offset: (i - 10) * 124 + (rng() - 0.5) * 40,
+    width: 16 + rng() * 68,
+    speed: 110 + rng() * 190,
+    color: rainbowColors[i % rainbowColors.length],
+    alpha: 0.20 + rng() * 0.34,
+    angle: -0.46 + (rng() - 0.5) * 0.10
+  }));
+
+  const speedLines = Array.from({ length: 160 }, () => ({
+    angle: rng() * Math.PI * 2,
+    innerR: 120 + rng() * 260,
+    len: 280 + rng() * 720,
+    width: 1.2 + rng() * 5.6,
+    speed: 1.8 + rng() * 3.5,
+    phase: rng(),
+    bright: 0.45 + rng() * 0.5
+  }));
+
+  const geoShards = Array.from({ length: 14 }, () => ({
+    x: rng() * W, y: rng() * H,
+    vx: (rng() - 0.5) * 85, vy: (rng() - 0.5) * 65,
+    size: 18 + rng() * 52,
+    rot: rng() * Math.PI * 2, vrot: (rng() - 0.5) * 1.1,
+    sides: [3, 4, 6][Math.floor(rng() * 3)],
+    color: rainbowColors[Math.floor(rng() * rainbowColors.length)],
+    filled: rng() > 0.68
+  }));
+
+  const diagArrows = Array.from({ length: 24 }, (_, i) => ({
+    startX: -300 + rng() * (W + 400),
+    startY: H + 120 + rng() * 700,
+    speed: 1350 + rng() * 1250,
+    size: 26 + rng() * 72,
+    delay: (i * 0.18) % 2.4,
+    color: ['#facc15', '#fb923c', '#ef4444', '#ffffff', '#38bdf8'][i % 5],
+    alpha: 0.50 + rng() * 0.45,
+    trail: 220 + rng() * 380
+  }));
+
+  const shatterBits = Array.from({ length: 64 }, () => ({
+    x: (rng() - 0.5) * 720, y: (rng() - 0.5) * 200,
+    vx: (rng() - 0.5) * 1100, vy: (rng() - 0.5) * 780 - 100,
+    size: 10 + rng() * 32,
+    rot: rng() * Math.PI * 2, vrot: (rng() - 0.5) * 11,
+    sides: rng() > 0.5 ? 3 : 4,
+    color: rng() > 0.35 ? '#e879f9' : '#ffffff'
+  }));
+
+  const smokePuffs = Array.from({ length: 26 }, () => ({
+    x: (rng() - 0.5) * 320, y: (rng() - 0.5) * 180,
+    vx: 140 + rng() * 340, vy: (rng() - 0.5) * 190,
+    r: 38 + rng() * 92,
+    alpha: 0.24 + rng() * 0.24
+  }));
+
+  // =========================================================================
+  // UNIFIED SEAMLESS CROSS-FADE BACKGROUND ENGINE (Zero hard cuts across 60s!)
+  // =========================================================================
+  const bgKeyframes = [
+    { t:  0.0, c: [ 2,  5, 13], m: [ 2,  5, 13], o: [ 0,  0,  0] }, // Black dawn
+    { t:  2.2, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }, // Cosmic blue
+    { t:  8.5, c: [30, 16, 68], m: [11,  8, 36], o: [ 2,  2,  8] }, // Indigo prism
+    { t: 20.2, c: [30, 16, 68], m: [11,  8, 36], o: [ 2,  2,  8] }, // End Q-series
+    { t: 21.8, c: [69, 18, 10], m: [23,  8, 18], o: [ 4,  2,  6] }, // Crimson PERFORMANCE
+    { t: 25.8, c: [69, 18, 10], m: [23,  8, 18], o: [ 4,  2,  6] }, // End PERFORMANCE
+    { t: 27.2, c: [18,  8, 48], m: [ 8,  4, 28], o: [ 3,  2, 12] }, // Violet Battery -> EXTEND
+    { t: 29.6, c: [13, 34, 89], m: [ 7, 15, 46], o: [ 2,  4, 10] }, // Navy EXTEND
+    { t: 32.2, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // Blue hyperspeed Journey
+    { t: 39.8, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // End Journey
+    { t: 41.2, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }, // Grand Finale
+    { t: 46.0, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }
+  ];
+
+  function sampleBgColors(t) {
+    for (let i = 0; i < bgKeyframes.length - 1; i++) {
+      const a = bgKeyframes[i], b = bgKeyframes[i + 1];
+      if (t >= a.t && t <= b.t) {
+        const u = smoothstep(t, a.t, b.t);
+        const mix = (k) => [
+          Math.round(lerp(a[k][0], b[k][0], u)),
+          Math.round(lerp(a[k][1], b[k][1], u)),
+          Math.round(lerp(a[k][2], b[k][2], u))
+        ];
+        return { c: mix('c'), m: mix('m'), o: mix('o') };
+      }
+    }
+    return bgKeyframes[bgKeyframes.length - 1];
+  }
+
+  function drawStars(t, alpha, speed = 36, tint = 'rainbow') {
+    if (alpha <= 0.005) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      const x = (s.x + t * speed * s.z) % W;
+      const tw = 0.55 + 0.45 * Math.sin(t * 4.2 + s.twinkle);
+      ctx.globalAlpha = clamp(alpha * tw * s.z, 0, 1);
+      ctx.fillStyle = tint === 'rainbow' ? `hsl(${(s.hue + t * 38) % 360}, 88%, 78%)` : tint;
+      ctx.beginPath();
+      ctx.arc(x, s.y, s.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawRainbowBeams(t, alpha, speedMul = 1.0) {
+    if (alpha <= 0.005) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < rainbowBeams.length; i++) {
+      const b = rainbowBeams[i];
+      const slide = ((t * b.speed * speedMul + i * 210) % 2800) - 1400;
+      ctx.save();
+      ctx.translate(CX + b.offset + slide * 0.42, CY);
+      ctx.rotate(b.angle);
+      const grad = ctx.createLinearGradient(-1500, 0, 1500, 0);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(0.28, b.color + '00');
+      grad.addColorStop(0.5, b.color);
+      grad.addColorStop(0.56, '#ffffff');
+      grad.addColorStop(0.66, b.color);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = clamp(alpha * b.alpha, 0, 1);
+      ctx.fillStyle = grad;
+      ctx.fillRect(-1500, -b.width / 2, 3000, b.width);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawWaveTunnel(t, alpha, speed = 0.30) {
+    if (alpha <= 0.005) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let r = 0; r < 14; r++) {
+      const ringP = ((r / 14) + t * speed) % 1;
+      const rad = lerp(40, 1320, easeInCubic(ringP));
+      ctx.save();
+      ctx.translate(CX, CY);
+      ctx.rotate(t * 0.42 + r * 0.25);
+      ctx.strokeStyle = r % 2 === 0 ? '#7c3aed' : '#2563eb';
+      ctx.lineWidth = lerp(2, 22, ringP);
+      ctx.globalAlpha = alpha * Math.sin(ringP * Math.PI) * 0.68;
+      ctx.beginPath();
+      for (let a = 0; a <= 48; a++) {
+        const ang = (a / 48) * Math.PI * 2;
+        const wobble = 1 + 0.08 * Math.sin(ang * 4 + t * 2.2 + r);
+        const px = Math.cos(ang) * rad * wobble;
+        const py = Math.sin(ang) * rad * 0.72 * wobble;
+        if (a === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawBottomWave(t, alpha) {
+    if (alpha <= 0.005) return;
+    ctx.save();
+    const wg = ctx.createLinearGradient(0, H * 0.74, W, H);
+    wg.addColorStop(0, '#ec4899');
+    wg.addColorStop(0.5, '#06b6d4');
+    wg.addColorStop(1, '#4f46e5');
+    ctx.fillStyle = wg;
+    ctx.globalAlpha = alpha * 0.58;
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 60) {
+      const y = H * 0.86 + Math.sin(x * 0.0045 + t * 1.45) * 46 + Math.cos(x * 0.009 - t * 1.0) * 18;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawDiagArrowsLayer(t, alpha) {
+    if (alpha <= 0.005) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < diagArrows.length; i++) {
+      const a = diagArrows[i];
+      const cycleT = ((t + a.delay) % 2.2);
+      const dist = cycleT * a.speed;
+      const dx = Math.cos(-0.56), dy = Math.sin(-0.56);
+      const x = a.startX + dx * dist;
+      const y = a.startY + dy * dist;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(-0.56);
+      ctx.globalAlpha = a.alpha * alpha;
+      const tg = ctx.createLinearGradient(-a.trail, 0, 0, 0);
+      tg.addColorStop(0, 'rgba(0,0,0,0)');
+      tg.addColorStop(0.7, a.color);
+      tg.addColorStop(1, '#ffffff');
+      ctx.strokeStyle = tg;
+      ctx.lineWidth = a.size * 0.24;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-a.trail, 0);
+      ctx.lineTo(0, 0);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(a.size * 0.65, 0);
+      ctx.lineTo(-a.size * 0.4, -a.size * 0.48);
+      ctx.lineTo(-a.size * 0.15, 0);
+      ctx.lineTo(-a.size * 0.4, a.size * 0.48);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawHexGridLayer(t, alpha) {
+    if (alpha <= 0.005) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.translate(CX, CY);
+    for (let k = 0; k < 4; k++) {
+      ctx.save();
+      ctx.rotate(t * (k % 2 === 0 ? 0.36 : -0.28) + k * 0.4);
+      ctx.strokeStyle = k % 2 === 0 ? '#38bdf8' : '#818cf8';
+      ctx.lineWidth = k === 2 ? 2.4 : 1.4;
+      ctx.globalAlpha = alpha * (0.22 + 0.10 * Math.sin(t * 3.2 + k));
+      const r = 210 + k * 155;
+      ctx.beginPath();
+      for (let s = 0; s < 6; s++) {
+        const a = (s / 6) * Math.PI * 2;
+        const px = Math.cos(a) * r, py = Math.sin(a) * r;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawGeoShards(t, alpha) {
+    if (alpha <= 0.005) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < geoShards.length; i++) {
+      const g = geoShards[i];
+      const x = ((g.x + t * g.vx) % (W + 220) + W + 220) % (W + 220) - 110;
+      const y = ((g.y + t * g.vy) % (H + 220) + H + 220) % (H + 220) - 110;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(g.rot + t * g.vrot);
+      ctx.globalAlpha = clamp(alpha * 0.42, 0, 1);
+      ctx.beginPath();
+      for (let s = 0; s < g.sides; s++) {
+        const a = (s / g.sides) * Math.PI * 2;
+        const px = Math.cos(a) * g.size, py = Math.sin(a) * g.size;
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      if (g.filled) { ctx.fillStyle = g.color + '40'; ctx.fill(); }
+      ctx.strokeStyle = g.color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawHyperspeed(t, alpha, boost = 1.2) {
+    if (alpha <= 0.005) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < speedLines.length; i++) {
+      const l = speedLines[i];
+      const cycle = (t * l.speed * boost + l.phase) % 1;
+      const r0 = lerp(l.innerR * 0.7, 1300, easeInCubic(cycle));
+      const r1 = r0 + l.len * (0.45 + cycle * 1.15);
+      const x0 = CX + Math.cos(l.angle) * r0, y0 = CY + Math.sin(l.angle) * r0;
+      const x1 = CX + Math.cos(l.angle) * r1, y1 = CY + Math.sin(l.angle) * r1;
+      const g = ctx.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, 'rgba(255,255,255,0)');
+      g.addColorStop(0.25, `rgba(224,242,254,${l.bright})`);
+      g.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.globalAlpha = clamp(alpha * (1 - cycle * 0.35), 0, 1);
+      ctx.strokeStyle = g;
+      ctx.lineWidth = l.width * (0.6 + cycle * 1.2);
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Master Continuous Background Renderer — buttery smooth transitions EVERYWHERE!
+  function renderUnifiedBackground(t) {
+    const col = sampleBgColors(t);
+    const bg = ctx.createRadialGradient(CX, CY - 30, 40, CX, CY, 1340);
+    bg.addColorStop(0, `rgb(${col.c[0]},${col.c[1]},${col.c[2]})`);
+    bg.addColorStop(0.5, `rgb(${col.m[0]},${col.m[1]},${col.m[2]})`);
+    bg.addColorStop(1, `rgb(${col.o[0]},${col.o[1]},${col.o[2]})`);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Continuous starfield with smooth speed changes
+    const starSpeed = t < 13.0 ? 85 : (t >= 31.8 && t <= 40.4 ? 92 : (t > 40.4 ? 18 : 42));
+    drawStars(t, smoothstep(t, 0.2, 2.0) * 0.85, starSpeed, t >= 31.8 && t <= 40.4 ? '#bae6fd' : 'rainbow');
+
+    // Layer 1: Diagonal Rainbow Beams
+    const beamOpenQ = windowFade(t, 0.4, 2.2, 20.2, 21.8) * 0.62;
+    const beamExt   = windowFade(t, 28.8, 30.2, 31.6, 32.8) * 0.44;
+    const beamFin   = smoothstep(t, 40.4, 42.2) * 0.22;
+    drawRainbowBeams(t, Math.max(beamOpenQ, beamExt, beamFin), t < 13.0 ? 1.48 : 0.92);
+
+    // Layer 2: Soft Violet Wave Tunnel (Q-Series + Battery transition)
+    const waveQ    = windowFade(t, 11.5, 13.0, 20.0, 21.6) * 0.24;
+    const waveBat  = windowFade(t, 25.4, 27.0, 29.0, 30.6) * 0.68;
+    drawWaveTunnel(t, Math.max(waveQ, waveBat), 0.30);
+    drawBottomWave(t, windowFade(t, 25.8, 27.2, 29.0, 30.4));
+
+    // Layer 3: Diagonal Meteor Arrows (PERFORMANCE)
+    drawDiagArrowsLayer(t, windowFade(t, 20.6, 22.0, 25.6, 27.0));
+
+    // Layer 4: Rotating Hexagonal Grid (EXTEND bridge)
+    drawHexGridLayer(t, windowFade(t, 28.8, 30.2, 31.6, 32.8));
+
+    // Layer 5: Minimal Geometric Shards (PERFORMANCE & EXTEND)
+    const shardPerf = windowFade(t, 20.8, 22.2, 25.6, 27.0) * 0.42;
+    const shardExt  = windowFade(t, 29.0, 30.2, 31.6, 32.6) * 0.48;
+    drawGeoShards(t, Math.max(shardPerf, shardExt));
+
+    // Layer 6: Cosmic Blue Hyperspeed (31.6 – 41.2s)
+    const hyperA = windowFade(t, 31.6, 32.8, 39.8, 41.2);
+    drawHyperspeed(t, hyperA * 0.90, lerp(0.5, 1.25, hyperA));
+  }
+
+  // =========================================================================
+  // Shared FX & Typography Helpers
+  // =========================================================================
+  // Clear-center luminous vortex portal (keeps center clean & dark so text pops with zero clash!)
+  function drawClearCenterPortal(t, alpha, colA = '#38bdf8', colB = '#818cf8', radius = 480) {
+    if (alpha <= 0.005) return;
+    ctx.save();
+    // 1) Clean dark sanctuary in center pushing busy lines to left/right outer frame
+    const dark = ctx.createRadialGradient(CX, CY, radius * 0.45, CX, CY, radius * 1.18);
+    dark.addColorStop(0.0, `rgba(2, 6, 18, ${0.90 * alpha})`);
+    dark.addColorStop(0.68, `rgba(2, 6, 18, ${0.72 * alpha})`);
+    dark.addColorStop(1.0, 'rgba(2, 6, 18, 0)');
+    ctx.fillStyle = dark;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2) Glowing swirling energy vortex rings (layered wide+thin strokes = zero shadowBlur lag!)
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.translate(CX, CY);
+    for (let i = 0; i < 4; i++) {
+      ctx.save();
+      ctx.rotate(t * (i % 2 === 0 ? 0.55 : -0.40) + i * 1.1);
+      const col = i % 2 === 0 ? colA : colB;
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = alpha * (0.20 - i * 0.03);
+      ctx.lineWidth = (14 - i * 2);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius * (1.28 + i * 0.07), radius * (0.86 + i * 0.06), 0, 0.2, Math.PI * 1.85);
+      ctx.stroke();
+
+      ctx.globalAlpha = alpha * (0.50 - i * 0.08);
+      ctx.lineWidth = 4 - i * 0.7;
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  // Crisp Solid Clean Text (NO busy glossy gradient — ultra-readable for slogans & cushion words!)
+  function drawCleanText(text, x, y, opts = {}) {
+    const {
+      size = 120, weight = 800, italic = false, tracking = 0,
+      alpha = 1, scale = 1, rot = 0, skewX = 0,
+      color = '#ffffff', shadow = true
+    } = opts;
+    if (alpha <= 0.005) return;
+    ctx.save();
+    ctx.translate(x, y);
+    if (rot) ctx.rotate(rot);
+    if (skewX) ctx.transform(1, 0, skewX, 1, 0, 0);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = clamp(alpha, 0, 1);
+    ctx.font = `${italic ? 'italic ' : ''}${weight} ${size}px "Paperozi", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if (tracking && 'letterSpacing' in ctx) ctx.letterSpacing = `${tracking}px`;
+
+    if (shadow) {
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+      ctx.fillText(text, 0, 5);
+    }
+    ctx.fillStyle = color;
+    ctx.fillText(text, 0, 0);
+    if (tracking && 'letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.restore();
+  }
+
+  // Real-time Color-Ignite Text (fast, zero-lag sweep from clean white -> accent palette!)
+  function drawColorIgniteText(text, x, y, igniteP, t, basePal, ignitePal, opts = {}) {
+    const p = clamp(igniteP, 0, 1);
+    const size = opts.size || 160;
+    drawThemedGlossyText(text, x, y, t, { ...opts, palette: basePal, glowBlur: 0 });
+    if (p <= 0.005) return;
+
+    const spanW = Math.max(520, text.length * size * 1.15);
+    const clipX = x - spanW * 0.5;
+    const curW = spanW * easeOutCubic(p);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(clipX - 40, y - size * 1.2, curW + 40, size * 2.4);
+    ctx.clip();
+    drawThemedGlossyText(text, x, y, t, {
+      ...opts, palette: ignitePal, darkShadow: false, glowBlur: 12
+    });
+    ctx.restore();
+
+    if (p > 0.03 && p < 0.95) {
+      drawStarFlare(clipX + curW, y, 72, opts.glowColor || '#facc15', Math.sin(p * Math.PI) * 0.6, 3.6);
+    }
+  }
+
+  function drawDarkVignette(strength = 0.55, radius = 640) {
+    ctx.save();
+    const g = ctx.createRadialGradient(CX, CY, 40, CX, CY, radius);
+    g.addColorStop(0, `rgba(2, 5, 16, ${strength})`);
+    g.addColorStop(0.6, `rgba(2, 5, 16, ${strength * 0.45})`);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  function drawStarFlare(x, y, radius, color, alpha, hStretch = 3.2) {
+    if (alpha <= 0.005 || radius <= 1) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = clamp(alpha, 0, 1);
+    const midCol = (typeof color === 'string' && color.startsWith('#') && color.length === 7) ? (color + '55') : color;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.22, color);
+    g.addColorStop(0.6, midCol);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
+
+    ctx.save(); ctx.translate(x, y); ctx.scale(hStretch, 0.075);
+    const hg = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+    hg.addColorStop(0, '#ffffff'); hg.addColorStop(0.35, color); hg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function drawLightningBolt(x1, y1, x2, y2, color, alpha, seed = 1, width = 4.5) {
+    if (alpha <= 0.01) return;
+    const segs = 11;
+    const pts = [[x1, y1]];
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    for (let i = 1; i < segs; i++) {
+      const f = i / segs;
+      const jitter = Math.sin(i * 12.9898 + seed * 78.233) * 44;
+      pts.push([x1 + dx * f + nx * jitter, y1 + dy * f + ny * jitter]);
+    }
+    pts.push([x2, y2]);
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.globalAlpha = clamp(alpha * 0.55, 0, 1);
+    ctx.strokeStyle = color; ctx.lineWidth = width * 3.2;
+    ctx.beginPath(); pts.forEach(([px, py], i) => (i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py))); ctx.stroke();
+    ctx.globalAlpha = clamp(alpha, 0, 1);
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = width; ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawShatterBurst(cx, cy, progress, tint = '#e879f9') {
+    ctx.save();
+    ctx.translate(cx, cy);
+    for (const b of shatterBits) {
+      const px = b.x + b.vx * progress;
+      const py = b.y + b.vy * progress + 380 * progress * progress;
+      ctx.save(); ctx.translate(px, py); ctx.rotate(b.rot + b.vrot * progress);
+      ctx.globalAlpha = (1 - progress) * 0.92;
+      ctx.fillStyle = b.color === '#ffffff' ? '#ffffff' : tint;
+      ctx.beginPath();
+      for (let s = 0; s < b.sides; s++) {
+        const ang = (s / b.sides) * Math.PI * 2;
+        const x1 = Math.cos(ang) * b.size, y1 = Math.sin(ang) * b.size;
+        if (s === 0) ctx.moveTo(x1, y1); else ctx.lineTo(x1, y1);
+      }
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawFlash(alpha, color = '#ffffff') {
+    if (alpha <= 0.005) return;
+    ctx.save(); ctx.globalAlpha = clamp(alpha, 0, 1);
+    ctx.fillStyle = color; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+
+  function getShake(t, hits, mag = 14, dur = 0.22) {
+    let s = 0;
+    for (const h of hits) {
+      const dt = t - h;
+      if (dt >= 0 && dt < dur) s = Math.max(s, (1 - dt / dur) * mag);
+    }
+    return s ? [Math.sin(t * 98) * s, Math.cos(t * 116) * s] : [0, 0];
+  }
+
+  // Palette-aware moving glossy gradient text (supports custom themes + keynote .glossy-future!)
+  function drawThemedGlossyText(text, x, y, t, opts = {}) {
+    const {
+      size = 160, weight = 900, italic = false, tracking = 0,
+      alpha = 1, scale = 1, rot = 0, skewX = 0, chroma = 0,
+      darkShadow = true, strokeOnly = false, strokeWidth = 3, strokeColor = '#38bdf8',
+      palette = ['#3b82f6', '#38bdf8', '#ffffff', '#7dd3fc', '#2563eb', '#e0f2fe', '#38bdf8'],
+      glowColor = 'rgba(56, 189, 248, 0.50)', glowBlur = 30, speed = 1.0
+    } = opts;
+    if (alpha <= 0.005) return;
+
+    ctx.save();
+    ctx.translate(x, y);
+    if (rot) ctx.rotate(rot);
+    if (skewX) ctx.transform(1, 0, skewX, 1, 0, 0);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = clamp(alpha, 0, 1);
+    ctx.font = `${italic ? 'italic ' : ''}${weight} ${size}px "Paperozi", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if (tracking && 'letterSpacing' in ctx) ctx.letterSpacing = `${tracking}px`;
+
+    const drawStr = (mode, dx = 0, dy = 0) => {
+      if (mode === 'stroke') ctx.strokeText(text, dx, dy);
+      else ctx.fillText(text, dx, dy);
+    };
+
+    if (strokeOnly) {
+      ctx.strokeStyle = strokeColor; ctx.lineWidth = strokeWidth;
+      drawStr('stroke', 0, 0);
+      if (tracking && 'letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      ctx.restore(); return;
+    }
+
+    // Fast crisp drop-shadow offset (NO expensive 36px shadowBlur lag!)
+    if (darkShadow) {
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+      drawStr('fill', 0, 6);
+    }
+
+    if (chroma > 0.5) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = alpha * 0.42;
+      ctx.fillStyle = '#00f0ff'; drawStr('fill', -chroma, 0);
+      ctx.fillStyle = '#f472b6'; drawStr('fill', chroma, 0);
+      ctx.restore();
+    }
+
+    const phase = (t * speed / 6.5) * Math.PI * 2;
+    const shiftX = Math.sin(phase) * 320;
+    const shiftY = Math.cos(phase * 0.7) * 70;
+    const span = Math.max(480, text.length * size * 0.62);
+    const grad = ctx.createLinearGradient(
+      -span * 0.65 + shiftX, -size * 0.55 + shiftY,
+       span * 0.65 + shiftX,  size * 0.55 - shiftY
+    );
+    palette.forEach((c, idx) => grad.addColorStop(idx / (palette.length - 1), c));
+
+    // Cap shadowBlur strictly <= 14 for guaranteed 60FPS playback!
+    if (glowBlur > 0) {
+      ctx.shadowColor = glowColor;
+      ctx.shadowBlur = Math.min(glowBlur, 14);
+    }
+    ctx.fillStyle = grad;
+    drawStr('fill', 0, 0);
+    if (tracking && 'letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.restore();
+  }
+
+  function drawEngravedText(text, x, y, revealP, t, opts = {}) {
+    const p = clamp(revealP, 0, 1);
+    if (p <= 0.005) return;
+    const size = opts.size || 140;
+    const spanW = Math.max(460, text.length * size * 1.15);
+    const clipX = x - spanW * 0.5;
+    const curW = spanW * easeOutCubic(p);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(clipX - 40, y - size * 1.1, curW + 40, size * 2.2);
+    ctx.clip();
+    if (opts.clean) {
+      drawCleanText(text, x + lerp(-20, 0, easeOutCubic(p)), y, opts);
+    } else {
+      drawThemedGlossyText(text, x + lerp(-20, 0, easeOutCubic(p)), y, t, opts);
+    }
+    ctx.restore();
+
+    if (p > 0.02 && p < 0.96) {
+      const edgeX = clipX + curW;
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = Math.sin(p * Math.PI) * 0.85;
+      const g = ctx.createLinearGradient(edgeX, y - size * 0.7, edgeX, y + size * 0.7);
+      g.addColorStop(0, 'rgba(255,255,255,0)');
+      g.addColorStop(0.5, '#ffffff');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(edgeX - 3, y - size * 0.7, 6, size * 1.4);
+      drawStarFlare(edgeX, y, 60, opts.glowColor || '#38bdf8', Math.sin(p * Math.PI) * 0.6, 3.6);
+      ctx.restore();
+    }
+  }
+
+  // Named Color Palettes (cohesive luxury neon themes!)
+  const PAL = {
+    blue:    ['#3b82f6', '#38bdf8', '#ffffff', '#7dd3fc', '#2563eb', '#e0f2fe', '#38bdf8'],
+    white:   ['#e2e8f0', '#ffffff', '#f8fafc', '#ffffff', '#cbd5e1'],
+    mint:    ['#059669', '#34d399', '#ffffff', '#6ee7b7', '#10b981', '#ecfdf5', '#34d399'],
+    violet:  ['#6366f1', '#a78bfa', '#ffffff', '#c4b5fd', '#4f46e5', '#eef2ff', '#818cf8'],
+    gold:    ['#d97706', '#facc15', '#ffffff', '#fef08a', '#f59e0b', '#fffbeb', '#fbbf24'],
+    magenta: ['#db2777', '#f472b6', '#ffffff', '#fbcfe8', '#ec4899', '#fdf2f8', '#fb7185'],
+    aurora:  ['#64748b', '#93c5fd', '#ffffff', '#c7d2fe', '#818cf8', '#f1f5f9', '#38bdf8'],
+    fire:    ['#ef4444', '#fb923c', '#ffffff', '#fef08a', '#f97316', '#facc15', '#ef4444'],
+    champagne: ['#b45309', '#fde68a', '#ffffff', '#fef3c7', '#f59e0b', '#ffffff', '#fde68a']
+  };
+
+  // =========================================================================
+  // FOREGROUND SCENE CONTENT RENDERERS (Over unified seamless background!)
+  // =========================================================================
+
+  // 01. OPENING (00.0 – 08.0s): Slow, Majestic Movie-Cinematic Dawn Opening!
+  function renderOpeningFG(t) {
+    // Slow, graceful multi-directional light rays expanding from darkness
+    if (t < 4.5) {
+      const pBurst = norm(t, 0.25, 3.6);
+      const fadeRays = 1 - norm(t, 2.8, 4.4);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (const r of dawnRays) {
+        const lp = clamp((pBurst - r.delay) / (1 - r.delay), 0, 1);
+        if (lp <= 0) continue;
+        const d0 = lerp(0, 320, easeInCubic(lp)) * r.speed;
+        const d1 = d0 + r.length * easeOutCubic(lp);
+        const x0 = CX + Math.cos(r.angle) * d0, y0 = CY + Math.sin(r.angle) * d0;
+        const x1 = CX + Math.cos(r.angle) * d1, y1 = CY + Math.sin(r.angle) * d1;
+        const g = ctx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.4, '#ffffff');
+        g.addColorStop(0.75, r.color); g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.globalAlpha = r.alpha * fadeRays * 0.75; ctx.strokeStyle = g;
+        ctx.lineWidth = r.width; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 1.4 – 4.0s: Slow cinematic "2017년부터 함께 달려온" (tight Paperozi tracking!)
+    if (t >= 1.4 && t < 4.1) {
+      const p = (t - 1.4) / 2.7;
+      const al = smoothstep(p, 0.0, 0.30) * (1 - smoothstep(p, 0.74, 1.0));
+      drawDarkVignette(0.48, 860);
+      drawCleanText('2017년부터 함께 달려온', CX, CY, {
+        size: 86, weight: 700, tracking: -2,
+        scale: lerp(0.96, 1.02, p), alpha: al, color: '#f8fafc'
+      });
+    }
+
+    // 3.9 – 6.0s: Slow engraved "10년의 이야기" (tight solid Paperozi)
+    if (t >= 3.9 && t < 6.1) {
+      const p = (t - 3.9) / 2.2;
+      const pout = smoothstep(p, 0.74, 1.0);
+      drawDarkVignette(0.52, 860);
+      drawEngravedText('10년의 이야기', CX, CY, clamp(p / 0.45, 0, 1), t, {
+        clean: true, size: 132, weight: 900, tracking: -3,
+        alpha: 1 - pout, color: '#ffffff'
+      });
+    }
+
+    // 5.9 – 8.0s: 30% Smaller (94px) Warm Yellow-Orange Gold "10TH ANNIVERSARY"!
+    if (t >= 5.9) {
+      const p = (t - 5.9) / 2.1;
+      const al = smoothstep(p, 0.0, 0.30) * (1 - smoothstep(p, 0.76, 1.0));
+      drawDarkVignette(0.55, 800);
+      drawThemedGlossyText('10TH ANNIVERSARY', CX, CY, t, {
+        size: 94, weight: 900, italic: false, tracking: 3,
+        scale: lerp(0.96, 1.03, p), alpha: al,
+        palette: PAL.gold, glowColor: '#f59e0b', glowBlur: 14
+      });
+    }
+  }
+
+  // 02. CHALLENGE -> STANDARD (08.0 – 12.0s)
+  function renderChallengeFG(t) {
+    const [sx, sy] = getShake(t, [8.15, 10.12], 16, 0.24);
+    ctx.save(); ctx.translate(sx, sy);
+    if (t < 10.05) {
+      const p = (t - 8.0) / 2.05;
+      const pin = clamp(p / 0.2, 0, 1), pout = clamp((p - 0.78) / 0.22, 0, 1);
+      drawDarkVignette(0.55, 820);
+      drawThemedGlossyText('첫 번째', CX - 160, CY - 95, t, {
+        size: 165, rot: -0.09, skewX: -0.14,
+        scale: lerp(2.4, 1.0, easeOutExpo(pin)) * lerp(1.0, 1.25, pout),
+        alpha: easeOutCubic(pin) * (1 - pout), palette: PAL.white, glowColor: '#38bdf8', glowBlur: 46, chroma: (1 - pin) * 18
+      });
+      drawThemedGlossyText('도전에서', CX + 190, CY + 95, t, {
+        size: 175, rot: -0.05, skewX: -0.10,
+        scale: lerp(2.6, 1.0, easeOutExpo(clamp((p - 0.1) / 0.22, 0, 1))) * lerp(1.0, 1.3, pout),
+        alpha: easeOutCubic(clamp((p - 0.08) / 0.2, 0, 1)) * (1 - pout),
+        palette: PAL.magenta, glowColor: '#e879f9', glowBlur: 50, chroma: (1 - pin) * 20
+      });
+    } else {
+      const p = (t - 10.05) / 1.95;
+      const pin = clamp(p / 0.2, 0, 1), pout = clamp((p - 0.8) / 0.2, 0, 1);
+      drawDarkVignette(0.58, 860);
+      drawThemedGlossyText('새로운', CX + 170, CY - 100, t, {
+        size: 185, rot: 0.08, skewX: 0.12,
+        scale: lerp(2.5, 1.0, easeOutExpo(pin)) * lerp(1.0, 1.25, pout),
+        alpha: easeOutCubic(pin) * (1 - pout), palette: PAL.blue, glowColor: '#38bdf8', glowBlur: 50, chroma: (1 - pin) * 20
+      });
+      drawThemedGlossyText('기준까지', CX - 130, CY + 100, t, {
+        size: 205, rot: 0.04, skewX: 0.08,
+        scale: lerp(2.8, 1.0, easeOutExpo(clamp((p - 0.08) / 0.22, 0, 1))) * lerp(1.0, 1.32, pout),
+        alpha: easeOutCubic(clamp((p - 0.06) / 0.2, 0, 1)) * (1 - pout),
+        palette: PAL.white, glowColor: '#22d3ee', glowBlur: 54, chroma: (1 - pin) * 22
+      });
+    }
+    ctx.restore();
+  }
+
+  // 03. Q-SERIES (12.0 – 21.0s): Uniform Consistent 1.5s Tempo Across ALL 6 Models!
+  function renderQSeriesFG(t) {
+    const cuts = [12.0, 13.5, 15.0, 16.5, 18.0, 19.5];
+    const [sx, sy] = getShake(t, cuts.concat([16.55]), 12, 0.18);
+    ctx.save(); ctx.translate(sx, sy);
+
+    const drawYearStamp = (yr, x, y, pStamp, alpha, col) => {
+      if (pStamp <= 0.005 || alpha <= 0.005) return;
+      const sScale = lerp(3.0, 1.0, easeOutBack(pStamp));
+      ctx.save(); ctx.translate(x, y); ctx.rotate(-0.12); ctx.scale(sScale, sScale);
+      ctx.globalAlpha = easeOutCubic(pStamp) * alpha;
+      ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.fillStyle = 'rgba(2, 10, 28, 0.86)';
+      ctx.beginPath(); ctx.roundRect(-162, -56, 324, 112, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 72px "Paperozi", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.shadowColor = col; ctx.shadowBlur = 14; ctx.fillText(yr, 0, 4);
+      ctx.restore();
+    };
+
+    const drawQSplit = (label, tag, yr, p, pal, col, size, leftX, rightX, tagSize, isMorphed = false, mp = 0) => {
+      const pQ = isMorphed ? 1 : clamp(p / 0.22, 0, 1);
+      const pTag = isMorphed ? 1 : clamp((p - 0.08) / 0.22, 0, 1);
+      const pStamp = isMorphed ? 1 : clamp((p - 0.20) / 0.22, 0, 1);
+      const pout = clamp((p - 0.82) / 0.18, 0, 1);
+      const slideOut = easeInExpo(pout) * -1400;
+      const fade = 1 - pout;
+
+      drawDarkVignette(0.58, 940);
+      const mScale = isMorphed ? lerp(1.18, 1.0, easeOutExpo(clamp(mp / 0.22, 0, 1))) : lerp(1.60, 1.0, easeOutExpo(pQ));
+      drawThemedGlossyText(label, CX + leftX + slideOut, CY + 6, t, {
+        size, italic: false, tracking: -4, scale: mScale, alpha: easeOutCubic(pQ) * fade,
+        palette: pal, glowColor: col, glowBlur: 14
+      });
+      drawThemedGlossyText(tag, CX + rightX - slideOut, CY - 58, t, {
+        size: tagSize, italic: false, tracking: 0,
+        scale: isMorphed ? 1 : lerp(1.40, 1.0, easeOutExpo(pTag)),
+        alpha: easeOutCubic(pTag) * fade, palette: pal, glowColor: col, glowBlur: 12
+      });
+      drawYearStamp(yr, CX + rightX + 10 - slideOut, CY + 88, pStamp, fade, col);
+    };
+
+    if (t < 13.5)      drawQSplit('Q1',    'THE FIRST',        '2017', (t - 12.0) / 1.5, PAL.blue,    '#38bdf8', 420, -340, 345, 106);
+    else if (t < 15.0) drawQSplit('Q2',    'EVOLUTION',        '2018', (t - 13.5) / 1.5, PAL.mint,    '#34d399', 410, -345, 355, 94);
+    else if (t < 18.0) {
+      const lp = t - 15.0; // 3.0s total = 1.5s Q3 + 1.5s Q3S
+      if (lp < 1.5) {
+        drawQSplit('Q3', 'NEW STANDARD', '2019', lp / 1.6, PAL.violet, '#818cf8', 390, -355, 370, 74);
+      } else {
+        const mp = (lp - 1.5) / 1.5;
+        drawQSplit('Q3S', 'REFINED', '2020', clamp(0.45 + mp * 0.55, 0, 1), PAL.gold, '#facc15', 345, -365, 375, 100, true, mp);
+        if (mp < 0.36) {
+          const lf = 1 - mp / 0.36;
+          drawLightningBolt(CX - 140, 0, CX - 175, CY + 130, '#facc15', lf, Math.floor(t * 24), 6);
+          drawLightningBolt(CX + 60, CY - 240, CX - 165, CY - 10, '#38bdf8', lf * 0.85, Math.floor(t * 28) + 3, 4);
+          drawFlash(Math.exp(-Math.pow(mp / 0.08, 2)) * 0.50, '#fef08a');
+        }
+      }
+    }
+    else if (t < 19.5) drawQSplit('QMAX',  'BEYOND LIMITS',    '2021', (t - 18.0) / 1.5, PAL.magenta, '#f472b6', 275, -375, 395, 70);
+    else if (t < 21.0) drawQSplit('QTOUR', 'INFINITE JOURNEY', '2023', (t - 19.5) / 1.5, PAL.aurora,  '#a78bfa', 240, -385, 410, 62);
+    ctx.restore();
+  }
+
+  // 04. PERFORMANCE (21.4 – 26.2s)
+  function renderPerformanceFG(t) {
+    const lt = t - 21.4;
+    const [sx, sy] = getShake(t, [21.5, 22.65, 23.8], 16, 0.22);
+    ctx.save(); ctx.translate(sx, sy);
+
+    if (lt < 2.35) {
+      drawDarkVignette(0.56, 860);
+      if (lt < 1.18) {
+        const p = lt / 1.18, pin = clamp(p / 0.22, 0, 1), pout = clamp((p - 0.78) / 0.22, 0, 1);
+        drawThemedGlossyText('한계를 넘어', CX, CY - 20, t, {
+          size: 188, tracking: -4, rot: -0.03, scale: lerp(2.0, 1.0, easeOutExpo(pin)) * lerp(1.0, 1.18, pout),
+          alpha: easeOutCubic(pin) * (1 - pout), palette: PAL.fire, glowColor: '#f97316', glowBlur: 14
+        });
+      } else {
+        const p = (lt - 1.18) / 1.17, pin = clamp(p / 0.22, 0, 1), pout = clamp((p - 0.78) / 0.22, 0, 1);
+        drawCleanText('퍼포먼스의 시대로', CX, CY - 10, {
+          size: 148, weight: 900, tracking: -3, rot: 0.02, scale: lerp(2.0, 1.0, easeOutExpo(pin)) * lerp(1.0, 1.18, pout),
+          alpha: easeOutCubic(pin) * (1 - pout), color: '#ffffff'
+        });
+      }
+    } else if (lt < 4.8) {
+      const p = (lt - 2.35) / 2.45, pin = clamp(p / 0.20, 0, 1), pout = clamp((p - 0.80) / 0.20, 0, 1);
+      drawClearCenterPortal(t, easeOutCubic(pin) * (1 - pout) * 0.88, '#f97316', '#facc15', 455);
+      const flick = Math.sin(lt * 34) > 0.15 ? 1 : 0.35;
+      const sd = Math.floor(lt * 14);
+      drawLightningBolt(140, 0, CX - 180, CY + 40, '#facc15', 0.85 * flick * (1 - pout), sd, 5);
+      drawLightningBolt(W - 160, 0, CX + 210, CY + 60, '#fb923c', 0.85 * flick * (1 - pout), sd + 5, 5);
+
+      const igniteP = clamp((p - 0.18) / 0.42, 0, 1);
+      drawColorIgniteText('48V', CX - 420, CY - 95, igniteP, t, PAL.white, PAL.fire, {
+        size: 220, italic: false, tracking: -4, rot: -0.04, scale: lerp(2.1, 1.0, easeOutExpo(pin)),
+        alpha: easeOutCubic(pin) * (1 - pout), glowColor: '#facc15', glowBlur: 14
+      });
+      drawColorIgniteText('PERFORMANCE', CX, CY + 54, igniteP, t, PAL.white, PAL.fire, {
+        size: 188, italic: false, tracking: -4, scale: lerp(1.5, 1.0, easeOutExpo(clamp((p - 0.06) / 0.2, 0, 1))),
+        alpha: easeOutCubic(clamp((p - 0.05) / 0.18, 0, 1)) * (1 - pout),
+        glowColor: '#facc15', glowBlur: 14
+      });
+    }
+    ctx.restore();
+    drawFlash(Math.exp(-Math.pow((lt - 2.35) / 0.09, 2)) * 0.52, '#fef08a');
+  }
+
+  // 05. BATTERY -> EXTEND DIRECT BRIDGE (26.8 – 32.0s): KTX Battery -> Directly into EXTEND!
+  function renderBatteryExtendFG(t) {
+    const lt = t - 26.8;
+    if (lt < 2.4) {
+      drawDarkVignette(0.56, 840);
+      if (lt < 0.82) {
+        drawEngravedText('싯포스트에서', CX, CY, clamp((lt / 0.82) / 0.36, 0, 1), t, {
+          clean: true, size: 142, weight: 900, tracking: -3, color: '#ffffff'
+        });
+      } else if (lt < 1.22) {
+        const sp = (lt - 0.82) / 0.40;
+        drawShatterBurst(CX, CY, sp, '#e879f9');
+        drawFlash(Math.exp(-Math.pow(sp / 0.22, 2)) * 0.28, '#f5d0fe');
+      } else if (lt < 1.44) {
+        const bp = (lt - 1.22) / 0.22;
+        drawStarFlare(lerp(-200, W + 200, easeOutCubic(bp)), CY, 130, '#38bdf8', Math.sin(bp * Math.PI) * 0.72, 5.2);
+      } else {
+        const p = (lt - 1.44) / 0.96, pout = clamp((p - 0.78) / 0.22, 0, 1);
+        drawEngravedText('KTX형 배터리로', CX, CY, clamp(p / 0.46, 0, 1), t, {
+          clean: true, size: 146, weight: 900, tracking: -3, alpha: 1 - pout, color: '#e0f2fe'
+        });
+      }
+    } else if (lt < 2.95) {
+      // Smooth breathing sweep directly into EXTEND
+      const bp = (lt - 2.4) / 0.55;
+      drawStarFlare(lerp(-240, W + 240, easeOutCubic(bp)), CY, 110, '#38bdf8', Math.sin(bp * Math.PI) * 0.42, 5.0);
+    } else if (lt < 5.2) {
+      // Directly into "더 넓게 확장하다 / EXTEND" (PRO / PRO MAX removed!)
+      const ep = (lt - 2.95) / 2.25, pin = clamp(ep / 0.24, 0, 1), pout = clamp((ep - 0.78) / 0.22, 0, 1);
+      drawDarkVignette(0.56, 880);
+      for (let e = 1; e <= 3; e++) {
+        const eProg = clamp((ep - e * 0.08) / 0.85, 0, 1);
+        if (eProg <= 0) continue;
+        drawThemedGlossyText('EXTEND', CX, CY + 24, t, {
+          size: 176, italic: false, tracking: 2,
+          scale: lerp(1.0, 1.46 + e * 0.20, easeOutExpo(eProg)),
+          alpha: (1 - eProg) * 0.34 * (1 - pout),
+          strokeOnly: true, strokeWidth: 2.5, strokeColor: '#38bdf8'
+        });
+      }
+      drawCleanText('더 넓게 확장하다', CX, CY - 102, {
+        size: 52, weight: 700, tracking: -1,
+        alpha: easeOutCubic(pin) * (1 - pout), color: '#bae6fd'
+      });
+      drawCleanText('EXTEND', CX, CY + 24, {
+        size: 176, weight: 900, italic: false, tracking: 2,
+        scale: lerp(1.32, 1.0, easeOutExpo(pin)),
+        alpha: easeOutCubic(pin) * (1 - pout), color: '#ffffff'
+      });
+    }
+  }
+
+  // 06. 10-YEAR JOURNEY (32.4 – 40.4s): Streamlined, Ultra-Readable, Word-by-Word Climax!
+  function renderJourneyFG(t) {
+    const lt = t - 32.4;
+    const [sx, sy] = getShake(t, [32.4, 34.4, 36.2, 37.8], 9, 0.16);
+    ctx.save(); ctx.translate(sx, sy);
+
+    const portalA = windowFade(t, 32.4, 33.0, 39.8, 40.4);
+    const portalColA = lt >= 5.4 ? '#facc15' : (lt >= 3.8 ? '#a78bfa' : '#38bdf8');
+    drawClearCenterPortal(t, portalA * 0.92, portalColA, '#60a5fa', 495);
+
+    // Beat 1 (32.4 – 34.4s): Clean "2017년부터" -> "2027년까지" (TEN YEAR TIMELINE deleted!)
+    if (lt < 2.0) {
+      const p = lt / 2.0, isSecond = p >= 0.5;
+      const sp = isSecond ? (p - 0.5) / 0.5 : p / 0.5;
+      const pin = clamp(sp / 0.30, 0, 1), pout = clamp((sp - 0.76) / 0.24, 0, 1);
+      const al = easeOutCubic(pin) * (1 - pout);
+      const slideY = lerp(34, 0, easeOutExpo(pin)) + lerp(0, -28, easeInCubic(pout));
+
+      ctx.save(); ctx.globalAlpha = al * 0.65; ctx.fillStyle = '#7dd3fc';
+      ctx.fillRect(CX - 590, CY - 2, 110 * pin, 4);
+      ctx.fillRect(CX + 590 - 110 * pin, CY - 2, 110 * pin, 4);
+      ctx.restore();
+
+      drawCleanText(isSecond ? '2027년까지' : '2017년부터', CX, CY + slideY, {
+        size: 186, weight: 900, tracking: -4, alpha: al,
+        color: isSecond ? '#ffffff' : '#e0f2fe'
+      });
+    }
+    // Beat 2 (34.4 – 36.2s): 3D-tilted Depth "QUALISPORTS에서" -> "XTRON까지의 여정" (FROM THE ORIGIN deleted, high-contrast!)
+    else if (lt < 3.8) {
+      const p = (lt - 2.0) / 1.8;
+      const p1 = clamp(p / 0.28, 0, 1), p2 = clamp((p - 0.20) / 0.28, 0, 1), pout = clamp((p - 0.82) / 0.18, 0, 1);
+      const fade = 1 - pout;
+
+      // Subtle back-layer 3D depth element ("QUALISPORTS에서" tilted slightly in perspective)
+      drawCleanText('QUALISPORTS에서', CX - 190 + lerp(-90, 0, easeOutExpo(p1)), CY - 78, {
+        size: 98, weight: 800, tracking: -3, rot: -0.04, skewX: -0.08,
+        scale: lerp(0.92, 0.96, p), alpha: easeOutCubic(p1) * fade * 0.92, color: '#6ee7b7'
+      });
+
+      // Clean thin connecting perspective line
+      ctx.save(); ctx.globalAlpha = easeOutCubic(p2) * fade * 0.60;
+      ctx.translate(CX, CY + 6); ctx.rotate(-0.04);
+      ctx.fillStyle = '#7dd3fc'; ctx.fillRect(-340 * p2, -1.5, 680 * p2, 3);
+      ctx.restore();
+
+      // Front-layer 3D bold statement ("XTRON까지의 여정", ultra-readable crisp white!)
+      drawCleanText('XTRON까지의 여정', CX + 140 + lerp(90, 0, easeOutExpo(p2)), CY + 92, {
+        size: 126, weight: 900, tracking: -3, rot: -0.03, skewX: -0.06,
+        scale: lerp(1.06, 1.0, easeOutExpo(p2)), alpha: easeOutCubic(p2) * fade, color: '#ffffff'
+      });
+    }
+    // Beat 3 (36.2 – 37.8s): "멈추지 않은" / "10년의 이야기"
+    else if (lt < 5.4) {
+      const p = (lt - 3.8) / 1.6, pin = clamp(p / 0.26, 0, 1), pout = clamp((p - 0.80) / 0.20, 0, 1);
+      const fade = easeOutCubic(pin) * (1 - pout);
+
+      drawCleanText('멈추지 않은', CX, CY - 118, {
+        size: 52, weight: 600, tracking: 2, alpha: fade * 0.92, color: '#e2e8f0'
+      });
+      drawColorIgniteText('10년의 이야기', CX, CY + 30, clamp((p - 0.20) / 0.42, 0, 1), t, PAL.white, PAL.violet, {
+        size: 196, tracking: -4, alpha: fade, scale: lerp(1.12, 1.0, easeOutExpo(pin)),
+        glowColor: '#a78bfa', glowBlur: 14
+      });
+    }
+    // Beat 4 (37.8 – 40.4s): Word-by-word sequential "여러분의" -> "믿음이 만든" -> "빛나는 10년" (WITH YOUR TRUST deleted!)
+    else if (lt < 8.0) {
+      const bp = lt - 5.4; // 0..2.6s
+      if (bp < 0.78) {
+        const p = bp / 0.78, pin = clamp(p / 0.30, 0, 1), pout = clamp((p - 0.76) / 0.24, 0, 1);
+        drawCleanText('여러분의', CX, CY, {
+          size: 136, weight: 800, tracking: -3,
+          scale: lerp(1.18, 1.0, easeOutExpo(pin)), alpha: easeOutCubic(pin) * (1 - pout), color: '#f8fafc'
+        });
+      } else if (bp < 1.56) {
+        const p = (bp - 0.78) / 0.78, pin = clamp(p / 0.30, 0, 1), pout = clamp((p - 0.76) / 0.24, 0, 1);
+        drawCleanText('믿음이 만든', CX, CY, {
+          size: 148, weight: 900, tracking: -3,
+          scale: lerp(1.20, 1.0, easeOutExpo(pin)), alpha: easeOutCubic(pin) * (1 - pout), color: '#fef3c7'
+        });
+      } else {
+        const p = (bp - 1.56) / 1.04, pin = clamp(p / 0.28, 0, 1), pout = clamp((p - 0.78) / 0.22, 0, 1);
+        drawColorIgniteText('빛나는 10년', CX, CY, clamp((p - 0.14) / 0.46, 0, 1), t, PAL.white, PAL.gold, {
+          size: 176, tracking: -4, alpha: easeOutCubic(pin) * (1 - pout),
+          scale: lerp(1.16, 1.0, easeOutExpo(pin)), glowColor: '#facc15', glowBlur: 14
+        });
+      }
+    }
+    ctx.restore();
+  }
+
+  // 07. GRAND FINALE (40.4 – 46.0s): Big "미래를 달리다" FIRST -> Then ONLY Logo + FUTURE RIDE!
+  function renderFinaleFG(t) {
+    const lt = t - 40.4; // 0..5.6s
+    drawDarkVignette(0.50, 920);
+
+    // 40.4 – 42.3s: BIG "미래를 달리다" FIRST!
+    if (lt < 1.95) {
+      const p = lt / 1.95;
+      const al = smoothstep(p, 0.0, 0.28) * (1 - smoothstep(p, 0.72, 1.0));
+      drawCleanText('미래를 달리다', CX, CY, {
+        size: 126, weight: 800, tracking: -2,
+        scale: lerp(0.94, 1.04, p), alpha: al, color: '#ffffff'
+      });
+      return;
+    }
+
+    // 42.35 – 46.0s: ONLY XTRON x qualisports Logo + Tight Keynote FUTURE RIDE!
+    const ft = lt - 1.95; // 0..3.65s
+    const pBloom = easeOutCubic(norm(ft, 0.0, 1.8));
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const aura = ctx.createRadialGradient(CX, CY + 10, 0, CX, CY + 10, 720);
+    aura.addColorStop(0, `rgba(56, 189, 248, ${0.30 * pBloom})`);
+    aura.addColorStop(0.5, `rgba(37, 99, 235, ${0.12 * pBloom})`);
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = aura; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    // Top small crisp logo (235px)
+    const pLogo = easeOutCubic(norm(ft, 0.25, 1.55));
+    if (pLogo > 0.01 && logoReady) {
+      ctx.save();
+      ctx.globalAlpha = pLogo * 0.94;
+      const ly = lerp(CY - 135, CY - 152, pLogo);
+      const targetW = 235;
+      const targetH = targetW * (logoImg.naturalHeight / logoImg.naturalWidth);
+      ctx.shadowColor = 'rgba(56, 189, 248, 0.36)';
+      ctx.shadowBlur = 14;
+      ctx.drawImage(logoImg, CX - targetW / 2, ly - targetH / 2, targetW, targetH);
+      ctx.restore();
+    }
+
+    // Centerpiece tight keynote Paperozi FUTURE RIDE
+    const pHero = easeOutCubic(norm(ft, 0.15, 1.75));
+    if (pHero > 0.01) {
+      const slowDrift = norm(ft, 0.15, 3.65);
+      drawColorIgniteText('FUTURE RIDE', CX, CY + 24, norm(ft, 0.5, 2.2), t, PAL.white, PAL.blue, {
+        size: 194, weight: 900, italic: false, tracking: -5,
+        scale: lerp(0.96, 1.03, slowDrift), alpha: pHero,
+        glowColor: '#38bdf8', glowBlur: 12, speed: 0.85
+      });
+
+      const flareP = norm(ft, 0.6, 3.2);
+      if (flareP > 0 && flareP < 1) {
+        const fx = lerp(CX - 540, CX + 540, easeOutCubic(flareP));
+        drawStarFlare(fx, CY - 4, 110, '#bae6fd', Math.sin(flareP * Math.PI) * 0.50, 6.0);
+      }
+    }
+  }
+
+  // =========================================================================
+  // Master Dispatcher & HUD Controls
+  // =========================================================================
+  function getSceneName(t) {
+    if (t < 8.0)  return '01 OPENING · 10년의 이야기';
+    if (t < 12.0) return '02 도전에서 기준까지';
+    if (t < 21.2) return '03 Q-SERIES (일관 템포)';
+    if (t < 26.4) return '04 48V PERFORMANCE';
+    if (t < 32.2) return '05 KTX 배터리 → EXTEND';
+    if (t < 40.4) return '06 10년의 여정 · 믿음';
+    return '07 FUTURE RIDE FINALE';
+  }
+
+  function renderFrame(t) {
+    renderUnifiedBackground(t);
+    if (t < 8.0)       renderOpeningFG(t);
+    else if (t < 12.0) renderChallengeFG(t);
+    else if (t < 21.2) renderQSeriesFG(t);
+    else if (t < 26.4) renderPerformanceFG(t);
+    else if (t < 32.2) renderBatteryExtendFG(t);
+    else if (t < 40.4) renderJourneyFG(t);
+    else               renderFinaleFG(t);
+  }
+
+  let playing = true;
+  let currentTime = 0;
+  let lastTs = null;
+
+  const btnPlay = document.getElementById('btn-play');
+  const btnRestart = document.getElementById('btn-restart');
+  const btnFs = document.getElementById('btn-fs');
+  const scrubber = document.getElementById('scrubber');
+  const timeReadout = document.getElementById('time-readout');
+  const sceneTag = document.getElementById('scene-tag');
+  const hud = document.getElementById('hud');
+
+  function updateHUD() {
+    scrubber.value = currentTime.toFixed(2);
+    timeReadout.textContent = `${currentTime.toFixed(2).padStart(5, '0')} / ${DURATION.toFixed(2)}s`;
+    sceneTag.textContent = getSceneName(currentTime);
+    btnPlay.textContent = playing ? 'Pause' : 'Play';
+  }
+
+  function tick(ts) {
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    if (playing) {
+      currentTime += dt;
+      if (currentTime >= DURATION) { currentTime = DURATION; playing = false; }
+    }
+    renderFrame(currentTime);
+    updateHUD();
+    requestAnimationFrame(tick);
+  }
+
+  btnPlay.addEventListener('click', () => {
+    if (currentTime >= DURATION - 0.02) currentTime = 0;
+    playing = !playing; updateHUD();
+  });
+  btnRestart.addEventListener('click', () => { currentTime = 0; playing = true; updateHUD(); });
+  scrubber.addEventListener('input', () => {
+    currentTime = parseFloat(scrubber.value); playing = false; renderFrame(currentTime); updateHUD();
+  });
+  btnFs.addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      if (currentTime >= DURATION - 0.02) currentTime = 0;
+      playing = !playing; updateHUD();
+    } else if (e.key === 'r' || e.key === 'R') {
+      currentTime = 0; playing = true; updateHUD();
+    } else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    } else if (e.code === 'ArrowRight') {
+      currentTime = clamp(currentTime + 1.0, 0, DURATION); renderFrame(currentTime); updateHUD();
+    } else if (e.code === 'ArrowLeft') {
+      currentTime = clamp(currentTime - 1.0, 0, DURATION); renderFrame(currentTime); updateHUD();
+    }
+  });
+
+  let idleTimer = null;
+  function resetIdle() {
+    hud.classList.remove('idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => hud.classList.add('idle'), 2400);
+  }
+  window.addEventListener('mousemove', resetIdle);
+  resetIdle();
+
+  const startAnim = () => { lastTs = null; requestAnimationFrame(tick); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(startAnim);
+  else startAnim();
+})();
+</script>
+</body>
+</html>
