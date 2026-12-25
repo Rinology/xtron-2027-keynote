@@ -545,9 +545,9 @@
       drawStarFlare(CX, CY, lerp(50, 175, smoothstep(t, 0.1, 1.85)), '#7dd3fc', warpIntroA * 0.52, 4.8);
     }
 
-    // Layer 1: Diagonal Rainbow Beams (delayed until 2.35s so zero directional clash with warp!)
+    // Layer 1: Diagonal Rainbow Beams (hands off cleanly to Hyperspeed at 34.0s!)
     const beamOpenQ = windowFade(t, 2.35, 4.10, 22.2, 23.8) * 0.56;
-    const beamKtxExt = windowFade(t, 30.8, 32.0, 38.2, 39.8) * 0.36;
+    const beamKtxExt = windowFade(t, 30.8, 32.0, 34.2, 35.8) * 0.36;
     const beamFin   = smoothstep(t, 48.4, 50.4) * 0.22;
     drawRainbowBeams(t, Math.max(beamOpenQ, beamKtxExt, beamFin), t < 15.0 ? 1.48 : 0.92);
 
@@ -568,8 +568,8 @@
     const shardExt  = windowFade(t, 31.2, 32.4, 37.6, 39.2) * 0.38;
     drawGeoShards(t, Math.max(shardPerf, shardExt));
 
-    // Layer 6: Cosmic Blue Hyperspeed — smoothly rises during EXTEND fadeout into 10-Year Journey!
-    const hyperA = windowFade(t, 36.2, 38.4, 47.8, 49.5);
+    // Layer 6: Cosmic Blue Hyperspeed — starts right at 34.0s and carries through EXTEND & 10-Year Journey!
+    const hyperA = windowFade(t, 34.0, 35.8, 47.8, 49.5);
     drawHyperspeed(t, hyperA * 0.90, lerp(0.45, 1.25, hyperA));
   }
 
