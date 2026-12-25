@@ -48,43 +48,58 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S3: 10-Year History (5-Step: Auto Q1, Slower Scenes, Fade-in Bridge) -->
-  <section class="slide" data-section="01 · 10주년" data-title="10년 히스토리 (Q1 → 현재는?)" data-max-step="4" data-step="0"
-    data-notes="[5-Step 구성]\n0) '퀄리스포츠의 첫 출발' 한 줄.\n1) Q1 (자동 페이드인: 사진 + 블루 Q1 + 작은 2017).\n2) '선택의 폭을 넓히다' + Q3 SPORTS(2019) · Q MAX(2021) 천천히 등장.\n3) '본격적인 엑스트론의 시대' + PRO(2024) · PRO MAX(2026) 천천히 등장.\n4) '엑스트론의 현재는?' 느린 페이드인 → 다음 클릭으로 X AUTO 영상 재생!">
+  <!-- S3: 10-Year History (6-Step: Q1 Left-Text/Right-Photo, Q3S Left-Photo/Right-Text, Q MAX, PRO/PRO MAX, Bridge) -->
+  <section class="slide" data-section="01 · 10주년" data-title="10년 히스토리 (Q1 → 현재는?)" data-max-step="5" data-step="0"
+    data-notes="[6-Step 구성]\n0) '퀄리스포츠의 첫 출발' 한 줄.\n1) Q1 (2017) — 좌 텍스트 · 우 사진 (화이트 Q1 스튜디오 컷).\n2) Q3S (2019) — 좌 사진 · 우 텍스트 (그레이 Q3S 스튜디오 컷).\n3) '선택의 폭을 넓히다' + Q MAX(2021).\n4) '본격적인 엑스트론의 시대' + PRO(2024) · PRO MAX(2026) 천천히 등장.\n5) '엑스트론의 현재는?' 느린 페이드인 → 다음 클릭으로 X AUTO 영상 재생!">
     <div class="history-stage">
       <div class="history-scene show" data-hstep="0">
         <h2 class="hero-title auto-in d1" style="font-size:clamp(36px,4.8vw,86px);white-space:nowrap;">퀄리스포츠의 <span class="accent-text">첫 출발</span></h2>
       </div>
 
-      <div class="history-scene" data-hstep="1">
-        <img src="assets/images/01_2017_q1.png" alt="Q1" class="q1-hero-img">
-        <div class="history-label-block">
-          <div class="history-model-name" style="font-size:clamp(38px,4.4vw,70px);">Q1</div>
-          <div class="history-model-year">2017</div>
+      <div class="history-scene is-split" data-hstep="1">
+        <div class="history-split">
+          <div class="history-copy">
+            <div class="history-year-pill">2017 · FIRST CHAPTER</div>
+            <div class="history-split-name">Q1</div>
+            <div class="history-accent-bar"></div>
+            <h3 class="history-split-headline">퀄리스포츠의 첫 출발</h3>
+            <p class="history-split-desc">일상의 이동을 바꾼<br>16인치 컴팩트 폴딩 전기자전거</p>
+          </div>
+          <div class="history-photo-wrap">
+            <div class="history-photo-frame">
+              <img src="assets/images/01_2017_q1_studio.jpg" alt="Q1 White">
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="history-scene" data-hstep="2">
-        <h2 class="slide-title history-dual-title">선택의 폭을 넓히다</h2>
-        <div class="history-dual">
-          <div class="history-dual-item">
-            <img src="assets/images/02_2019_q3_sports.png" alt="Q3 SPORTS">
-            <div class="history-label-block">
-              <div class="history-model-name">Q3 SPORTS</div>
-              <div class="history-model-year">2019</div>
+      <div class="history-scene is-split" data-hstep="2">
+        <div class="history-split is-reversed">
+          <div class="history-photo-wrap">
+            <div class="history-photo-frame">
+              <img src="assets/images/02_2019_q3s_studio.jpg" alt="Q3S Grey">
             </div>
           </div>
-          <div class="history-dual-item">
-            <img src="assets/images/03_2021_q_max.png" alt="Q MAX">
-            <div class="history-label-block">
-              <div class="history-model-name">Q MAX</div>
-              <div class="history-model-year">2021</div>
-            </div>
+          <div class="history-copy">
+            <div class="history-year-pill">2019 · LINEUP EXPANSION</div>
+            <div class="history-split-name">Q3S</div>
+            <div class="history-accent-bar"></div>
+            <h3 class="history-split-headline">선택의 폭을 넓히다</h3>
+            <p class="history-split-desc">도심과 레저를 아우르는<br>스포티 폴딩 전기자전거</p>
           </div>
         </div>
       </div>
 
       <div class="history-scene" data-hstep="3">
+        <h2 class="slide-title history-dual-title">선택의 폭을 넓히다</h2>
+        <img src="assets/images/03_2021_q_max.png" alt="Q MAX" class="q1-hero-img">
+        <div class="history-label-block">
+          <div class="history-model-name" style="font-size:clamp(34px,4vw,62px);">Q MAX</div>
+          <div class="history-model-year">2021</div>
+        </div>
+      </div>
+
+      <div class="history-scene" data-hstep="4">
         <h2 class="slide-title history-dual-title">본격적인 엑스트론의 시대</h2>
         <div class="history-dual">
           <div class="history-dual-item">
@@ -104,7 +119,7 @@ const SLIDES_HTML = `
         </div>
       </div>
 
-      <div class="history-scene" data-hstep="4">
+      <div class="history-scene" data-hstep="5">
         <h2 class="hero-title history-final-q" style="font-size:clamp(40px,5.2vw,92px);">엑스트론의 <span class="accent-text">현재는?</span></h2>
       </div>
     </div>
