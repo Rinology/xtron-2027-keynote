@@ -1457,9 +1457,9 @@
       return;
     }
 
-    // 43.65 – 53.5s local (48.55 – 60.0s global): Big Bang clears back into calm deep space -> Logo & FUTURE RIDE emerge!
+    // 43.65 – 53.5s local (48.55 – 60.0s global): Big Bang clears back into calm deep space -> Slow Majestic Logo & FUTURE RIDE Fade-In!
     const ft = lt - 1.95; // 0..11.45s
-    const pBloom = easeOutCubic(norm(ft, 0.95, 3.0));
+    const pBloom = smoothstep(ft, 1.20, 4.80);
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     const aura = ctx.createRadialGradient(CX, CY + 10, 0, CX, CY + 10, 760);
     aura.addColorStop(0, `rgba(56, 189, 248, ${0.32 * pBloom})`);
@@ -1468,12 +1468,12 @@
     ctx.fillStyle = aura; ctx.fillRect(0, 0, W, H);
     ctx.restore();
 
-    // Top small crisp logo (235px) — appears cleanly AFTER space returns
-    const pLogo = easeOutCubic(norm(ft, 1.35, 2.85));
+    // Top small crisp logo (235px) — slow graceful fade-in AFTER space returns
+    const pLogo = smoothstep(ft, 2.05, 5.15);
     if (pLogo > 0.01 && logoReady) {
       ctx.save();
       ctx.globalAlpha = pLogo * 0.94;
-      const ly = lerp(CY - 135, CY - 152, pLogo);
+      const ly = lerp(CY - 138, CY - 152, pLogo);
       const targetW = 235;
       const targetH = targetW * (logoImg.naturalHeight / logoImg.naturalWidth);
       ctx.shadowColor = 'rgba(56, 189, 248, 0.36)';
@@ -1482,26 +1482,26 @@
       ctx.restore();
     }
 
-    // Centerpiece tight keynote Paperozi FUTURE RIDE — emerges cleanly in calm deep space!
-    const pHero = easeOutCubic(norm(ft, 1.25, 3.05));
+    // Centerpiece tight keynote Paperozi FUTURE RIDE — ultra-slow 3.6s cinematic fade-in!
+    const pHero = smoothstep(ft, 1.65, 5.25);
     if (pHero > 0.01) {
-      const slowDrift = norm(ft, 1.25, 11.45);
-      drawColorIgniteText('FUTURE RIDE', CX, CY + 24, norm(ft, 1.75, 3.85), t, PAL.white, PAL.blue, {
+      const slowDrift = norm(ft, 1.65, 11.45);
+      drawColorIgniteText('FUTURE RIDE', CX, CY + 24, smoothstep(ft, 2.85, 5.95), t, PAL.white, PAL.blue, {
         size: 194, weight: 900, italic: false, tracking: -5,
         scale: lerp(0.95, 1.04, slowDrift), alpha: pHero,
         glowColor: '#38bdf8', glowBlur: 12, speed: 1.0
       });
 
       // Three graceful horizontal anamorphic glints gliding across FUTURE RIDE
-      const f1 = norm(ft, 2.2, 4.7);
+      const f1 = norm(ft, 3.8, 6.2);
       if (f1 > 0 && f1 < 1) {
         drawStarFlare(lerp(CX - 560, CX + 560, easeOutCubic(f1)), CY - 4, 112, '#bae6fd', Math.sin(f1 * Math.PI) * 0.52, 6.2);
       }
-      const f2 = norm(ft, 5.1, 7.7);
+      const f2 = norm(ft, 6.4, 8.8);
       if (f2 > 0 && f2 < 1) {
         drawStarFlare(lerp(CX + 560, CX - 560, easeOutCubic(f2)), CY + 28, 104, '#7dd3fc', Math.sin(f2 * Math.PI) * 0.46, 6.0);
       }
-      const f3 = norm(ft, 8.1, 10.6);
+      const f3 = norm(ft, 8.9, 11.1);
       if (f3 > 0 && f3 < 1) {
         drawStarFlare(lerp(CX - 560, CX + 560, easeOutCubic(f3)), CY + 4, 108, '#bae6fd', Math.sin(f3 * Math.PI) * 0.44, 6.2);
       }
