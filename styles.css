@@ -78,99 +78,103 @@ html, body {
 .slide.active { opacity: 1; pointer-events: auto; transform: translateY(0); z-index: 2; }
 .slide.full-bleed { padding: 0; }
 
-/* ---------- Per-Section Subtle Geometric Background Patterns (Center-Cleared Ambient Perimeter) ---------- */
+/* ---------- Per-Section Subtle Geometric Background Patterns (Clear Perimeter, Soft Center) ---------- */
 .slide:not(.full-bleed)::before {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
-    -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
-    mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
-    opacity: 0.72;
+    -webkit-mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.82) 62%, rgba(0, 0, 0, 1) 100%);
+    mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.82) 62%, rgba(0, 0, 0, 1) 100%);
+    opacity: 0.95;
+}
+.slide:not(.full-bleed) > *:not(.slide-fx-canvas):not(.smoke-layer) {
+    position: relative;
+    z-index: 1;
 }
 
 /* 01 · 10주년 — Blueprint Tech Grid + 45° Diagonal Hairlines */
 .slide[data-section="01 · 10주년"]:not(.full-bleed)::before {
     background-image:
-        linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-        repeating-linear-gradient(-45deg, transparent 0 118px, rgba(56, 189, 248, 0.04) 118px 119px);
+        linear-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+        repeating-linear-gradient(-45deg, transparent 0 118px, rgba(56, 189, 248, 0.09) 118px 119px);
     background-size: 64px 64px, 64px 64px, auto;
 }
 [data-theme="light"] .slide[data-section="01 · 10주년"]:not(.full-bleed)::before {
     background-image:
-        linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-        repeating-linear-gradient(-45deg, transparent 0 118px, rgba(0, 102, 204, 0.035) 118px 119px);
+        linear-gradient(rgba(15, 23, 42, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.075) 1px, transparent 1px),
+        repeating-linear-gradient(-45deg, transparent 0 118px, rgba(0, 102, 204, 0.065) 118px 119px);
 }
 
-/* 02 · X AUTO — Whisper-Soft Concentric eCVT Orbits (No Center Crosshair) */
+/* 02 · X AUTO — Crisp Concentric eCVT Orbits */
 .slide[data-section="02 · X AUTO"]:not(.full-bleed)::before {
     background-image:
-        repeating-radial-gradient(circle at 50% 50%, transparent 0 96px, rgba(56, 189, 248, 0.042) 96px 97px);
+        repeating-radial-gradient(circle at 50% 50%, transparent 0 92px, rgba(56, 189, 248, 0.105) 92px 93.5px);
 }
 [data-theme="light"] .slide[data-section="02 · X AUTO"]:not(.full-bleed)::before {
     background-image:
-        repeating-radial-gradient(circle at 50% 50%, transparent 0 96px, rgba(0, 102, 204, 0.038) 96px 97px);
+        repeating-radial-gradient(circle at 50% 50%, transparent 0 92px, rgba(0, 102, 204, 0.075) 92px 93.5px);
 }
 
 /* 03 · 2027 업그레이드 — Isometric Diamond Structural Lattice */
 .slide[data-section="03 · 2027 업그레이드"]:not(.full-bleed)::before {
     background-image:
-        repeating-linear-gradient(30deg, transparent 0 68px, rgba(56, 189, 248, 0.045) 68px 69px),
-        repeating-linear-gradient(-30deg, transparent 0 68px, rgba(148, 163, 184, 0.045) 68px 69px);
+        repeating-linear-gradient(30deg, transparent 0 68px, rgba(56, 189, 248, 0.095) 68px 69px),
+        repeating-linear-gradient(-30deg, transparent 0 68px, rgba(148, 163, 184, 0.095) 68px 69px);
 }
 [data-theme="light"] .slide[data-section="03 · 2027 업그레이드"]:not(.full-bleed)::before {
     background-image:
-        repeating-linear-gradient(30deg, transparent 0 68px, rgba(0, 102, 204, 0.04) 68px 69px),
-        repeating-linear-gradient(-30deg, transparent 0 68px, rgba(15, 23, 42, 0.038) 68px 69px);
+        repeating-linear-gradient(30deg, transparent 0 68px, rgba(0, 102, 204, 0.07) 68px 69px),
+        repeating-linear-gradient(-30deg, transparent 0 68px, rgba(15, 23, 42, 0.065) 68px 69px);
 }
 
 /* 04 · 제니 & 파트너십 — Precision AI Dot Matrix + Soft Emerald-Cyan Nodes */
 .slide[data-section="04 · 제니 & 파트너십"]:not(.full-bleed)::before {
     background-image:
-        radial-gradient(circle, rgba(56, 189, 248, 0.14) 1.25px, transparent 1.25px),
-        radial-gradient(circle, rgba(116, 204, 71, 0.11) 1.5px, transparent 1.5px);
+        radial-gradient(circle, rgba(56, 189, 248, 0.22) 1.4px, transparent 1.4px),
+        radial-gradient(circle, rgba(116, 204, 71, 0.18) 1.7px, transparent 1.7px);
     background-size: 36px 36px, 108px 108px;
     background-position: 0 0, 18px 18px;
 }
 [data-theme="light"] .slide[data-section="04 · 제니 & 파트너십"]:not(.full-bleed)::before {
     background-image:
-        radial-gradient(circle, rgba(0, 102, 204, 0.11) 1.25px, transparent 1.25px),
-        radial-gradient(circle, rgba(5, 150, 105, 0.09) 1.5px, transparent 1.5px);
+        radial-gradient(circle, rgba(0, 102, 204, 0.16) 1.4px, transparent 1.4px),
+        radial-gradient(circle, rgba(5, 150, 105, 0.13) 1.7px, transparent 1.7px);
 }
 
 /* 경품 추첨 — Subtle Celebratory Radial Sunburst Rays */
 .slide[data-section="경품 추첨"]:not(.full-bleed)::before {
     background-image:
-        repeating-conic-gradient(from 0deg at 50% 50%, rgba(251, 191, 36, 0.04) 0deg 4deg, transparent 4deg 18deg),
-        repeating-radial-gradient(circle at 50% 50%, transparent 0 110px, rgba(251, 191, 36, 0.035) 110px 111px);
+        repeating-conic-gradient(from 0deg at 50% 50%, rgba(251, 191, 36, 0.085) 0deg 4deg, transparent 4deg 18deg),
+        repeating-radial-gradient(circle at 50% 50%, transparent 0 110px, rgba(251, 191, 36, 0.075) 110px 111px);
 }
 [data-theme="light"] .slide[data-section="경품 추첨"]:not(.full-bleed)::before {
     background-image:
-        repeating-conic-gradient(from 0deg at 50% 50%, rgba(217, 119, 6, 0.04) 0deg 4deg, transparent 4deg 18deg),
-        repeating-radial-gradient(circle at 50% 50%, transparent 0 110px, rgba(217, 119, 6, 0.035) 110px 111px);
+        repeating-conic-gradient(from 0deg at 50% 50%, rgba(217, 119, 6, 0.07) 0deg 4deg, transparent 4deg 18deg),
+        repeating-radial-gradient(circle at 50% 50%, transparent 0 110px, rgba(217, 119, 6, 0.06) 110px 111px);
 }
 
 /* 행사 안내 — Clean Architectural Floorplan Micro-Grid */
 .slide[data-section="행사 안내"]:not(.full-bleed)::before {
     background-image:
-        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+        linear-gradient(rgba(148, 163, 184, 0.095) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.095) 1px, transparent 1px);
     background-size: 44px 44px;
 }
 [data-theme="light"] .slide[data-section="행사 안내"]:not(.full-bleed)::before {
     background-image:
-        linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+        linear-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.07) 1px, transparent 1px);
 }
 
 /* 04 · 피날레 — Serene Horizontal Horizon Lines + Subtle Star Dust */
 .slide[data-section="04 · 피날레"]:not(.full-bleed)::before {
     background-image:
-        repeating-linear-gradient(0deg, transparent 0 38px, rgba(56, 189, 248, 0.042) 38px 39px),
-        radial-gradient(circle, rgba(224, 242, 254, 0.12) 1px, transparent 1px);
+        repeating-linear-gradient(0deg, transparent 0 38px, rgba(56, 189, 248, 0.09) 38px 39px),
+        radial-gradient(circle, rgba(224, 242, 254, 0.22) 1.2px, transparent 1.2px);
     background-size: auto, 76px 76px;
 }
 [data-theme="light"] .slide[data-section="04 · 피날레"]:not(.full-bleed)::before {
@@ -976,17 +980,14 @@ html, body {
 .urban-meta-fixed {
     height: 8vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
 }
-.urban-new-title {
-    display: inline-flex; align-items: center; gap: 12px;
+.urban-new-meta {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: clamp(15px, 1.25vw, 21px); font-weight: 700; letter-spacing: 0.06em;
 }
-.new-badge-pill {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 4px 13px; border-radius: 999px;
-    font-size: clamp(12px, 1vw, 16px); font-weight: 900; letter-spacing: 0.12em;
-    color: #ffffff;
-    background: linear-gradient(135deg, #a855f7 0%, #38bdf8 100%);
-    box-shadow: 0 4px 16px rgba(168, 85, 247, 0.42);
-    line-height: 1.2;
+.new-text-tag {
+    color: #c084fc;
+    font-weight: 900;
+    letter-spacing: 0.1em;
 }
 
 .ah-inline-wrap { display: inline-flex; align-items: center; gap: 0.28em; line-height: 1; }
