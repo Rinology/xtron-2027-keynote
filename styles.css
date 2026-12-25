@@ -218,18 +218,19 @@ html, body {
 }
 .history-split {
     display: grid;
-    grid-template-columns: 0.95fr 1.15fr;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
     align-items: center;
     gap: 2.2vw;
     width: 100%;
     max-width: 1620px;
 }
 .history-split.is-reversed {
-    grid-template-columns: 1.15fr 0.95fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
 }
 .history-photo-wrap {
     position: relative;
     z-index: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -246,7 +247,7 @@ html, body {
 }
 .history-cutout-img {
     height: 66vh;
-    max-width: 100%;
+    max-width: none;
     width: auto;
     object-fit: contain;
     display: block;
@@ -256,6 +257,7 @@ html, body {
 .history-copy {
     position: relative;
     z-index: 3;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
