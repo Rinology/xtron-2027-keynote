@@ -266,7 +266,7 @@ html, body {
     font-size: clamp(12px, 1.05vw, 16px);
     font-weight: 700;
     letter-spacing: 0.2em;
-    color: var(--accent);
+    color: var(--m-accent, var(--accent));
     opacity: 0;
     transform: translateX(-24px);
     transition: opacity 0.95s ease 0.28s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
@@ -276,7 +276,11 @@ html, body {
     font-weight: 900;
     line-height: 0.96;
     letter-spacing: -0.035em;
-    color: var(--text-primary);
+    color: var(--m-title, var(--text-primary));
+    background: var(--m-title-grad, none);
+    -webkit-background-clip: var(--m-clip, border-box);
+    background-clip: var(--m-clip, border-box);
+    -webkit-text-fill-color: var(--m-fill, currentColor);
     opacity: 0;
     transform: translateX(-28px);
     transition: opacity 1.05s ease 0.48s, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.48s;
@@ -285,7 +289,7 @@ html, body {
     width: clamp(56px, 5.2vw, 88px);
     height: 4px;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--accent), transparent);
+    background: linear-gradient(90deg, var(--m-accent, var(--accent)), transparent);
     margin: 0.6vh 0;
     opacity: 0;
     transform: scaleX(0);
@@ -293,7 +297,7 @@ html, body {
     transition: opacity 0.85s ease 0.72s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.72s;
 }
 .history-scene.is-reversed .history-accent-bar {
-    background: linear-gradient(270deg, var(--accent), transparent);
+    background: linear-gradient(270deg, var(--m-accent, var(--accent)), transparent);
     transform-origin: right center;
 }
 .history-split-headline {
@@ -301,7 +305,7 @@ html, body {
     font-weight: 800;
     line-height: 1.25;
     letter-spacing: -0.02em;
-    color: var(--accent);
+    color: var(--m-accent, var(--accent));
     opacity: 0;
     transform: translateX(-24px);
     transition: opacity 1.0s ease 0.86s, transform 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.86s;
@@ -310,10 +314,80 @@ html, body {
     font-size: clamp(17px, 1.5vw, 25px);
     font-weight: 400;
     line-height: 1.55;
-    color: var(--text-secondary);
+    color: var(--m-desc, var(--text-secondary));
     opacity: 0;
     transform: translateX(-20px);
     transition: opacity 1.0s ease 1.04s, transform 1.0s cubic-bezier(0.22, 1, 0.36, 1) 1.04s;
+}
+
+/* Per-Model Color Harmony Matching Each Bicycle's Frame Finish (Dark & Light Themes) */
+/* 1. Q1 — Pearl White */
+[data-theme="dark"] .theme-q1 {
+    --m-accent: #e2e8f0;
+    --m-title-grad: linear-gradient(125deg, #ffffff 0%, #f8fafc 55%, #cbd5e1 100%);
+    --m-clip: text; --m-fill: transparent;
+    --m-desc: #cbd5e1;
+}
+[data-theme="light"] .theme-q1 {
+    --m-accent: #475569;
+    --m-title: #0f172a;
+    --m-desc: #475569;
+}
+
+/* 2. Q3S — Metallic Gunmetal Grey */
+[data-theme="dark"] .theme-q3s {
+    --m-accent: #94a3b8;
+    --m-title-grad: linear-gradient(125deg, #cbd5e1 0%, #94a3b8 55%, #64748b 100%);
+    --m-clip: text; --m-fill: transparent;
+    --m-desc: #94a3b8;
+}
+[data-theme="light"] .theme-q3s {
+    --m-accent: #52525b;
+    --m-title-grad: linear-gradient(125deg, #27272a 0%, #52525b 60%, #71717a 100%);
+    --m-clip: text; --m-fill: transparent;
+    --m-desc: #52525b;
+}
+
+/* 3. Q MAX — Metallic Cobalt Blue */
+[data-theme="dark"] .theme-qmax {
+    --m-accent: #60a5fa;
+    --m-title-grad: linear-gradient(125deg, #93c5fd 0%, #3b82f6 55%, #2563eb 100%);
+    --m-clip: text; --m-fill: transparent;
+    --m-desc: #bfdbfe;
+}
+[data-theme="light"] .theme-qmax {
+    --m-accent: #1d4ed8;
+    --m-title-grad: linear-gradient(125deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+    --m-clip: text; --m-fill: transparent;
+    --m-desc: #334155;
+}
+
+/* 4. Q TOUR — Brushed Satin Silver */
+[data-theme="dark"] .theme-qtour {
+    --m-accent: #dbeafe;
+    --m-title-grad: linear-gradient(125deg, #ffffff 0%, #cbd5e1 48%, #94a3b8 100%);
+    --m-clip: text; --m-fill: transparent;
+    --m-desc: #cbd5e1;
+}
+[data-theme="light"] .theme-qtour {
+    --m-accent: #64748b;
+    --m-title-grad: linear-gradient(125deg, #334155 0%, #64748b 55%, #94a3b8 100%);
+    --m-clip: text; --m-fill: transparent;
+    --m-desc: #475569;
+}
+
+/* 5. XTRON PRO — Deep Metallic Forest Green */
+[data-theme="dark"] .theme-xpro {
+    --m-accent: #34d399;
+    --m-title-grad: linear-gradient(125deg, #6ee7b7 0%, #10b981 55%, #047857 100%);
+    --m-clip: text; --m-fill: transparent;
+    --m-desc: #a7f3d0;
+}
+[data-theme="light"] .theme-xpro {
+    --m-accent: #15803d;
+    --m-title-grad: linear-gradient(125deg, #064e3b 0%, #15803d 55%, #16a34a 100%);
+    --m-clip: text; --m-fill: transparent;
+    --m-desc: #334155;
 }
 .history-scene.is-reversed .history-year-pill,
 .history-scene.is-reversed .history-split-name,

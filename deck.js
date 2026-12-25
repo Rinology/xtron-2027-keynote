@@ -13,15 +13,15 @@
 const SLIDES_HTML = `
   <!-- ==================== SECTION 1: 10주년 ==================== -->
 
-  <!-- S1: Video 1 -->
-  <section class="slide full-bleed" data-section="01 · 10주년" data-title="[영상 ①] 10주년 기념 영상"
-    data-notes="[영상 ①] 10주년 기념 영상 (20~30초) 재생.\nassets/videos/section1_10th.mp4 파일을 넣으면 진입 시 자동 재생됩니다.">
+  <!-- S1: Video 1 (90s Integrated 10th Anniversary + 2027 FUTURE RIDE Intro) -->
+  <section class="slide full-bleed" data-section="01 · 10주년" data-title="[영상 ①] 10주년 · 2027 FUTURE RIDE 인트로 (90초)"
+    data-notes="[영상 ①] 10주년 기념 + 2027 FUTURE RIDE 통합 인트로 (90초).\n0~60초 본편 영상 → 60~90초 10TH ANNIVERSARY · FUTURE RIDE 네온 홀드 & 음악 페이드아웃.\n발표자 등단 및 인사 후 클릭하면 바로 '퀄리스포츠의 첫 출발' 10년 히스토리로 넘어갑니다.">
     <div class="video-stage" data-video-src="assets/videos/section1_10th.mp4">
       <video playsinline preload="metadata"></video>
       <div class="video-fallback">
         <div class="play-badge">▶</div>
-        <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 01 · VIDEO ① (20~30초)</div>
-        <h2>10주년 기념 오프닝 영상</h2>
+        <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 01 · INTRO VIDEO (90초)</div>
+        <h2>10주년 기념 · 2027 FUTURE RIDE 인트로</h2>
         <p>아래 경로에 MP4 영상을 배치하면 이 슬라이드에서 바로 재생됩니다.</p>
         <div class="video-path-chip">assets/videos/section1_10th.mp4</div>
       </div>
@@ -32,21 +32,7 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S2: Blue Light-Speed Warp → Smooth Stagger + Moving Glossy FUTURE RIDE -->
-  <section class="slide full-bleed" data-section="01 · 10주년" data-title="인트로 · 2027 FUTURE RIDE"
-    data-notes="우주 중앙 흰 점 → 블루 톤 광속 확산 → 로고 · 10주년 · 2027 FUTURE RIDE(움직이는 글로시 쉬머)가 여유롭게 등장합니다.">
-    <div class="warp-stage">
-      <canvas id="warpIntroCanvas"></canvas>
-      <div class="warp-final-layout" id="warpFinalLayout">
-        <img src="assets/images/logo_dark_bg.png" alt="XTRON x qualisports" class="wf-logo">
-        <div class="wf-eyebrow">10th ANNIVERSARY</div>
-        <h1 class="wf-title">2027 <span class="glossy-future">FUTURE RIDE</span></h1>
-      </div>
-      <div class="replay-bar">
-        <button type="button" class="replay-pill" id="btnReplayWarp" style="background:rgba(15,23,42,0.72);color:#e2e8f0;border-color:rgba(255,255,255,0.2);">↺ 다시 재생 (R)</button>
-      </div>
-    </div>
-  </section>
+  <!-- (기존 S2 광속 워프 슬라이드는 S1 90초 통합 네온 인트로의 60~90초 피날레 홀드로 흡수되어 중복 제거됨) -->
 
   <!-- S3: 10-Year History (7-Step: Q1, Q3S, Q MAX, Q TOUR, PRO/PRO MAX, Bridge) -->
   <section class="slide" data-section="01 · 10주년" data-title="10년 히스토리 (Q1 → 현재는?)" data-max-step="6" data-step="0"
@@ -56,7 +42,7 @@ const SLIDES_HTML = `
         <h2 class="hero-title auto-in d1" style="font-size:clamp(36px,4.8vw,86px);white-space:nowrap;">퀄리스포츠의 <span class="accent-text">첫 출발</span></h2>
       </div>
 
-      <div class="history-scene is-split" data-hstep="1">
+      <div class="history-scene is-split theme-q1" data-hstep="1">
         <div class="history-split">
           <div class="history-copy">
             <div class="history-year-pill">2017</div>
@@ -71,7 +57,7 @@ const SLIDES_HTML = `
         </div>
       </div>
 
-      <div class="history-scene is-split is-reversed" data-hstep="2">
+      <div class="history-scene is-split is-reversed theme-q3s" data-hstep="2">
         <div class="history-split is-reversed">
           <div class="history-photo-wrap">
             <img src="assets/images/02_2019_q3s_studio.png" alt="Q3S Grey" class="history-cutout-img">
@@ -86,7 +72,7 @@ const SLIDES_HTML = `
         </div>
       </div>
 
-      <div class="history-scene is-split" data-hstep="3">
+      <div class="history-scene is-split theme-qmax" data-hstep="3">
         <div class="history-split">
           <div class="history-copy">
             <div class="history-year-pill">2021</div>
@@ -101,7 +87,7 @@ const SLIDES_HTML = `
         </div>
       </div>
 
-      <div class="history-scene is-split is-reversed" data-hstep="4">
+      <div class="history-scene is-split is-reversed theme-qtour" data-hstep="4">
         <div class="history-split is-reversed">
           <div class="history-photo-wrap">
             <img src="assets/images/03b_2023_q_tour.png" alt="Q TOUR Silver" class="history-cutout-img">
@@ -116,7 +102,7 @@ const SLIDES_HTML = `
         </div>
       </div>
 
-      <div class="history-scene is-split" data-hstep="5">
+      <div class="history-scene is-split theme-xpro" data-hstep="5">
         <div class="history-split">
           <div class="history-copy">
             <div class="history-year-pill">2024</div>
