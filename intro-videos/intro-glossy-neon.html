@@ -282,17 +282,17 @@
   // UNIFIED SEAMLESS CROSS-FADE BACKGROUND ENGINE (Zero hard cuts across 60s!)
   // =========================================================================
   const bgKeyframes = [
-    { t:  0.0, c: [ 3, 10, 28], m: [ 2,  6, 18], o: [ 0,  0,  0] }, // Cosmic Space Warp launch
-    { t:  5.5, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }, // Cosmic blue opening
-    { t: 14.0, c: [30, 16, 68], m: [11,  8, 36], o: [ 2,  2,  8] }, // Indigo prism
-    { t: 25.7, c: [30, 16, 68], m: [11,  8, 36], o: [ 2,  2,  8] }, // End Q-series
-    { t: 27.3, c: [69, 18, 10], m: [23,  8, 18], o: [ 4,  2,  6] }, // Crimson PERFORMANCE
-    { t: 31.3, c: [69, 18, 10], m: [23,  8, 18], o: [ 4,  2,  6] }, // End PERFORMANCE
-    { t: 32.7, c: [18,  8, 48], m: [ 8,  4, 28], o: [ 3,  2, 12] }, // Violet Battery Evolution (extended!)
-    { t: 39.8, c: [13, 34, 89], m: [ 7, 15, 46], o: [ 2,  4, 10] }, // Navy EXTEND
-    { t: 42.4, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // Blue hyperspeed during EXTEND fadeout
-    { t: 51.2, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // End Journey
-    { t: 52.6, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }, // Grand Finale
+    { t:  0.0, c: [ 3, 10, 28], m: [ 2,  6, 18], o: [ 0,  0,  0] }, // 2s Cosmic Space Warp launch
+    { t:  2.2, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }, // Cosmic blue opening
+    { t: 10.5, c: [30, 16, 68], m: [11,  8, 36], o: [ 2,  2,  8] }, // Indigo prism
+    { t: 22.2, c: [30, 16, 68], m: [11,  8, 36], o: [ 2,  2,  8] }, // End Q-series
+    { t: 23.8, c: [69, 18, 10], m: [23,  8, 18], o: [ 4,  2,  6] }, // Crimson PERFORMANCE
+    { t: 27.8, c: [69, 18, 10], m: [23,  8, 18], o: [ 4,  2,  6] }, // End PERFORMANCE
+    { t: 29.2, c: [18,  8, 48], m: [ 8,  4, 28], o: [ 3,  2, 12] }, // Violet Battery Evolution
+    { t: 36.3, c: [13, 34, 89], m: [ 7, 15, 46], o: [ 2,  4, 10] }, // Navy EXTEND
+    { t: 38.9, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // Blue hyperspeed
+    { t: 47.7, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // End Journey
+    { t: 49.2, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }, // Extended Grand Finale (+3.5s!)
     { t: 60.0, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }
   ];
 
@@ -536,56 +536,41 @@
     ctx.fillRect(0, 0, W, H);
 
     // Continuous starfield with smooth speed changes
-    const starSpeed = t < 5.5 ? 140 : (t < 18.5 ? 85 : (t >= 41.8 && t <= 51.8 ? 92 : (t > 51.8 ? 18 : 42)));
-    drawStars(t, smoothstep(t, 0.1, 1.4) * 0.88, starSpeed, (t < 5.5 || (t >= 41.8 && t <= 51.8)) ? '#bae6fd' : 'rainbow');
+    const starSpeed = t < 2.0 ? 120 : (t < 15.0 ? 85 : (t >= 38.3 && t <= 48.3 ? 92 : (t > 48.3 ? 18 : 42)));
+    drawStars(t, smoothstep(t, 0.05, 0.9) * 0.88, starSpeed, (t >= 38.3 && t <= 48.3) ? '#bae6fd' : 'rainbow');
 
-    // Layer 0: 0 – 5.5s Cosmic Space Warp Flight Infographic (rushing forward into deep space!)
-    const warpIntroA = windowFade(t, 0.1, 1.2, 4.6, 6.2);
+    // Layer 0: Crisp 2.0s Cosmic Space Warp Launch (blends seamlessly into cosmic rainbow beams!)
+    const warpIntroA = windowFade(t, 0.05, 0.6, 1.5, 2.5);
     if (warpIntroA > 0.005) {
-      drawHyperspeed(t, warpIntroA * 0.92, lerp(0.55, 1.65, smoothstep(t, 0.2, 4.5)));
-      // Concentric glowing cosmic portal rings rushing past camera
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.translate(CX, CY);
-      for (let i = 0; i < 8; i++) {
-        const rp = ((i / 8) + t * 0.58) % 1;
-        const rad = lerp(24, 1180, easeInCubic(rp));
-        ctx.strokeStyle = i % 2 === 0 ? '#38bdf8' : '#818cf8';
-        ctx.lineWidth = lerp(1.2, 8.0, rp);
-        ctx.globalAlpha = warpIntroA * Math.sin(rp * Math.PI) * 0.52;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, rad * 1.15, rad * 0.72, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.restore();
-      drawStarFlare(CX, CY, lerp(60, 220, smoothstep(t, 0.3, 4.2)), '#7dd3fc', warpIntroA * 0.65, 4.8);
+      drawHyperspeed(t, warpIntroA * 0.78, lerp(0.65, 1.45, smoothstep(t, 0.1, 1.9)));
+      drawStarFlare(CX, CY, lerp(50, 180, smoothstep(t, 0.1, 1.8)), '#7dd3fc', warpIntroA * 0.55, 4.8);
     }
 
     // Layer 1: Diagonal Rainbow Beams
-    const beamOpenQ = windowFade(t, 5.0, 7.0, 25.7, 27.3) * 0.62;
-    const beamExt   = windowFade(t, 39.2, 40.6, 42.2, 43.5) * 0.42;
-    const beamFin   = smoothstep(t, 51.8, 53.6) * 0.22;
-    drawRainbowBeams(t, Math.max(beamOpenQ, beamExt, beamFin), t < 18.5 ? 1.48 : 0.92);
+    const beamOpenQ = windowFade(t, 1.5, 3.2, 22.2, 23.8) * 0.62;
+    const beamExt   = windowFade(t, 35.7, 37.1, 38.7, 40.0) * 0.42;
+    const beamFin   = smoothstep(t, 48.3, 50.2) * 0.22;
+    drawRainbowBeams(t, Math.max(beamOpenQ, beamExt, beamFin), t < 15.0 ? 1.48 : 0.92);
 
     // Layer 2: Soft Violet Wave Tunnel (Q-Series + Battery Evolution)
-    const waveQ    = windowFade(t, 17.0, 18.5, 25.5, 27.1) * 0.24;
-    const waveBat  = windowFade(t, 30.9, 32.5, 39.4, 41.0) * 0.68;
+    const waveQ    = windowFade(t, 13.5, 15.0, 22.0, 23.6) * 0.24;
+    const waveBat  = windowFade(t, 27.4, 29.0, 35.9, 37.5) * 0.68;
     drawWaveTunnel(t, Math.max(waveQ, waveBat), 0.30);
-    drawBottomWave(t, windowFade(t, 31.3, 32.7, 39.4, 40.8));
+    drawBottomWave(t, windowFade(t, 27.8, 29.2, 35.9, 37.3));
 
     // Layer 3: Diagonal Meteor Arrows (PERFORMANCE)
-    drawDiagArrowsLayer(t, windowFade(t, 26.1, 27.5, 31.1, 32.5));
+    drawDiagArrowsLayer(t, windowFade(t, 22.6, 24.0, 27.6, 29.0));
 
     // Layer 4: Rotating Hexagonal Grid (EXTEND bridge)
-    drawHexGridLayer(t, windowFade(t, 39.4, 40.6, 42.0, 43.4));
+    drawHexGridLayer(t, windowFade(t, 35.9, 37.1, 38.5, 39.9));
 
     // Layer 5: Minimal Geometric Shards (PERFORMANCE & EXTEND)
-    const shardPerf = windowFade(t, 26.3, 27.7, 31.1, 32.5) * 0.42;
-    const shardExt  = windowFade(t, 39.6, 40.6, 42.0, 43.2) * 0.45;
+    const shardPerf = windowFade(t, 22.8, 24.2, 27.6, 29.0) * 0.42;
+    const shardExt  = windowFade(t, 36.1, 37.1, 38.5, 39.7) * 0.45;
     drawGeoShards(t, Math.max(shardPerf, shardExt));
 
     // Layer 6: Cosmic Blue Hyperspeed — glides in early while EXTEND fades out!
-    const hyperA = windowFade(t, 41.6, 43.4, 51.2, 52.6);
+    const hyperA = windowFade(t, 38.1, 39.9, 47.7, 49.2);
     drawHyperspeed(t, hyperA * 0.90, lerp(0.45, 1.25, hyperA));
   }
 
@@ -1303,9 +1288,9 @@
     ctx.restore();
   }
 
-  // 05. BATTERY EVOLUTION -> EXTEND DIRECT BRIDGE (32.3 – 43.7s, extended for rich 2D illustrations!)
+  // 05. BATTERY EVOLUTION -> EXTEND DIRECT BRIDGE (28.8 – 40.2s)
   function renderBatteryExtendFG(t) {
-    const lt = t - 32.3; // 0..11.4s
+    const lt = t - 28.8; // 0..11.4s
     if (lt < 7.65) {
       drawDarkVignette(0.56, 920);
       if (lt < 2.8) {
@@ -1470,11 +1455,11 @@
       return;
     }
 
-    // 43.65 – 50.0s (6.35s majestic hold!): ONLY XTRON x qualisports Logo + Extended Glossy FUTURE RIDE!
-    const ft = lt - 1.95; // 0..6.35s
-    const pBloom = easeOutCubic(norm(ft, 0.0, 2.0));
+    // 43.65 – 53.5s local (50.15 – 60.0s global = 9.85s majestic hold!): ONLY Logo + Extended Glossy FUTURE RIDE!
+    const ft = lt - 1.95; // 0..9.85s
+    const pBloom = easeOutCubic(norm(ft, 0.0, 2.2));
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    const aura = ctx.createRadialGradient(CX, CY + 10, 0, CX, CY + 10, 740);
+    const aura = ctx.createRadialGradient(CX, CY + 10, 0, CX, CY + 10, 760);
     aura.addColorStop(0, `rgba(56, 189, 248, ${0.32 * pBloom})`);
     aura.addColorStop(0.5, `rgba(37, 99, 235, ${0.13 * pBloom})`);
     aura.addColorStop(1, 'rgba(0,0,0,0)');
@@ -1482,7 +1467,7 @@
     ctx.restore();
 
     // Top small crisp logo (235px)
-    const pLogo = easeOutCubic(norm(ft, 0.25, 1.65));
+    const pLogo = easeOutCubic(norm(ft, 0.35, 1.95));
     if (pLogo > 0.01 && logoReady) {
       ctx.save();
       ctx.globalAlpha = pLogo * 0.94;
@@ -1495,24 +1480,28 @@
       ctx.restore();
     }
 
-    // Centerpiece tight keynote Paperozi FUTURE RIDE with extended glossy light-reflection showcase!
-    const pHero = easeOutCubic(norm(ft, 0.15, 1.85));
+    // Centerpiece tight keynote Paperozi FUTURE RIDE — 9.85s extended glossy light-reflection showcase!
+    const pHero = easeOutCubic(norm(ft, 0.2, 2.1));
     if (pHero > 0.01) {
-      const slowDrift = norm(ft, 0.15, 6.35);
-      drawColorIgniteText('FUTURE RIDE', CX, CY + 24, norm(ft, 0.55, 2.5), t, PAL.white, PAL.blue, {
+      const slowDrift = norm(ft, 0.2, 9.85);
+      drawColorIgniteText('FUTURE RIDE', CX, CY + 24, norm(ft, 0.65, 2.9), t, PAL.white, PAL.blue, {
         size: 194, weight: 900, italic: false, tracking: -5,
-        scale: lerp(0.95, 1.035, slowDrift), alpha: pHero,
-        glowColor: '#38bdf8', glowBlur: 12, speed: 1.05
+        scale: lerp(0.95, 1.04, slowDrift), alpha: pHero,
+        glowColor: '#38bdf8', glowBlur: 12, speed: 1.0
       });
 
-      // Two graceful horizontal anamorphic glints sweeping across FUTURE RIDE during the 6.35s finale
-      const f1 = norm(ft, 0.7, 3.3);
+      // Three graceful horizontal anamorphic glints gliding across FUTURE RIDE across the 9.85s finale
+      const f1 = norm(ft, 0.9, 3.6);
       if (f1 > 0 && f1 < 1) {
         drawStarFlare(lerp(CX - 560, CX + 560, easeOutCubic(f1)), CY - 4, 112, '#bae6fd', Math.sin(f1 * Math.PI) * 0.52, 6.2);
       }
-      const f2 = norm(ft, 3.5, 6.0);
+      const f2 = norm(ft, 4.0, 6.8);
       if (f2 > 0 && f2 < 1) {
         drawStarFlare(lerp(CX + 560, CX - 560, easeOutCubic(f2)), CY + 28, 104, '#7dd3fc', Math.sin(f2 * Math.PI) * 0.46, 6.0);
+      }
+      const f3 = norm(ft, 7.0, 9.5);
+      if (f3 > 0 && f3 < 1) {
+        drawStarFlare(lerp(CX - 560, CX + 560, easeOutCubic(f3)), CY + 4, 108, '#bae6fd', Math.sin(f3 * Math.PI) * 0.44, 6.2);
       }
     }
   }
@@ -1521,26 +1510,26 @@
   // Master Dispatcher & HUD Controls
   // =========================================================================
   function getSceneName(t) {
-    if (t < 5.5)  return '00 COSMIC WARP LAUNCH';
-    if (t < 13.5) return '01 OPENING · 10년의 이야기';
-    if (t < 17.5) return '02 도전에서 기준까지';
-    if (t < 26.7) return '03 Q-SERIES';
-    if (t < 31.9) return '04 48V PERFORMANCE';
-    if (t < 43.7) return '05 배터리 진화 → EXTEND';
-    if (t < 51.7) return '06 10년의 여정 · 믿음';
+    if (t < 2.0)  return '00 COSMIC WARP LAUNCH';
+    if (t < 10.0) return '01 OPENING · 10년의 이야기';
+    if (t < 14.0) return '02 도전에서 기준까지';
+    if (t < 23.2) return '03 Q-SERIES';
+    if (t < 28.4) return '04 48V PERFORMANCE';
+    if (t < 40.2) return '05 배터리 진화 → EXTEND';
+    if (t < 48.2) return '06 10년의 여정 · 믿음';
     return '07 FUTURE RIDE FINALE';
   }
 
   function renderFrame(t) {
     renderUnifiedBackground(t);
-    if (t < 5.5)       return; // Pure Cosmic Space Warp Launch infographic (0–5.5s)!
-    else if (t < 13.5) renderOpeningFG(t - 5.5);
-    else if (t < 17.5) renderChallengeFG(t - 5.5);
-    else if (t < 26.7) renderQSeriesFG(t - 5.5);
-    else if (t < 31.9) renderPerformanceFG(t - 5.5);
-    else if (t < 43.7) renderBatteryExtendFG(t);
-    else if (t < 51.7) renderJourneyFG(t - 10.0);
-    else               renderFinaleFG(t - 10.0);
+    if (t < 2.0)       return; // Crisp 2.0s Cosmic Warp Launch!
+    else if (t < 10.0) renderOpeningFG(t - 2.0);
+    else if (t < 14.0) renderChallengeFG(t - 2.0);
+    else if (t < 23.2) renderQSeriesFG(t - 2.0);
+    else if (t < 28.4) renderPerformanceFG(t - 2.0);
+    else if (t < 40.2) renderBatteryExtendFG(t);
+    else if (t < 48.2) renderJourneyFG(t - 6.5);
+    else               renderFinaleFG(t - 6.5);
   }
 
   let playing = true;
