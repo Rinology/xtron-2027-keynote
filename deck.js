@@ -116,22 +116,17 @@ const SLIDES_HTML = `
         </div>
       </div>
 
-      <div class="history-scene" data-hstep="5">
-        <h2 class="slide-title history-dual-title">본격적인 엑스트론의 시대</h2>
-        <div class="history-dual">
-          <div class="history-dual-item">
-            <img src="assets/images/04_2024_pro.png" alt="PRO">
-            <div class="history-label-block">
-              <div class="history-model-name">PRO</div>
-              <div class="history-model-year">2024</div>
-            </div>
+      <div class="history-scene is-split" data-hstep="5">
+        <div class="history-split">
+          <div class="history-copy">
+            <div class="history-year-pill">2024 · THE ERA OF XTRON</div>
+            <div class="history-split-name" style="font-size:clamp(54px,6.2vw,108px);">XTRON PRO</div>
+            <div class="history-accent-bar"></div>
+            <h3 class="history-split-headline">탈착이 간편한 KTX형 배터리 탑재</h3>
+            <p class="history-split-desc">본격적인 엑스트론의 시대를 연<br>탈착식 KTX형 배터리 엑스트론 모델</p>
           </div>
-          <div class="history-dual-item">
-            <img src="assets/images/05_2026_pro_max.png" alt="PRO MAX">
-            <div class="history-label-block">
-              <div class="history-model-name">PRO MAX</div>
-              <div class="history-model-year">2026</div>
-            </div>
+          <div class="history-photo-wrap">
+            <img src="assets/images/04_2024_pro.png" alt="XTRON PRO" class="history-cutout-img">
           </div>
         </div>
       </div>
