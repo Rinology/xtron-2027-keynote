@@ -1569,19 +1569,61 @@
     const lt = t - 41.7; // 0..8.3s
     drawDarkVignette(0.50, 920);
 
-    // 41.7 – 43.65s: BIG "미래를 달리다" FIRST!
+    // 41.7 – 43.65s (46.6 – 48.55s global): BIG "미래를 달리다" -> Dramatic Hyperspace Zoom-Through & Light Burst Exit!
     if (lt < 1.95) {
       const p = lt / 1.95;
-      const al = smoothstep(p, 0.0, 0.28) * (1 - smoothstep(p, 0.72, 1.0));
+      const pin = smoothstep(p, 0.0, 0.26);
+      const pout = clamp((p - 0.64) / 0.36, 0, 1);
+      const easeOutP = easeInCubic(pout);
+      const al = pin * (1 - easeOutP);
+
+      const baseScale = lerp(0.94, 1.04, clamp(p / 0.64, 0, 1)) * lerp(1.0, 2.25, easeOutP);
+      const spreadTrack = lerp(-2, 46, easeOutP);
+
+      // Motion-blur cyan ghost echoes trailing outward during zoom-through
+      if (pout > 0.01) {
+        drawCleanText('미래를 달리다', CX, CY, {
+          size: 126, weight: 800, tracking: spreadTrack * 1.15,
+          scale: baseScale * 1.08, alpha: al * 0.48, color: '#38bdf8'
+        });
+        drawCleanText('미래를 달리다', CX, CY, {
+          size: 126, weight: 800, tracking: spreadTrack * 0.88,
+          scale: baseScale * 0.94, alpha: al * 0.34, color: '#bae6fd'
+        });
+      }
+
       drawCleanText('미래를 달리다', CX, CY, {
-        size: 126, weight: 800, tracking: -2,
-        scale: lerp(0.94, 1.04, p), alpha: al, color: '#ffffff'
+        size: 126, weight: 800, tracking: spreadTrack,
+        scale: baseScale, alpha: al, color: '#ffffff'
       });
+
+      // Expanding shockwave ring + blazing anamorphic light burst handoff into FUTURE RIDE
+      if (pout > 0.12) {
+        const bp = clamp((pout - 0.12) / 0.88, 0, 1);
+        const burstA = Math.sin(bp * Math.PI);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = '#7dd3fc';
+        ctx.lineWidth = lerp(8, 1.5, bp);
+        ctx.globalAlpha = burstA * 0.72;
+        ctx.beginPath();
+        ctx.arc(CX, CY, lerp(110, 960, easeOutCubic(bp)), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        drawStarFlare(CX, CY, lerp(60, 340, easeOutCubic(bp)), '#7dd3fc', burstA * 0.88, 6.4);
+        drawFlash(burstA * 0.28, '#e0f2fe');
+      }
       return;
     }
 
-    // 43.65 – 53.5s local (50.15 – 60.0s global = 9.85s majestic hold!): ONLY Logo + Extended Glossy FUTURE RIDE!
-    const ft = lt - 1.95; // 0..9.85s
+    // 43.65 – 53.5s local (48.55 – 60.0s global): Residual exit bloom + Logo + Extended Glossy FUTURE RIDE!
+    const ft = lt - 1.95; // 0..11.45s
+    if (ft < 0.55) {
+      const rem = 1 - easeOutCubic(ft / 0.55);
+      drawStarFlare(CX, CY, lerp(340, 520, 1 - rem), '#7dd3fc', rem * 0.52, 6.4);
+      drawFlash(rem * 0.14, '#e0f2fe');
+    }
     const pBloom = easeOutCubic(norm(ft, 0.0, 2.2));
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     const aura = ctx.createRadialGradient(CX, CY + 10, 0, CX, CY + 10, 760);
