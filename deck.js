@@ -152,16 +152,19 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S5: X AUTO 3D Exploded (Closer Gap, 3x Slower) -->
+  <!-- S5: X AUTO 3D Exploded (Headline Top, Smaller White/Dark Logo Below, Seamless Transparent 3D Cutout) -->
   <section class="slide" data-section="02 · X AUTO" data-title="X AUTO ADAPTIVE eCVT (3D 분해도)"
     data-notes="좌측 텍스트와 우측 3D 분해도 간격을 가깝게 조정했습니다.\nassets/images/xauto_exploded.gif 파일을 넣으면 조립 GIF가 자동 우선 표시됩니다.">
     <div class="split-tight">
       <div>
-        <img src="assets/images/xauto_logo.png" alt="X AUTO Logo" class="slow-in sd1" style="max-width:92%;max-height:13vh;object-fit:contain;margin:1vh 0 2.2vh;">
-        <h2 class="slide-title slow-in sd2" style="font-size:clamp(30px,3.3vw,56px);">주행 속도에 맞춰<br><span class="accent-text">기어를 최적화하다</span></h2>
+        <h2 class="slide-title slow-in sd1" style="font-size:clamp(32px,3.5vw,58px);">주행 속도에 맞춰<br><span class="accent-text">기어를 최적화하다</span></h2>
+        <div class="slow-in sd2" style="margin-top:2.8vh;">
+          <img src="assets/images/xauto_logo_white.png" alt="X AUTO Logo" class="logo-for-dark" style="max-width:72%;max-height:7.2vh;object-fit:contain;">
+          <img src="assets/images/xauto_logo.png" alt="X AUTO Logo" class="logo-for-light" style="max-width:72%;max-height:7.2vh;object-fit:contain;">
+        </div>
       </div>
       <div class="open-visual slow-in sd3">
-        <img id="xautoExplodedImg" src="assets/images/xauto_exploded.jpg" alt="X AUTO 3D Exploded View" class="seamless-dark-blend">
+        <img id="xautoExplodedImg" src="assets/images/xauto_exploded.png" alt="X AUTO 3D Exploded View" class="seamless-photo">
       </div>
     </div>
   </section>
@@ -906,6 +909,147 @@ const SLIDES_HTML = `
   const overviewModal = document.getElementById('overviewModal');
   const overviewGrid = document.getElementById('overviewGrid');
   const themeBtn = document.getElementById('btnTheme');
+  const sfxBtn = document.getElementById('btnSfx');
+
+  // ---------- Subtle Keynote SFX Engine (Web Audio API + Real eCVT Shift Audio) ----------
+  const KeynoteSFX = (() => {
+    let enabled = true;
+    let ac = null;
+    let pinkBuf = null;
+
+    function getCtx() {
+      if (!enabled) return null;
+      if (!ac) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        ac = new AudioCtx();
+      }
+      if (ac.state === 'suspended') ac.resume().catch(() => {});
+      return ac;
+    }
+
+    function getPinkBuffer(ctx) {
+      if (pinkBuf && pinkBuf.sampleRate === ctx.sampleRate) return pinkBuf;
+      const len = ctx.sampleRate * 2;
+      const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const out = buf.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.05;
+          b6 = white * 0.115926;
+        }
+      }
+      pinkBuf = buf;
+      return buf;
+    }
+
+    function playNoiseSweep(dur, fStart, fPeak, fEnd, vol, q = 0.9) {
+      const ctx = getCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const src = ctx.createBufferSource();
+      src.buffer = getPinkBuffer(ctx);
+      const filt = ctx.createBiquadFilter();
+      filt.type = 'bandpass';
+      filt.Q.setValueAtTime(q, now);
+      filt.frequency.setValueAtTime(fStart, now);
+      filt.frequency.exponentialRampToValueAtTime(fPeak, now + dur * 0.38);
+      filt.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + dur * 0.30);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      src.connect(filt);
+      filt.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now, Math.random() * 0.8, dur + 0.02);
+    }
+
+    function playSoftSub(fStart, fEnd, dur, vol) {
+      const ctx = getCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(fStart, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(24, fEnd), now + dur * 0.55);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    // Real XTRON eCVT shift audio pool (allows rapid overlapping gear shifts!)
+    const ecvtPool = Array.from({ length: 4 }, () => {
+      const a = new Audio('assets/audio/ecvt_shift.wav');
+      a.preload = 'auto';
+      return a;
+    });
+    let ecvtIdx = 0;
+
+    return {
+      isEnabled: () => enabled,
+      toggle: () => {
+        enabled = !enabled;
+        if (!enabled) ecvtPool.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (_) {} });
+        if (sfxBtn) sfxBtn.textContent = enabled ? '🔊 효과음 (M)' : '🔇 효과음 꺼짐 (M)';
+        return enabled;
+      },
+      // 1) Ultra-subtle silky breeze for normal slide transitions
+      softAir: () => playNoiseSweep(0.26, 360, 1450, 420, 0.14, 0.8),
+      // 2) Clean, dry air tap for step-by-step clicks
+      stepTap: () => {
+        playNoiseSweep(0.14, 550, 2100, 680, 0.13, 1.0);
+        playSoftSub(88, 48, 0.09, 0.09);
+      },
+      // 3) Warm cinema air swell for section transition title slides
+      sectionSwell: () => {
+        playNoiseSweep(0.62, 220, 1650, 320, 0.24, 0.75);
+        playSoftSub(68, 36, 0.42, 0.14);
+      },
+      // 4) Restrained weighty impact for key hero moments (Warranty 10,000km, MAX 6, +120만 원, Finale)
+      heroImpact: (scale = 1.0) => {
+        playSoftSub(92, 34, 0.55, 0.28 * scale);
+        playNoiseSweep(0.45, 320, 2200, 380, 0.22 * scale, 0.8);
+      },
+      // 5) Celebratory paper confetti pop for raffle draws
+      confettiPop: (isGold = false) => {
+        playSoftSub(115, 42, 0.22, isGold ? 0.26 : 0.20);
+        playNoiseSweep(0.55, 900, 4200, 1200, isGold ? 0.28 : 0.22, 0.65);
+      },
+      // 6) Authentic extracted XTRON eCVT mechanical shift sound!
+      ecvtShift: (gear = 2) => {
+        if (!enabled) return;
+        const a = ecvtPool[ecvtIdx++ % ecvtPool.length];
+        try {
+          a.pause();
+          a.currentTime = 0;
+          a.volume = 0.34;
+          a.playbackRate = 0.94 + Math.min(6, Math.max(1, gear)) * 0.032;
+          a.play().catch(() => {});
+        } catch (_) {}
+      },
+      stopEcvt: () => {
+        ecvtPool.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (_) {} });
+      }
+    };
+  })();
 
   let currentIdx = 0;
 
@@ -1031,6 +1175,7 @@ const SLIDES_HTML = `
       if (gearEl) {
         gearEl.textContent = `${gear}단`;
         if (gear !== lastGear) {
+          KeynoteSFX.ecvtShift(gear);
           gearEl.classList.remove('pop'); void gearEl.offsetWidth; gearEl.classList.add('pop');
           setTimeout(() => gearEl.classList.remove('pop'), 220);
         }
@@ -1073,6 +1218,7 @@ const SLIDES_HTML = `
   function stopSpeedSim() {
     if (simDelayTimer) { clearTimeout(simDelayTimer); simDelayTimer = null; }
     if (simRAF) { cancelAnimationFrame(simRAF); simRAF = null; }
+    KeynoteSFX.stopEcvt();
   }
   document.getElementById('btnSpeedSlow')?.addEventListener('click', (e) => { e.stopPropagation(); startSpeedSim('slow', 150); });
   document.getElementById('btnSpeedFast')?.addEventListener('click', (e) => { e.stopPropagation(); startSpeedSim('fast', 150); });
@@ -1120,6 +1266,7 @@ const SLIDES_HTML = `
             numEl.textContent = '5,000km';
             void numEl.offsetWidth;
             numEl.classList.add('flash-sm');
+            KeynoteSFX.heroImpact(0.75);
           }, 2200));
           // 3) Pause clearly at 5,000km
           wTimers.push(setTimeout(() => {
@@ -1132,6 +1279,7 @@ const SLIDES_HTML = `
             numEl.textContent = '10,000km';
             void numEl.offsetWidth;
             numEl.classList.add('flash-lg');
+            KeynoteSFX.heroImpact(1.0);
           }, 5050));
           wTimers.push(setTimeout(() => {
             numEl.classList.remove('flash-lg');
@@ -1501,6 +1649,7 @@ const SLIDES_HTML = `
         box.textContent = '6';
         void box.offsetWidth;
         box.classList.add('pop-six');
+        KeynoteSFX.heroImpact(0.9);
       }, 1550);
     }
   }
@@ -1515,6 +1664,7 @@ const SLIDES_HTML = `
 
   function fireConfetti(tier) {
     if (!ctx) return;
+    KeynoteSFX.confettiPop(tier === 'gold');
     const count = tier === 'gold' ? 300 : (tier === 'green' ? 140 : 95);
     const colors = tier === 'gold' ? ['#fde047','#fbbf24','#ffffff','#f59e0b','#fef08a']
       : (tier === 'green' ? ['#74cc47','#34d399','#ffffff','#248ab8'] : ['#248ab8','#38bdf8','#ffffff','#74cc47']);
@@ -1618,7 +1768,9 @@ const SLIDES_HTML = `
   function pauseAllVideos() { document.querySelectorAll('.video-stage video').forEach(v => { if (!v.paused) v.pause(); }); }
 
   let prevSlideIdx = -1;
+  let prevStepVal = -1;
   function renderState() {
+    const isInitialLoad = (prevSlideIdx === -1);
     const slideChanged = (prevSlideIdx !== currentIdx);
     prevSlideIdx = currentIdx;
 
@@ -1626,8 +1778,30 @@ const SLIDES_HTML = `
     const active = slides[currentIdx];
     const step = parseInt(active.dataset.step || '0', 10);
     const maxStep = parseInt(active.dataset.maxStep || '0', 10);
+    const stepChanged = (!slideChanged && prevStepVal !== step);
+    prevStepVal = step;
 
     updateStepEffects(active, step);
+
+    // Trigger subtle Keynote SFX (automatically muted on initial load & video slides!)
+    if (!isInitialLoad && !active.querySelector('.video-stage')) {
+      const title = active.dataset.title || '';
+      const sec = active.dataset.section || '';
+      if (slideChanged) {
+        if (title.startsWith('전환:')) KeynoteSFX.sectionSwell();
+        else if (sec.includes('피날레')) KeynoteSFX.heroImpact(0.85);
+        else KeynoteSFX.softAir();
+      } else if (stepChanged) {
+        const isRaffleBurst = active.classList.contains('raffle-slide') && step === 2;
+        const isUrbanBurst = active.querySelector('#urbanFxCanvas') && step === 1;
+        const isSpeedPlay = active.querySelector('#simSpeedVal') && step === 1;
+        const isWarrantyPlay = active.querySelector('#wNumOnly') && step === 1;
+        const isBonusPlay = active.querySelector('#partnerBonusNum') && step === 1;
+        if (isUrbanBurst) KeynoteSFX.sectionSwell();
+        else if (isBonusPlay) KeynoteSFX.heroImpact(0.82);
+        else if (!isRaffleBurst && !isSpeedPlay && !isWarrantyPlay) KeynoteSFX.stepTap();
+      }
+    }
 
     if (slideChanged) {
       if (active.querySelector('#warpIntroCanvas')) startWarpIntro(); else stopWarpIntro();
@@ -1687,6 +1861,7 @@ const SLIDES_HTML = `
   document.getElementById('btnPrev').addEventListener('click', (e) => { e.stopPropagation(); prev(); });
   document.getElementById('btnNext').addEventListener('click', (e) => { e.stopPropagation(); next(); });
   themeBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleTheme(); });
+  sfxBtn?.addEventListener('click', (e) => { e.stopPropagation(); KeynoteSFX.toggle(); });
   document.getElementById('btnNotes').addEventListener('click', (e) => { e.stopPropagation(); notesDrawer.classList.toggle('open'); });
   document.getElementById('btnGrid').addEventListener('click', (e) => { e.stopPropagation(); overviewModal.classList.toggle('open'); });
   document.getElementById('btnFull').addEventListener('click', (e) => {
@@ -1700,6 +1875,7 @@ const SLIDES_HTML = `
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') { e.preventDefault(); prev(); }
     else if (e.key.toLowerCase() === 't') toggleTheme();
+    else if (e.key.toLowerCase() === 'm') KeynoteSFX.toggle();
     else if (e.key.toLowerCase() === 'n') notesDrawer.classList.toggle('open');
     else if (e.key.toLowerCase() === 'g') overviewModal.classList.toggle('open');
     else if (e.key.toLowerCase() === 'r') {
