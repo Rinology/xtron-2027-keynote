@@ -568,8 +568,8 @@
     const shardExt  = windowFade(t, 31.2, 32.4, 37.6, 39.2) * 0.38;
     drawGeoShards(t, Math.max(shardPerf, shardExt));
 
-    // Layer 6: Cosmic Blue Hyperspeed — starts right at 34.0s and carries through EXTEND & 10-Year Journey!
-    const hyperA = windowFade(t, 34.0, 35.8, 47.8, 49.5);
+    // Layer 6: Cosmic Blue Hyperspeed — runs from 34.0s right into the 48.55s Big Bang whiteout!
+    const hyperA = windowFade(t, 34.0, 35.8, 47.9, 48.65);
     drawHyperspeed(t, hyperA * 0.90, lerp(0.45, 1.25, hyperA));
   }
 
@@ -876,176 +876,6 @@
   // =========================================================================
   // FOREGROUND SCENE CONTENT RENDERERS (Over unified seamless background!)
   // =========================================================================
-
-  // Backlit Dark Silhouette Sunburst ("함께 달려온 [10년] 의 이야기" climax effect!)
-  function drawBacklitSilhouetteBurst(leftTxt, heroTxt, rightTxt, p, t) {
-    const pin = clamp(p / 0.22, 0, 1);
-    const pout = clamp((p - 0.80) / 0.20, 0, 1);
-    const fade = easeOutCubic(pin) * (1 - pout);
-    if (fade <= 0.005) return;
-
-    const heroScale = lerp(1.24, 1.0, easeOutExpo(pin)) * lerp(1.0, 1.05, p);
-    const floorY = CY + 178;
-
-    ctx.save();
-    // 1) Deep contrast backdrop veil so radial sunburst pops dramatically
-    ctx.fillStyle = `rgba(3, 8, 24, ${0.74 * fade})`;
-    ctx.fillRect(0, 0, W, H);
-
-    // 2) Blazing radial blue-white sunburst beams from behind hero text
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    const coreGlow = ctx.createRadialGradient(CX, CY - 10, 20, CX, CY - 10, 860);
-    coreGlow.addColorStop(0, `rgba(255, 255, 255, ${0.88 * fade})`);
-    coreGlow.addColorStop(0.22, `rgba(125, 211, 252, ${0.62 * fade})`);
-    coreGlow.addColorStop(0.55, `rgba(37, 99, 235, ${0.30 * fade})`);
-    coreGlow.addColorStop(1, 'rgba(3, 8, 24, 0)');
-    ctx.fillStyle = coreGlow;
-    ctx.fillRect(0, 0, W, H);
-
-    const rayCount = 38;
-    const rotBase = t * 0.09;
-    for (let i = 0; i < rayCount; i++) {
-      const ang = (i / rayCount) * Math.PI * 2 + rotBase + Math.sin(i * 2.17) * 0.06;
-      const spread = (i % 3 === 0 ? 0.048 : 0.022);
-      const len = 1280;
-      const rayA = (i % 2 === 0 ? 0.42 : 0.22) * fade * (0.85 + 0.15 * Math.sin(t * 7 + i));
-      const rg = ctx.createLinearGradient(CX, CY - 10, CX + Math.cos(ang) * len, CY - 10 + Math.sin(ang) * len);
-      rg.addColorStop(0, `rgba(255, 255, 255, ${rayA * 1.3})`);
-      rg.addColorStop(0.35, `rgba(186, 230, 253, ${rayA})`);
-      rg.addColorStop(0.75, `rgba(56, 189, 248, ${rayA * 0.45})`);
-      rg.addColorStop(1, 'rgba(56, 189, 248, 0)');
-      ctx.fillStyle = rg;
-      ctx.beginPath();
-      ctx.moveTo(CX, CY - 10);
-      ctx.lineTo(CX + Math.cos(ang - spread) * len, CY - 10 + Math.sin(ang - spread) * len);
-      ctx.lineTo(CX + Math.cos(ang + spread) * len, CY - 10 + Math.sin(ang + spread) * len);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // 3) Dark glossy floor + electric horizon light reflection
-    const floorGrad = ctx.createLinearGradient(0, floorY, 0, H);
-    floorGrad.addColorStop(0, `rgba(4, 10, 28, ${0.86 * fade})`);
-    floorGrad.addColorStop(1, `rgba(2, 5, 16, ${0.96 * fade})`);
-    ctx.fillStyle = floorGrad;
-    ctx.fillRect(0, floorY, W, H - floorY);
-
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    const reflGlow = ctx.createRadialGradient(CX, floorY + 24, 10, CX, floorY + 24, 520);
-    reflGlow.addColorStop(0, `rgba(186, 230, 253, ${0.55 * fade})`);
-    reflGlow.addColorStop(0.5, `rgba(56, 189, 248, ${0.22 * fade})`);
-    reflGlow.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = reflGlow;
-    ctx.fillRect(0, floorY - 8, W, 220);
-
-    const hLine = ctx.createLinearGradient(0, floorY, W, floorY);
-    hLine.addColorStop(0, 'rgba(56,189,248,0)');
-    hLine.addColorStop(0.25, `rgba(125,211,252,${0.55 * fade})`);
-    hLine.addColorStop(0.5, `rgba(255,255,255,${0.92 * fade})`);
-    hLine.addColorStop(0.75, `rgba(125,211,252,${0.55 * fade})`);
-    hLine.addColorStop(1, 'rgba(56,189,248,0)');
-    ctx.fillStyle = hLine;
-    ctx.fillRect(0, floorY - 2, W, 4);
-    ctx.restore();
-
-    // 4) Faint inverted floor reflection of the hero text
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, floorY, W, H - floorY);
-    ctx.clip();
-    ctx.translate(CX, floorY + 125);
-    ctx.scale(heroScale, -heroScale * 0.55);
-    ctx.transform(1, 0, -0.10, 1, 0, 0);
-    ctx.font = '900 290px "Paperozi", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.globalAlpha = 0.24 * fade;
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillText(heroTxt, 0, 0);
-    ctx.restore();
-
-    // 5) Giant Backlit Dark Silhouette Hero Text ("10년") with blazing white-cyan rim
-    ctx.save();
-    ctx.translate(CX, CY + 8);
-    ctx.scale(heroScale, heroScale);
-    ctx.transform(1, 0, -0.10, 1, 0, 0);
-    ctx.font = '900 290px "Paperozi", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '-8px';
-    ctx.globalAlpha = fade;
-
-    // Outer backlit cyan halo stroke
-    ctx.lineJoin = 'round';
-    ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 14;
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 10;
-    ctx.strokeText(heroTxt, 0, 0);
-
-    // Deep dark silhouette interior fill (high contrast against white sunburst!)
-    ctx.shadowBlur = 0;
-    const silGrad = ctx.createLinearGradient(0, -145, 0, 145);
-    silGrad.addColorStop(0, '#0c1b3a');
-    silGrad.addColorStop(0.45, '#071128');
-    silGrad.addColorStop(1, '#162d5c');
-    ctx.fillStyle = silGrad;
-    ctx.fillText(heroTxt, 0, 0);
-
-    // Crisp inner cyan rim highlight
-    ctx.strokeStyle = 'rgba(186, 230, 253, 0.72)';
-    ctx.lineWidth = 2.5;
-    ctx.strokeText(heroTxt, 0, 0);
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    ctx.restore();
-
-    // 6) Left-Top Framing Cyan Text ("함께 달려온")
-    const sideIn = easeOutExpo(clamp((p - 0.06) / 0.22, 0, 1));
-    ctx.save();
-    ctx.translate(CX - 520 + lerp(-95, 0, sideIn), CY - 78);
-    ctx.transform(1, 0, -0.10, 1, 0, 0);
-    ctx.font = '900 76px "Paperozi", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '-2px';
-    ctx.globalAlpha = fade * sideIn;
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(4, 15, 42, 0.92)';
-    ctx.lineWidth = 11;
-    ctx.strokeText(leftTxt, 0, 0);
-    ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 12;
-    ctx.fillStyle = '#bae6fd';
-    ctx.fillText(leftTxt, 0, 0);
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    ctx.restore();
-
-    // 7) Right-Bottom Framing Cyan Text ("의 이야기")
-    const rightIn = easeOutExpo(clamp((p - 0.12) / 0.22, 0, 1));
-    ctx.save();
-    ctx.translate(CX + 510 + lerp(95, 0, rightIn), CY + 96);
-    ctx.transform(1, 0, -0.10, 1, 0, 0);
-    ctx.font = '900 76px "Paperozi", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '-2px';
-    ctx.globalAlpha = fade * rightIn;
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(4, 15, 42, 0.92)';
-    ctx.lineWidth = 11;
-    ctx.strokeText(rightTxt, 0, 0);
-    ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 12;
-    ctx.fillStyle = '#bae6fd';
-    ctx.fillText(rightTxt, 0, 0);
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    ctx.restore();
-
-    ctx.restore();
-  }
 
   // 01. OPENING (00.0 – 08.0s): Slow, Majestic Movie-Cinematic Dawn Opening!
   function renderOpeningFG(t) {
@@ -1534,9 +1364,18 @@
         scale: lerp(1.06, 1.0, easeOutExpo(p2)), alpha: easeOutCubic(p2) * fade, color: '#ffffff'
       });
     }
-    // Beat 3 (42.4 – 44.0s global): Backlit Dark Silhouette Sunburst — "함께 달려온 [10년] 의 이야기"
+    // Beat 3 (42.4 – 44.0s global): "멈추지 않은" / "10년의 이야기"
     else if (lt < 5.4) {
-      drawBacklitSilhouetteBurst('함께 달려온', '10년', '의 이야기', (lt - 3.8) / 1.6, t);
+      const p = (lt - 3.8) / 1.6, pin = clamp(p / 0.26, 0, 1), pout = clamp((p - 0.80) / 0.20, 0, 1);
+      const fade = easeOutCubic(pin) * (1 - pout);
+
+      drawCleanText('멈추지 않은', CX, CY - 118, {
+        size: 52, weight: 600, tracking: 2, alpha: fade * 0.92, color: '#e2e8f0'
+      });
+      drawColorIgniteText('10년의 이야기', CX, CY + 30, clamp((p - 0.20) / 0.42, 0, 1), t, PAL.white, PAL.violet, {
+        size: 196, tracking: -4, alpha: fade, scale: lerp(1.12, 1.0, easeOutExpo(pin)),
+        glowColor: '#a78bfa', glowBlur: 14
+      });
     }
     // Beat 4 (37.8 – 40.4s): Word-by-word sequential "여러분의" -> "믿음이 만든" -> "빛나는 10년" (WITH YOUR TRUST deleted!)
     else if (lt < 8.0) {
@@ -1569,62 +1408,58 @@
     const lt = t - 41.7; // 0..8.3s
     drawDarkVignette(0.50, 920);
 
-    // 41.7 – 43.65s (46.6 – 48.55s global): BIG "미래를 달리다" -> Dramatic Hyperspace Zoom-Through & Light Burst Exit!
+    // 41.7 – 43.65s (46.6 – 48.55s global): "미래를 달리다" -> Full-Screen Big Bang Whiteout!
     if (lt < 1.95) {
       const p = lt / 1.95;
       const pin = smoothstep(p, 0.0, 0.26);
-      const pout = clamp((p - 0.64) / 0.36, 0, 1);
+      const pout = clamp((p - 0.56) / 0.44, 0, 1); // 47.69 – 48.55s: Big Bang build to full whiteout!
       const easeOutP = easeInCubic(pout);
-      const al = pin * (1 - easeOutP);
 
-      const baseScale = lerp(0.94, 1.04, clamp(p / 0.64, 0, 1)) * lerp(1.0, 2.25, easeOutP);
-      const spreadTrack = lerp(-2, 46, easeOutP);
+      const baseScale = lerp(0.94, 1.04, clamp(p / 0.56, 0, 1)) * lerp(1.0, 2.35, easeOutP);
+      const spreadTrack = lerp(-2, 44, easeOutP);
 
-      // Motion-blur cyan ghost echoes trailing outward during zoom-through
+      // Motion-blur cyan ghost echoes trailing outward during Big Bang surge
       if (pout > 0.01) {
         drawCleanText('미래를 달리다', CX, CY, {
-          size: 126, weight: 800, tracking: spreadTrack * 1.15,
-          scale: baseScale * 1.08, alpha: al * 0.48, color: '#38bdf8'
-        });
-        drawCleanText('미래를 달리다', CX, CY, {
-          size: 126, weight: 800, tracking: spreadTrack * 0.88,
-          scale: baseScale * 0.94, alpha: al * 0.34, color: '#bae6fd'
+          size: 126, weight: 800, tracking: spreadTrack * 1.12,
+          scale: baseScale * 1.08, alpha: pin * (1 - easeOutP * 0.7) * 0.50, color: '#7dd3fc'
         });
       }
 
       drawCleanText('미래를 달리다', CX, CY, {
         size: 126, weight: 800, tracking: spreadTrack,
-        scale: baseScale, alpha: al, color: '#ffffff'
+        scale: baseScale, alpha: pin * (1 - easeOutP * 0.55), color: '#ffffff'
       });
 
-      // Expanding shockwave ring + blazing anamorphic light burst handoff into FUTURE RIDE
-      if (pout > 0.12) {
-        const bp = clamp((pout - 0.12) / 0.88, 0, 1);
-        const burstA = Math.sin(bp * Math.PI);
+      // Big Bang Radial Light Explosion engulfing both text and entire screen in blinding white!
+      if (pout > 0.05) {
+        const bp = clamp((pout - 0.05) / 0.95, 0, 1);
+        const expP = easeInCubic(bp);
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        ctx.strokeStyle = '#7dd3fc';
-        ctx.lineWidth = lerp(8, 1.5, bp);
-        ctx.globalAlpha = burstA * 0.72;
-        ctx.beginPath();
-        ctx.arc(CX, CY, lerp(110, 960, easeOutCubic(bp)), 0, Math.PI * 2);
-        ctx.stroke();
+        const bangR = lerp(120, 1750, expP);
+        const bangG = ctx.createRadialGradient(CX, CY, 0, CX, CY, bangR);
+        bangG.addColorStop(0, `rgba(255, 255, 255, ${clamp(bp * 1.35, 0, 1)})`);
+        bangG.addColorStop(0.45, `rgba(224, 242, 254, ${clamp(expP * 1.15, 0, 0.96)})`);
+        bangG.addColorStop(1, `rgba(186, 230, 253, ${expP * 0.65})`);
+        ctx.fillStyle = bangG;
+        ctx.fillRect(0, 0, W, H);
         ctx.restore();
 
-        drawStarFlare(CX, CY, lerp(60, 340, easeOutCubic(bp)), '#7dd3fc', burstA * 0.88, 6.4);
-        drawFlash(burstA * 0.28, '#e0f2fe');
+        drawStarFlare(CX, CY, lerp(90, 560, expP), '#ffffff', clamp(bp * 1.2, 0, 1), 6.8);
+        // Full-screen pure whiteout climax at lt = 1.95s (48.55s global)
+        ctx.save();
+        ctx.fillStyle = '#ffffff';
+        ctx.globalAlpha = easeInCubic(clamp((bp - 0.25) / 0.75, 0, 1)) * 0.96;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
       }
       return;
     }
 
-    // 43.65 – 53.5s local (48.55 – 60.0s global): Residual exit bloom + Logo + Extended Glossy FUTURE RIDE!
+    // 43.65 – 53.5s local (48.55 – 60.0s global): Big Bang clears back into calm deep space -> Logo & FUTURE RIDE emerge!
     const ft = lt - 1.95; // 0..11.45s
-    if (ft < 0.55) {
-      const rem = 1 - easeOutCubic(ft / 0.55);
-      drawStarFlare(CX, CY, lerp(340, 520, 1 - rem), '#7dd3fc', rem * 0.52, 6.4);
-      drawFlash(rem * 0.14, '#e0f2fe');
-    }
-    const pBloom = easeOutCubic(norm(ft, 0.0, 2.2));
+    const pBloom = easeOutCubic(norm(ft, 0.95, 3.0));
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     const aura = ctx.createRadialGradient(CX, CY + 10, 0, CX, CY + 10, 760);
     aura.addColorStop(0, `rgba(56, 189, 248, ${0.32 * pBloom})`);
@@ -1633,8 +1468,8 @@
     ctx.fillStyle = aura; ctx.fillRect(0, 0, W, H);
     ctx.restore();
 
-    // Top small crisp logo (235px)
-    const pLogo = easeOutCubic(norm(ft, 0.35, 1.95));
+    // Top small crisp logo (235px) — appears cleanly AFTER space returns
+    const pLogo = easeOutCubic(norm(ft, 1.35, 2.85));
     if (pLogo > 0.01 && logoReady) {
       ctx.save();
       ctx.globalAlpha = pLogo * 0.94;
@@ -1647,29 +1482,50 @@
       ctx.restore();
     }
 
-    // Centerpiece tight keynote Paperozi FUTURE RIDE — 9.85s extended glossy light-reflection showcase!
-    const pHero = easeOutCubic(norm(ft, 0.2, 2.1));
+    // Centerpiece tight keynote Paperozi FUTURE RIDE — emerges cleanly in calm deep space!
+    const pHero = easeOutCubic(norm(ft, 1.25, 3.05));
     if (pHero > 0.01) {
-      const slowDrift = norm(ft, 0.2, 9.85);
-      drawColorIgniteText('FUTURE RIDE', CX, CY + 24, norm(ft, 0.65, 2.9), t, PAL.white, PAL.blue, {
+      const slowDrift = norm(ft, 1.25, 11.45);
+      drawColorIgniteText('FUTURE RIDE', CX, CY + 24, norm(ft, 1.75, 3.85), t, PAL.white, PAL.blue, {
         size: 194, weight: 900, italic: false, tracking: -5,
         scale: lerp(0.95, 1.04, slowDrift), alpha: pHero,
         glowColor: '#38bdf8', glowBlur: 12, speed: 1.0
       });
 
-      // Three graceful horizontal anamorphic glints gliding across FUTURE RIDE across the 9.85s finale
-      const f1 = norm(ft, 0.9, 3.6);
+      // Three graceful horizontal anamorphic glints gliding across FUTURE RIDE
+      const f1 = norm(ft, 2.2, 4.7);
       if (f1 > 0 && f1 < 1) {
         drawStarFlare(lerp(CX - 560, CX + 560, easeOutCubic(f1)), CY - 4, 112, '#bae6fd', Math.sin(f1 * Math.PI) * 0.52, 6.2);
       }
-      const f2 = norm(ft, 4.0, 6.8);
+      const f2 = norm(ft, 5.1, 7.7);
       if (f2 > 0 && f2 < 1) {
         drawStarFlare(lerp(CX + 560, CX - 560, easeOutCubic(f2)), CY + 28, 104, '#7dd3fc', Math.sin(f2 * Math.PI) * 0.46, 6.0);
       }
-      const f3 = norm(ft, 7.0, 9.5);
+      const f3 = norm(ft, 8.1, 10.6);
       if (f3 > 0 && f3 < 1) {
         drawStarFlare(lerp(CX - 560, CX + 560, easeOutCubic(f3)), CY + 4, 108, '#bae6fd', Math.sin(f3 * Math.PI) * 0.44, 6.2);
       }
+    }
+
+    // Smooth Big Bang whiteout decay (48.55 – 49.95s global): blinding white dissolves naturally back into calm deep space!
+    if (ft < 1.45) {
+      const decay = 1 - easeOutCubic(ft / 1.45);
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.globalAlpha = decay * 0.96;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+
+      const afterR = lerp(1600, 620, 1 - decay);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const ag = ctx.createRadialGradient(CX, CY, 0, CX, CY, afterR);
+      ag.addColorStop(0, `rgba(255, 255, 255, ${decay * 0.72})`);
+      ag.addColorStop(0.5, `rgba(186, 230, 253, ${decay * 0.36})`);
+      ag.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = ag;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
     }
   }
 
