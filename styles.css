@@ -218,16 +218,18 @@ html, body {
 }
 .history-split {
     display: grid;
-    grid-template-columns: 0.92fr 1.18fr;
+    grid-template-columns: 0.95fr 1.15fr;
     align-items: center;
-    gap: 4.5vw;
+    gap: 2.2vw;
     width: 100%;
-    max-width: 1560px;
+    max-width: 1620px;
 }
 .history-split.is-reversed {
-    grid-template-columns: 1.18fr 0.92fr;
+    grid-template-columns: 1.15fr 0.95fr;
 }
 .history-photo-wrap {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -243,7 +245,7 @@ html, body {
     transform: translateX(0) scale(1);
 }
 .history-cutout-img {
-    height: 64vh;
+    height: 66vh;
     max-width: 100%;
     width: auto;
     object-fit: contain;
@@ -252,18 +254,21 @@ html, body {
     pointer-events: none;
 }
 .history-copy {
+    position: relative;
+    z-index: 3;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-    gap: 1.6vh;
+    gap: 1.8vh;
+    overflow: visible;
 }
 .history-scene.is-reversed .history-copy {
     align-items: flex-end;
     text-align: right;
 }
 .history-year-pill {
-    font-size: clamp(12px, 1.05vw, 16px);
+    font-size: clamp(16px, 1.35vw, 22px);
     font-weight: 700;
     letter-spacing: 0.2em;
     color: var(--m-accent, var(--accent));
@@ -272,21 +277,26 @@ html, body {
     transition: opacity 0.95s ease 0.28s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
 }
 .history-split-name {
-    font-size: clamp(64px, 7.6vw, 132px);
+    font-size: clamp(68px, 8.2vw, 148px);
     font-weight: 900;
     line-height: 0.96;
     letter-spacing: -0.035em;
+    white-space: nowrap;
     color: var(--m-title, var(--text-primary));
     background: var(--m-title-grad, none);
     -webkit-background-clip: var(--m-clip, border-box);
     background-clip: var(--m-clip, border-box);
     -webkit-text-fill-color: var(--m-fill, currentColor);
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.26));
     opacity: 0;
     transform: translateX(-28px);
     transition: opacity 1.05s ease 0.48s, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.48s;
 }
+[data-theme="light"] .history-split-name {
+    filter: drop-shadow(0 6px 18px rgba(255, 255, 255, 0.85));
+}
 .history-accent-bar {
-    width: clamp(56px, 5.2vw, 88px);
+    width: clamp(64px, 6vw, 102px);
     height: 4px;
     border-radius: 999px;
     background: linear-gradient(90deg, var(--m-accent, var(--accent)), transparent);
@@ -301,23 +311,31 @@ html, body {
     transform-origin: right center;
 }
 .history-split-headline {
-    font-size: clamp(26px, 2.5vw, 44px);
+    font-size: clamp(30px, 3vw, 52px);
     font-weight: 800;
-    line-height: 1.25;
+    line-height: 1.22;
     letter-spacing: -0.02em;
+    white-space: nowrap;
     color: var(--m-accent, var(--accent));
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
     opacity: 0;
     transform: translateX(-24px);
     transition: opacity 1.0s ease 0.86s, transform 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.86s;
 }
 .history-split-desc {
-    font-size: clamp(17px, 1.5vw, 25px);
-    font-weight: 400;
-    line-height: 1.55;
+    font-size: clamp(20px, 1.85vw, 31px);
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
     color: var(--m-desc, var(--text-secondary));
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.24);
     opacity: 0;
     transform: translateX(-20px);
     transition: opacity 1.0s ease 1.04s, transform 1.0s cubic-bezier(0.22, 1, 0.36, 1) 1.04s;
+}
+[data-theme="light"] .history-split-headline,
+[data-theme="light"] .history-split-desc {
+    text-shadow: 0 2px 14px rgba(255, 255, 255, 0.92);
 }
 
 /* Per-Model Color Harmony Matching Each Bicycle's Frame Finish (Dark & Light Themes) */

@@ -106,7 +106,7 @@ const SLIDES_HTML = `
         <div class="history-split">
           <div class="history-copy">
             <div class="history-year-pill">2024</div>
-            <div class="history-split-name" style="font-size:clamp(44px,5.2vw,92px);white-space:nowrap;">XTRON PRO</div>
+            <div class="history-split-name">XTRON PRO</div>
             <div class="history-accent-bar"></div>
             <h3 class="history-split-headline">탈착이 간편한 KTX형 배터리 탑재</h3>
             <p class="history-split-desc">본격적인 엑스트론의 시대를 연<br>탈착식 KTX형 배터리 엑스트론 모델</p>
