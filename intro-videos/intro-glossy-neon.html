@@ -283,13 +283,15 @@
   // =========================================================================
   const bgKeyframes = [
     { t:  0.0, c: [ 3, 10, 28], m: [ 2,  6, 18], o: [ 0,  0,  0] }, // 2s Cosmic Space Warp launch
-    { t:  2.2, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }, // Cosmic blue opening
-    { t: 10.5, c: [30, 16, 68], m: [11,  8, 36], o: [ 2,  2,  8] }, // Indigo prism
-    { t: 22.2, c: [30, 16, 68], m: [11,  8, 36], o: [ 2,  2,  8] }, // End Q-series
+    { t:  3.0, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }, // Cosmic blue opening
+    { t: 10.5, c: [30, 16, 68], m: [11,  8, 36], o: [ 2,  2,  8] }, // Indigo prism (Challenge + Q1-Q3)
+    { t: 18.0, c: [30, 16, 68], m: [11,  8, 36], o: [ 2,  2,  8] }, // Hold Indigo through Q3
+    { t: 20.2, c: [10, 48, 66], m: [ 5, 22, 40], o: [ 2,  7, 16] }, // Emerald-Teal Aurora (Q3S -> QMAX)
+    { t: 22.2, c: [14, 34, 88], m: [ 6, 16, 48], o: [ 2,  6, 18] }, // Deep Royal Sapphire (QTOUR)
     { t: 23.8, c: [69, 18, 10], m: [23,  8, 18], o: [ 4,  2,  6] }, // Crimson PERFORMANCE
     { t: 27.8, c: [69, 18, 10], m: [23,  8, 18], o: [ 4,  2,  6] }, // End PERFORMANCE
-    { t: 29.0, c: [18,  8, 48], m: [ 8,  4, 28], o: [ 3,  2, 12] }, // Violet Seatpost
-    { t: 31.4, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // Continuous Cosmic Blue from KTX -> EXTEND -> Journey!
+    { t: 29.2, c: [18,  8, 48], m: [ 8,  4, 28], o: [ 3,  2, 12] }, // Violet Seatpost
+    { t: 31.6, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // Continuous Cosmic Blue from KTX -> EXTEND -> Journey!
     { t: 48.0, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // End Journey
     { t: 49.6, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }, // Grand Finale
     { t: 60.0, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }
@@ -524,7 +526,7 @@
     ctx.restore();
   }
 
-  // Master Continuous Background Renderer — buttery smooth transitions EVERYWHERE!
+  // Master Continuous Background Renderer — 100% continuous velocity & smooth fade-in/out EVERYWHERE!
   function renderUnifiedBackground(t) {
     const col = sampleBgColors(t);
     const bg = ctx.createRadialGradient(CX, CY - 30, 40, CX, CY, 1340);
@@ -534,25 +536,30 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Continuous starfield with smooth speed changes
-    const starSpeed = t < 2.0 ? 120 : (t < 15.0 ? 85 : (t >= 31.2 && t <= 48.5 ? 82 : (t > 48.5 ? 18 : 42)));
-    drawStars(t, smoothstep(t, 0.05, 0.9) * 0.88, starSpeed, (t >= 31.2 && t <= 48.5) ? '#bae6fd' : 'rainbow');
+    // Continuous starfield (constant speed = ZERO teleport jumps; smooth tint cross-fade!)
+    const starAlpha = smoothstep(t, 0.05, 1.1) * 0.88;
+    const blueStarMix = windowFade(t, 30.8, 32.8, 47.8, 49.8);
+    if (1 - blueStarMix > 0.01) drawStars(t, starAlpha * (1 - blueStarMix), 48, 'rainbow');
+    if (blueStarMix > 0.01)     drawStars(t, starAlpha * blueStarMix, 48, '#bae6fd');
 
-    // Layer 0: Crisp 2.0s Cosmic Space Warp Launch (cleanly dissolves BEFORE diagonal beams enter!)
-    const warpIntroA = windowFade(t, 0.05, 0.55, 1.35, 2.15);
+    // Layer 0: Smooth Cosmic Space Warp Launch (constant boost=1.0 -> ZERO stutter at 1.58s or 2.0s!)
+    const warpIntroA = windowFade(t, 0.02, 0.72, 1.40, 2.85);
     if (warpIntroA > 0.005) {
-      drawHyperspeed(t, warpIntroA * 0.78, lerp(0.65, 1.45, smoothstep(t, 0.1, 1.9)));
-      drawStarFlare(CX, CY, lerp(50, 175, smoothstep(t, 0.1, 1.85)), '#7dd3fc', warpIntroA * 0.52, 4.8);
+      drawHyperspeed(t, warpIntroA * 0.76, 1.0);
+    }
+    const introFlareA = windowFade(t, 0.08, 0.85, 1.50, 3.25);
+    if (introFlareA > 0.005) {
+      drawStarFlare(CX, CY, lerp(65, 220, smoothstep(t, 0.08, 3.1)), '#7dd3fc', introFlareA * 0.50, 4.6);
     }
 
-    // Layer 1: Diagonal Rainbow Beams (hands off cleanly to Hyperspeed at 33.0s!)
-    const beamOpenQ = windowFade(t, 2.35, 4.10, 22.2, 23.8) * 0.56;
-    const beamKtxExt = windowFade(t, 30.8, 32.0, 33.2, 34.8) * 0.36;
-    const beamFin   = smoothstep(t, 48.4, 50.4) * 0.22;
-    drawRainbowBeams(t, Math.max(beamOpenQ, beamKtxExt, beamFin), t < 15.0 ? 1.48 : 0.92);
+    // Layer 1: Diagonal Rainbow Beams (constant speedMul=1.12 -> ZERO jump at 15s; fades smoothly for Q3S->QTOUR shift!)
+    const beamOpenQ  = windowFade(t, 2.05, 4.20, 18.0, 20.2) * 0.56;
+    const beamKtxExt = windowFade(t, 30.8, 32.2, 33.2, 34.8) * 0.36;
+    const beamFin    = smoothstep(t, 48.6, 51.0) * 0.22;
+    drawRainbowBeams(t, Math.max(beamOpenQ, beamKtxExt, beamFin), 1.12);
 
-    // Layer 2: Soft Violet Wave Tunnel (Q-Series + Seatpost only, fades cleanly as KTX turns cosmic blue!)
-    const waveQ    = windowFade(t, 13.5, 15.0, 22.0, 23.6) * 0.24;
+    // Layer 2: Soft Wave Tunnel (evolves smoothly from Q3 -> Q3S -> QMAX, and returns for Seatpost!)
+    const waveQ    = windowFade(t, 15.5, 18.2, 21.4, 23.2) * 0.34;
     const waveBat  = windowFade(t, 27.4, 28.8, 30.8, 32.2) * 0.62;
     drawWaveTunnel(t, Math.max(waveQ, waveBat), 0.30);
     drawBottomWave(t, windowFade(t, 27.8, 28.8, 30.8, 32.0));
@@ -560,17 +567,20 @@
     // Layer 3: Diagonal Meteor Arrows (PERFORMANCE)
     drawDiagArrowsLayer(t, windowFade(t, 22.6, 24.0, 27.6, 29.0));
 
-    // Layer 4: Rotating Hexagonal Grid (continuous subtle presence from KTX through EXTEND!)
-    drawHexGridLayer(t, windowFade(t, 30.8, 32.2, 37.8, 39.4));
+    // Layer 4: Rotating Hexagonal Grid (Q3S -> QMAX -> QTOUR futuristic evolution + KTX -> EXTEND!)
+    const hexQTour = windowFade(t, 18.4, 20.2, 22.4, 23.8) * 0.72;
+    const hexExt   = windowFade(t, 30.8, 32.2, 37.8, 39.4);
+    drawHexGridLayer(t, Math.max(hexQTour, hexExt));
 
-    // Layer 5: Minimal Geometric Shards (PERFORMANCE & KTX->EXTEND)
-    const shardPerf = windowFade(t, 22.8, 24.2, 27.6, 29.0) * 0.42;
-    const shardExt  = windowFade(t, 31.2, 32.4, 37.6, 39.2) * 0.38;
-    drawGeoShards(t, Math.max(shardPerf, shardExt));
+    // Layer 5: Minimal Geometric Shards (QMAX/QTOUR, PERFORMANCE & KTX->EXTEND)
+    const shardQTour = windowFade(t, 18.8, 20.4, 22.4, 23.8) * 0.45;
+    const shardPerf  = windowFade(t, 22.8, 24.2, 27.6, 29.0) * 0.42;
+    const shardExt   = windowFade(t, 31.2, 32.4, 37.6, 39.2) * 0.38;
+    drawGeoShards(t, Math.max(shardQTour, shardPerf, shardExt));
 
-    // Layer 6: Cosmic Blue Hyperspeed — starts right at 33.0s and runs into the 48.55s Big Bang whiteout!
+    // Layer 6: Cosmic Blue Hyperspeed (constant boost=1.0 -> silky smooth from 33.0s into 48.55s Big Bang!)
     const hyperA = windowFade(t, 33.0, 34.8, 47.9, 48.65);
-    drawHyperspeed(t, hyperA * 0.90, lerp(0.45, 1.25, hyperA));
+    drawHyperspeed(t, hyperA * 0.90, 1.0);
   }
 
   // =========================================================================
@@ -879,11 +889,7 @@
 
   // 01. OPENING (00.0 – 08.0s): Slow, Majestic Movie-Cinematic Dawn Opening!
   function renderOpeningFG(t) {
-    // Gentle single ambient center glow dissolving smoothly after the 2.0s warp launch
-    if (t < 2.2) {
-      const glowA = (1 - smoothstep(t, 0.0, 2.0)) * 0.42;
-      drawStarFlare(CX, CY, lerp(165, 240, t / 2.2), '#7dd3fc', glowA, 4.4);
-    }
+    // (Ambient intro glow is now smoothly driven in renderUnifiedBackground with zero 2.0s pop!)
 
     // 1.4 – 4.0s: Slow cinematic "2017년부터 함께 달려온" (tight Paperozi tracking!)
     if (t >= 1.4 && t < 4.1) {
