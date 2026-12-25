@@ -159,9 +159,9 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S6: Speed Auto-Shift (1s Delay, Smooth 1km/h, Slow & Fast Replay Buttons) -->
-  <section class="slide" data-section="02 · X AUTO" data-title="속도별 자동 변속 (느린/빠른 시연)"
-    data-notes="슬라이드 진입 후 1초 뒤 기본(느린 주행)이 1km/h 단위로 매끄럽게 올라갔다 내려옵니다.\n하단 '빠른 주행 시연' 버튼을 누르면 급가속 시 즉각 변속되는 체감을 보여줄 수 있습니다.">
+  <!-- S6: Speed Auto-Shift (2-Step: Wait at 0km/h on entry -> Play on Next click) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="속도별 자동 변속 (느린/빠른 시연)" data-max-step="1" data-step="0"
+    data-notes="[2-Step 구성]\n0) 진입 시 0 km/h · 1단 대기 상태.\n1) 다음(→/클릭)을 누르면 기본(느린 주행)이 1km/h 단위로 매끄럽게 올라갔다 내려옵니다.\n하단 '빠른 주행 시연' 버튼을 누르면 급가속 시 즉각 변속되는 체감을 보여줄 수 있습니다.">
     <div>
       <div class="eyebrow auto-in d1">AUTO MODE (A)</div>
       <h2 class="slide-title auto-in d2">속도가 오르면 변속, 멈추면 <span class="accent-text">1단 복귀</span></h2>
@@ -1223,6 +1223,21 @@ const SLIDES_HTML = `
       hScenes.forEach(sc => sc.classList.toggle('show', Number(sc.dataset.hstep) === step));
     }
 
+    // S5 Speed Auto-Shift (Step 0 ready at 0 km/h -> Step 1 play on Next click)
+    if (active.querySelector('#simSpeedVal')) {
+      if (step === 1) startSpeedSim('slow', 120);
+      else {
+        stopSpeedSim();
+        const sEl = document.getElementById('simSpeedVal');
+        const gEl = document.getElementById('simGearNum');
+        const gp = document.getElementById('gaugeFillPath');
+        if (sEl) sEl.textContent = '0';
+        if (gEl) gEl.textContent = '1단';
+        if (gp) gp.style.strokeDashoffset = '435';
+        document.querySelectorAll('#gearStrip .gear-chip').forEach(c => c.classList.toggle('active', Number(c.dataset.g) === 1));
+      }
+    }
+
     // S14 MAX 4 -> 6
     if (active.querySelector('#maxNumBox')) updateMaxNum(step);
 
@@ -1266,7 +1281,7 @@ const SLIDES_HTML = `
 
     if (slideChanged) {
       if (active.querySelector('#warpIntroCanvas')) startWarpIntro(); else stopWarpIntro();
-      if (active.querySelector('#simSpeedVal')) startSpeedSim('slow', 950); else stopSpeedSim();
+      if (!active.querySelector('#simSpeedVal')) stopSpeedSim();
       if (active.querySelector('#bikeManualAnim')) startClimbOnce(); else stopClimb();
       if (active.querySelector('#wNumOnly')) startWarrantySmash(); else stopWarrantySmash();
       if (!active.querySelector('#partnerBonusNum')) stopBonusCount();
