@@ -148,8 +148,8 @@
 <div id="hud">
   <button id="btn-play">Pause</button>
   <button id="btn-restart">Restart</button>
-  <input id="scrubber" type="range" min="0" max="46" step="0.01" value="0">
-  <span id="time-readout">00.00 / 46.00s</span>
+  <input id="scrubber" type="range" min="0" max="47.5" step="0.01" value="0">
+  <span id="time-readout">00.00 / 47.50s</span>
   <span id="scene-tag">01 OPENING</span>
   <button id="btn-fs">Fullscreen</button>
 </div>
@@ -161,7 +161,7 @@
   const canvas = document.getElementById('stage');
   const ctx = canvas.getContext('2d', { alpha: false });
   const W = 1920, H = 1080, CX = W / 2, CY = H / 2;
-  const DURATION = 46.0;
+  const DURATION = 47.5;
 
   // High-res upscaled XTRON x qualisports brand logo
   const logoImg = new Image();
@@ -288,12 +288,12 @@
     { t: 20.2, c: [30, 16, 68], m: [11,  8, 36], o: [ 2,  2,  8] }, // End Q-series
     { t: 21.8, c: [69, 18, 10], m: [23,  8, 18], o: [ 4,  2,  6] }, // Crimson PERFORMANCE
     { t: 25.8, c: [69, 18, 10], m: [23,  8, 18], o: [ 4,  2,  6] }, // End PERFORMANCE
-    { t: 27.2, c: [18,  8, 48], m: [ 8,  4, 28], o: [ 3,  2, 12] }, // Violet Battery -> EXTEND
-    { t: 29.6, c: [13, 34, 89], m: [ 7, 15, 46], o: [ 2,  4, 10] }, // Navy EXTEND
-    { t: 32.2, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // Blue hyperspeed Journey
-    { t: 39.8, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // End Journey
-    { t: 41.2, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }, // Grand Finale
-    { t: 46.0, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }
+    { t: 27.2, c: [18,  8, 48], m: [ 8,  4, 28], o: [ 3,  2, 12] }, // Violet Battery
+    { t: 30.2, c: [13, 34, 89], m: [ 7, 15, 46], o: [ 2,  4, 10] }, // Navy EXTEND
+    { t: 32.4, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // Already blue hyperspeed during EXTEND fadeout!
+    { t: 41.2, c: [13, 42,102], m: [ 6, 19, 51], o: [ 2,  8, 24] }, // End Journey
+    { t: 42.6, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }, // Grand Finale
+    { t: 47.5, c: [14, 41, 89], m: [ 6, 18, 44], o: [ 2,  5, 13] }
   ];
 
   function sampleBgColors(t) {
@@ -536,35 +536,35 @@
     ctx.fillRect(0, 0, W, H);
 
     // Continuous starfield with smooth speed changes
-    const starSpeed = t < 13.0 ? 85 : (t >= 31.8 && t <= 40.4 ? 92 : (t > 40.4 ? 18 : 42));
-    drawStars(t, smoothstep(t, 0.2, 2.0) * 0.85, starSpeed, t >= 31.8 && t <= 40.4 ? '#bae6fd' : 'rainbow');
+    const starSpeed = t < 13.0 ? 85 : (t >= 31.8 && t <= 41.8 ? 92 : (t > 41.8 ? 18 : 42));
+    drawStars(t, smoothstep(t, 0.2, 2.0) * 0.85, starSpeed, t >= 31.8 && t <= 41.8 ? '#bae6fd' : 'rainbow');
 
     // Layer 1: Diagonal Rainbow Beams
     const beamOpenQ = windowFade(t, 0.4, 2.2, 20.2, 21.8) * 0.62;
-    const beamExt   = windowFade(t, 28.8, 30.2, 31.6, 32.8) * 0.44;
-    const beamFin   = smoothstep(t, 40.4, 42.2) * 0.22;
+    const beamExt   = windowFade(t, 29.5, 30.8, 32.2, 33.5) * 0.42;
+    const beamFin   = smoothstep(t, 41.8, 43.6) * 0.22;
     drawRainbowBeams(t, Math.max(beamOpenQ, beamExt, beamFin), t < 13.0 ? 1.48 : 0.92);
 
     // Layer 2: Soft Violet Wave Tunnel (Q-Series + Battery transition)
     const waveQ    = windowFade(t, 11.5, 13.0, 20.0, 21.6) * 0.24;
-    const waveBat  = windowFade(t, 25.4, 27.0, 29.0, 30.6) * 0.68;
+    const waveBat  = windowFade(t, 25.4, 27.0, 29.8, 31.2) * 0.68;
     drawWaveTunnel(t, Math.max(waveQ, waveBat), 0.30);
-    drawBottomWave(t, windowFade(t, 25.8, 27.2, 29.0, 30.4));
+    drawBottomWave(t, windowFade(t, 25.8, 27.2, 29.8, 31.0));
 
     // Layer 3: Diagonal Meteor Arrows (PERFORMANCE)
     drawDiagArrowsLayer(t, windowFade(t, 20.6, 22.0, 25.6, 27.0));
 
     // Layer 4: Rotating Hexagonal Grid (EXTEND bridge)
-    drawHexGridLayer(t, windowFade(t, 28.8, 30.2, 31.6, 32.8));
+    drawHexGridLayer(t, windowFade(t, 29.6, 30.8, 32.0, 33.4));
 
     // Layer 5: Minimal Geometric Shards (PERFORMANCE & EXTEND)
     const shardPerf = windowFade(t, 20.8, 22.2, 25.6, 27.0) * 0.42;
-    const shardExt  = windowFade(t, 29.0, 30.2, 31.6, 32.6) * 0.48;
+    const shardExt  = windowFade(t, 29.8, 30.8, 32.0, 33.2) * 0.45;
     drawGeoShards(t, Math.max(shardPerf, shardExt));
 
-    // Layer 6: Cosmic Blue Hyperspeed (31.6 – 41.2s)
-    const hyperA = windowFade(t, 31.6, 32.8, 39.8, 41.2);
-    drawHyperspeed(t, hyperA * 0.90, lerp(0.5, 1.25, hyperA));
+    // Layer 6: Cosmic Blue Hyperspeed — starts gliding in EARLY (31.6s) while EXTEND fades out!
+    const hyperA = windowFade(t, 31.6, 33.4, 41.2, 42.6);
+    drawHyperspeed(t, hyperA * 0.90, lerp(0.45, 1.25, hyperA));
   }
 
   // =========================================================================
@@ -1026,8 +1026,55 @@
         }
       }
     }
-    else if (t < 19.5) drawQSplit('QMAX',  'BEYOND LIMITS',    '2021', (t - 18.0) / 1.5, PAL.magenta, '#f472b6', 275, -375, 395, 70);
-    else if (t < 21.0) drawQSplit('QTOUR', 'INFINITE JOURNEY', '2023', (t - 19.5) / 1.5, PAL.aurora,  '#a78bfa', 240, -385, 410, 62);
+    // 18.0 – 19.5s: QMAX — Fresh Center-Stage Vertical Horizon Expansion!
+    else if (t < 19.5) {
+      const p = (t - 18.0) / 1.5;
+      const pin = clamp(p / 0.24, 0, 1), pout = clamp((p - 0.80) / 0.20, 0, 1);
+      const fade = easeOutCubic(pin) * (1 - pout);
+      drawDarkVignette(0.60, 960);
+
+      // Expanding magenta-coral horizon bars splitting top & bottom
+      const barY = lerp(24, 175, easeOutExpo(pin));
+      ctx.save(); ctx.globalAlpha = fade * 0.85;
+      const bgL = ctx.createLinearGradient(CX - 540, 0, CX + 540, 0);
+      bgL.addColorStop(0, 'rgba(244,114,182,0)'); bgL.addColorStop(0.5, '#f472b6'); bgL.addColorStop(1, 'rgba(244,114,182,0)');
+      ctx.fillStyle = bgL;
+      ctx.fillRect(CX - 560 * pin, CY - barY, 1120 * pin, 3);
+      ctx.fillRect(CX - 560 * pin, CY + barY, 1120 * pin, 3);
+      ctx.restore();
+
+      drawCleanText('BEYOND LIMITS  ·  2021', CX, CY - barY - 38, {
+        size: 38, weight: 700, tracking: 6, alpha: fade, color: '#fbcfe8'
+      });
+      drawThemedGlossyText('QMAX', CX, CY + 4, t, {
+        size: 270, italic: false, tracking: -6,
+        scale: lerp(0.62, 1.06, easeOutExpo(pin)) * lerp(1.0, 1.18, pout),
+        alpha: fade, palette: PAL.magenta, glowColor: '#f472b6', glowBlur: 14
+      });
+    }
+    // 19.5 – 21.0s: QTOUR — Sleek Panoramic Horizontal Glide!
+    else if (t < 21.0) {
+      const p = (t - 19.5) / 1.5;
+      const pin = clamp(p / 0.24, 0, 1), pout = clamp((p - 0.80) / 0.20, 0, 1);
+      const fade = easeOutCubic(pin) * (1 - pout);
+      const glideX = lerp(-260, 40, easeOutCubic(p)) + lerp(0, 420, easeInExpo(pout));
+      drawDarkVignette(0.58, 940);
+
+      // Panoramic horizontal light streak gliding behind QTOUR
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = fade * 0.55;
+      const sg = ctx.createLinearGradient(0, CY, W, CY);
+      sg.addColorStop(0, 'rgba(129,140,248,0)'); sg.addColorStop(0.5, '#818cf8'); sg.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.fillStyle = sg; ctx.fillRect(0, CY - 58, W, 116);
+      ctx.restore();
+
+      drawThemedGlossyText('QTOUR', CX + glideX, CY - 14, t, {
+        size: 245, italic: false, tracking: -5, alpha: fade,
+        palette: PAL.aurora, glowColor: '#a78bfa', glowBlur: 14
+      });
+      drawCleanText('INFINITE JOURNEY  ·  2023', CX - glideX * 0.35, CY + 148, {
+        size: 38, weight: 700, tracking: 8, alpha: fade, color: '#e0e7ff'
+      });
+    }
     ctx.restore();
   }
 
@@ -1075,42 +1122,108 @@
     drawFlash(Math.exp(-Math.pow((lt - 2.35) / 0.09, 2)) * 0.52, '#fef08a');
   }
 
-  // 05. BATTERY -> EXTEND DIRECT BRIDGE (26.8 – 32.0s): KTX Battery -> Directly into EXTEND!
+  // Minimalist 2D Neon Battery Evolution Graphic (Vertical Seatpost Cell -> Streamlined Horizontal KTX Pack!)
+  function drawBatteryEvolutionGraphic(mode, progress, alpha) {
+    if (alpha <= 0.01) return;
+    ctx.save();
+    ctx.globalAlpha = clamp(alpha, 0, 1);
+    ctx.translate(CX, CY - 165);
+
+    if (mode === 'seatpost') {
+      // Sleek vertical slender seatpost tube battery
+      const bw = 42, bh = 148;
+      ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 3;
+      ctx.fillStyle = 'rgba(20, 10, 42, 0.72)';
+      ctx.beginPath(); ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 10); ctx.fill(); ctx.stroke();
+      // Top terminal cap
+      ctx.fillStyle = '#f5d0fe';
+      ctx.fillRect(-12, -bh / 2 - 10, 24, 8);
+      // Internal energy cells filling upward
+      const cells = 4;
+      for (let i = 0; i < cells; i++) {
+        const cp = clamp(progress * 1.4 - i * 0.18, 0, 1);
+        if (cp <= 0) continue;
+        ctx.fillStyle = i === cells - 1 ? '#ffffff' : '#e879f9';
+        ctx.globalAlpha = alpha * cp * 0.9;
+        ctx.beginPath(); ctx.roundRect(-bw / 2 + 8, bh / 2 - 14 - i * 32 - 20, bw - 16, 22, 4); ctx.fill();
+      }
+    } else if (mode === 'ktx') {
+      // Streamlined horizontal high-capacity KTX-style battery pack!
+      const bw = 340, bh = 68;
+      const g = ctx.createLinearGradient(-bw / 2, 0, bw / 2, 0);
+      g.addColorStop(0, '#38bdf8'); g.addColorStop(0.5, '#bae6fd'); g.addColorStop(1, '#3b82f6');
+      ctx.strokeStyle = g; ctx.lineWidth = 3.5;
+      ctx.fillStyle = 'rgba(8, 22, 54, 0.78)';
+      // Sleek aerodynamic KTX nose-cone silhouette
+      ctx.beginPath();
+      ctx.moveTo(-bw / 2 + 16, -bh / 2);
+      ctx.lineTo(bw / 2 - 34, -bh / 2);
+      ctx.quadraticCurveTo(bw / 2 + 8, -bh / 2, bw / 2 + 14, 0);
+      ctx.quadraticCurveTo(bw / 2 + 8, bh / 2, bw / 2 - 34, bh / 2);
+      ctx.lineTo(-bw / 2 + 16, bh / 2);
+      ctx.quadraticCurveTo(-bw / 2, bh / 2, -bw / 2, bh / 2 - 16);
+      ctx.lineTo(-bw / 2, -bh / 2 + 16);
+      ctx.quadraticCurveTo(-bw / 2, -bh / 2, -bw / 2 + 16, -bh / 2);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // 8 segmented high-power charge bars sweeping left -> right!
+      const segs = 8;
+      for (let i = 0; i < segs; i++) {
+        const sp = clamp(progress * 1.45 - i * 0.10, 0, 1);
+        if (sp <= 0) continue;
+        const sx = -bw / 2 + 20 + i * 35;
+        ctx.fillStyle = i >= 6 ? '#ffffff' : '#38bdf8';
+        ctx.globalAlpha = alpha * sp * 0.92;
+        ctx.beginPath(); ctx.roundRect(sx, -bh / 2 + 14, 24, bh - 28, 4); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  // 05. BATTERY EVOLUTION -> EXTEND DIRECT BRIDGE (26.8 – 33.7s)
   function renderBatteryExtendFG(t) {
-    const lt = t - 26.8;
-    if (lt < 2.4) {
-      drawDarkVignette(0.56, 840);
-      if (lt < 0.82) {
-        drawEngravedText('싯포스트에서', CX, CY, clamp((lt / 0.82) / 0.36, 0, 1), t, {
-          clean: true, size: 142, weight: 900, tracking: -3, color: '#ffffff'
+    const lt = t - 26.8; // 0..6.9s
+    if (lt < 3.15) {
+      drawDarkVignette(0.56, 860);
+      if (lt < 0.88) {
+        const p = lt / 0.88;
+        drawBatteryEvolutionGraphic('seatpost', p, easeOutCubic(clamp(p / 0.3, 0, 1)));
+        drawEngravedText('싯포스트에서', CX, CY + 42, clamp(p / 0.38, 0, 1), t, {
+          clean: true, size: 138, weight: 900, tracking: -3, color: '#ffffff'
         });
-      } else if (lt < 1.22) {
-        const sp = (lt - 0.82) / 0.40;
-        drawShatterBurst(CX, CY, sp, '#e879f9');
+      } else if (lt < 1.28) {
+        const sp = (lt - 0.88) / 0.40;
+        drawShatterBurst(CX, CY - 40, sp, '#e879f9');
         drawFlash(Math.exp(-Math.pow(sp / 0.22, 2)) * 0.28, '#f5d0fe');
-      } else if (lt < 1.44) {
-        const bp = (lt - 1.22) / 0.22;
+      } else if (lt < 1.52) {
+        const bp = (lt - 1.28) / 0.24;
         drawStarFlare(lerp(-200, W + 200, easeOutCubic(bp)), CY, 130, '#38bdf8', Math.sin(bp * Math.PI) * 0.72, 5.2);
       } else {
-        const p = (lt - 1.44) / 0.96, pout = clamp((p - 0.78) / 0.22, 0, 1);
-        drawEngravedText('KTX형 배터리로', CX, CY, clamp(p / 0.46, 0, 1), t, {
-          clean: true, size: 146, weight: 900, tracking: -3, alpha: 1 - pout, color: '#e0f2fe'
+        // Extended KTX battery reveal (+0.45s more breathing room!) + KTX pack motion graphic!
+        const p = (lt - 1.52) / 1.63;
+        const pout = clamp((p - 0.80) / 0.20, 0, 1);
+        drawBatteryEvolutionGraphic('ktx', clamp(p / 0.65, 0, 1), easeOutCubic(clamp(p / 0.22, 0, 1)) * (1 - pout));
+        drawEngravedText('KTX형 배터리로', CX, CY + 42, clamp(p / 0.36, 0, 1), t, {
+          clean: true, size: 144, weight: 900, tracking: -3, alpha: 1 - pout, color: '#e0f2fe'
         });
       }
-    } else if (lt < 2.95) {
-      // Smooth breathing sweep directly into EXTEND
-      const bp = (lt - 2.4) / 0.55;
+    } else if (lt < 3.75) {
+      // Slightly slower (+0.3s) smooth breathing sweep into EXTEND!
+      const bp = (lt - 3.15) / 0.60;
       drawStarFlare(lerp(-240, W + 240, easeOutCubic(bp)), CY, 110, '#38bdf8', Math.sin(bp * Math.PI) * 0.42, 5.0);
-    } else if (lt < 5.2) {
-      // Directly into "더 넓게 확장하다 / EXTEND" (PRO / PRO MAX removed!)
-      const ep = (lt - 2.95) / 2.25, pin = clamp(ep / 0.24, 0, 1), pout = clamp((ep - 0.78) / 0.22, 0, 1);
-      drawDarkVignette(0.56, 880);
+    } else if (lt < 6.9) {
+      // +1.0s Longer EXTEND (3.15s total!): text gently fades out while Blue Hyperspeed is ALREADY gliding in!
+      const ep = (lt - 3.75) / 3.15;
+      const pin = clamp(ep / 0.22, 0, 1);
+      const pout = smoothstep(ep, 0.58, 0.96); // Smooth early fadeout while background carries forward!
+      drawDarkVignette(0.52 * (1 - pout), 880);
       for (let e = 1; e <= 3; e++) {
-        const eProg = clamp((ep - e * 0.08) / 0.85, 0, 1);
+        const eProg = clamp((ep - e * 0.08) / 0.78, 0, 1);
         if (eProg <= 0) continue;
         drawThemedGlossyText('EXTEND', CX, CY + 24, t, {
           size: 176, italic: false, tracking: 2,
-          scale: lerp(1.0, 1.46 + e * 0.20, easeOutExpo(eProg)),
+          scale: lerp(1.0, 1.48 + e * 0.20, easeOutExpo(eProg)),
           alpha: (1 - eProg) * 0.34 * (1 - pout),
           strokeOnly: true, strokeWidth: 2.5, strokeColor: '#38bdf8'
         });
@@ -1121,19 +1234,19 @@
       });
       drawCleanText('EXTEND', CX, CY + 24, {
         size: 176, weight: 900, italic: false, tracking: 2,
-        scale: lerp(1.32, 1.0, easeOutExpo(pin)),
+        scale: lerp(1.30, 1.0, easeOutExpo(pin)),
         alpha: easeOutCubic(pin) * (1 - pout), color: '#ffffff'
       });
     }
   }
 
-  // 06. 10-YEAR JOURNEY (32.4 – 40.4s): Streamlined, Ultra-Readable, Word-by-Word Climax!
+  // 06. 10-YEAR JOURNEY (33.7 – 41.7s): Streamlined, Ultra-Readable, Word-by-Word Climax!
   function renderJourneyFG(t) {
-    const lt = t - 32.4;
-    const [sx, sy] = getShake(t, [32.4, 34.4, 36.2, 37.8], 9, 0.16);
+    const lt = t - 33.7;
+    const [sx, sy] = getShake(t, [33.7, 35.7, 37.5, 39.1], 9, 0.16);
     ctx.save(); ctx.translate(sx, sy);
 
-    const portalA = windowFade(t, 32.4, 33.0, 39.8, 40.4);
+    const portalA = windowFade(t, 33.7, 34.3, 41.1, 41.7);
     const portalColA = lt >= 5.4 ? '#facc15' : (lt >= 3.8 ? '#a78bfa' : '#38bdf8');
     drawClearCenterPortal(t, portalA * 0.92, portalColA, '#60a5fa', 495);
 
@@ -1218,9 +1331,9 @@
     ctx.restore();
   }
 
-  // 07. GRAND FINALE (40.4 – 46.0s): Big "미래를 달리다" FIRST -> Then ONLY Logo + FUTURE RIDE!
+  // 07. GRAND FINALE (41.7 – 47.5s): Big "미래를 달리다" FIRST -> Then ONLY Logo + FUTURE RIDE!
   function renderFinaleFG(t) {
-    const lt = t - 40.4; // 0..5.6s
+    const lt = t - 41.7; // 0..5.8s
     drawDarkVignette(0.50, 920);
 
     // 40.4 – 42.3s: BIG "미래를 달리다" FIRST!
@@ -1285,8 +1398,8 @@
     if (t < 12.0) return '02 도전에서 기준까지';
     if (t < 21.2) return '03 Q-SERIES (일관 템포)';
     if (t < 26.4) return '04 48V PERFORMANCE';
-    if (t < 32.2) return '05 KTX 배터리 → EXTEND';
-    if (t < 40.4) return '06 10년의 여정 · 믿음';
+    if (t < 33.7) return '05 배터리 진화 → EXTEND';
+    if (t < 41.7) return '06 10년의 여정 · 믿음';
     return '07 FUTURE RIDE FINALE';
   }
 
@@ -1296,8 +1409,8 @@
     else if (t < 12.0) renderChallengeFG(t);
     else if (t < 21.2) renderQSeriesFG(t);
     else if (t < 26.4) renderPerformanceFG(t);
-    else if (t < 32.2) renderBatteryExtendFG(t);
-    else if (t < 40.4) renderJourneyFG(t);
+    else if (t < 33.7) renderBatteryExtendFG(t);
+    else if (t < 41.7) renderJourneyFG(t);
     else               renderFinaleFG(t);
   }
 
