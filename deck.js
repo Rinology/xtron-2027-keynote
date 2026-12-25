@@ -59,7 +59,7 @@ const SLIDES_HTML = `
       <div class="history-scene is-split" data-hstep="1">
         <div class="history-split">
           <div class="history-copy">
-            <div class="history-year-pill">2017 · FIRST CHAPTER</div>
+            <div class="history-year-pill">2017</div>
             <div class="history-split-name">Q1</div>
             <div class="history-accent-bar"></div>
             <h3 class="history-split-headline">퀄리스포츠의 첫 출발</h3>
@@ -77,7 +77,7 @@ const SLIDES_HTML = `
             <img src="assets/images/02_2019_q3s_studio.png" alt="Q3S Grey" class="history-cutout-img">
           </div>
           <div class="history-copy">
-            <div class="history-year-pill">2019 · LINEUP EXPANSION</div>
+            <div class="history-year-pill">2019</div>
             <div class="history-split-name">Q3S</div>
             <div class="history-accent-bar"></div>
             <h3 class="history-split-headline">선택의 폭을 넓히다</h3>
@@ -89,7 +89,7 @@ const SLIDES_HTML = `
       <div class="history-scene is-split" data-hstep="3">
         <div class="history-split">
           <div class="history-copy">
-            <div class="history-year-pill">2021 · FULL SUSPENSION</div>
+            <div class="history-year-pill">2021</div>
             <div class="history-split-name">Q MAX</div>
             <div class="history-accent-bar"></div>
             <h3 class="history-split-headline">풀서스펜션으로 완성한 승차감</h3>
@@ -107,7 +107,7 @@ const SLIDES_HTML = `
             <img src="assets/images/03b_2023_q_tour.png" alt="Q TOUR Silver" class="history-cutout-img">
           </div>
           <div class="history-copy">
-            <div class="history-year-pill">2023 · LONG RANGE</div>
+            <div class="history-year-pill">2023</div>
             <div class="history-split-name">Q TOUR</div>
             <div class="history-accent-bar"></div>
             <h3 class="history-split-headline">36V 20Ah 대용량 배터리 탑재</h3>
@@ -119,8 +119,8 @@ const SLIDES_HTML = `
       <div class="history-scene is-split" data-hstep="5">
         <div class="history-split">
           <div class="history-copy">
-            <div class="history-year-pill">2024 · THE ERA OF XTRON</div>
-            <div class="history-split-name" style="font-size:clamp(54px,6.2vw,108px);">XTRON PRO</div>
+            <div class="history-year-pill">2024</div>
+            <div class="history-split-name" style="font-size:clamp(44px,5.2vw,92px);white-space:nowrap;">XTRON PRO</div>
             <div class="history-accent-bar"></div>
             <h3 class="history-split-headline">탈착이 간편한 KTX형 배터리 탑재</h3>
             <p class="history-split-desc">본격적인 엑스트론의 시대를 연<br>탈착식 KTX형 배터리 엑스트론 모델</p>
