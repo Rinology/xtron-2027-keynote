@@ -1091,7 +1091,6 @@ html, body {
     width: min(54vw, 980px); height: 62vh;
     display: flex; align-items: flex-end; justify-content: flex-end;
     pointer-events: none;
-    overflow: hidden;
 }
 .rack-visual img {
     width: auto; height: 100%; max-width: 100%;
