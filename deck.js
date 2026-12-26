@@ -18,7 +18,7 @@ const SLIDES_HTML = `
     data-notes="[사전 대기 · 10분 카운트다운]\n하단 '시작' 버튼을 누르면 초 단위로 10:00 → 09:59 → 09:58 → ... → 00:00 으로 실시간 감소합니다.\n00:00이 되면 자동으로 다음 슬라이드(네온 인트로 영상·음원)가 재생됩니다.\n테스트 시 스페이스바 / 클릭 / → / 다음 버튼을 누르면 즉시 영상으로 진입합니다. (R 키: 10:00 초기화)">
     <div style="text-align:center;">
       <div class="hero-title auto-in d1" id="openingCountdownNum" style="font-size:clamp(64px,11vmin,168px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
-      <div class="slide-sub auto-in d2" style="margin-top:2vh;letter-spacing:-0.01em;">잠시 후 행사가 시작됩니다</div>
+      <div class="slide-sub auto-in d2" style="margin-top:2vh;letter-spacing:-0.01em;">잠시후 27년 엑스트론 컨퍼런스가 시작됩니다</div>
     </div>
     <div class="replay-bar">
       <button type="button" class="replay-pill" id="btnCountdownStart">시작</button>
@@ -974,8 +974,9 @@ const SLIDES_HTML = `
     data-notes="식사·시승 안내 후 본편 마무리 감사 인사. 다음 슬라이드(S35)는 행사 종료 후 상시 표시용입니다.">
     <div class="center-stack">
       <div class="eyebrow cinema-in">10th ANNIVERSARY</div>
+      <div class="cinema-in" style="font-size:clamp(16px,1.5vw,24px);font-weight:700;letter-spacing:0.22em;color:var(--text-secondary);margin-top:0.8vh;margin-bottom:1.4vh;">XTRON CONFERENCE</div>
       <h1 class="hero-title cinema-in" style="font-size:clamp(48px,6.4vw,112px);">2027 <span class="glossy-future">FUTURE RIDE</span></h1>
-      <p class="slide-sub cinema-in" style="font-size:clamp(22px,2.2vw,36px);font-weight:600;margin-top:2vh;">지난 10년, 감사합니다.</p>
+      <p class="slide-sub cinema-in" style="font-size:clamp(22px,2.2vw,36px);font-weight:600;margin-top:2vh;">감사합니다.</p>
     </div>
   </section>
 
