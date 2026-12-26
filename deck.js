@@ -13,21 +13,29 @@
 const SLIDES_HTML = `
   <!-- ==================== SECTION 1: 10주년 ==================== -->
 
-  <!-- S1: Native HTML 75s Integrated Neon Intro (Full Resolution Canvas -> Auto Fade to S2) -->
+  <!-- S1: Native HTML 75s Integrated Neon Intro (Full Resolution Canvas -> Auto Fade to CEO Greeting) -->
   <section class="slide full-bleed" data-section="01 · 10주년" data-title="[영상 ①] 10주년 · FUTURE RIDE 네온 인트로 (HTML 75초)"
-    data-notes="[영상 ①] 고해상도 네온 인트로 HTML 직접 연동 (1분 15초).\n하단 재생 버튼을 누르면 75초 음원과 함께 재생되고, 끝나면 자동으로 페이드아웃/페이드인되며 2번 슬라이드('퀄리스포츠의 첫 출발')로 넘어갑니다.">
+    data-notes="[영상 ①] 고해상도 네온 인트로 HTML 직접 연동 (1분 15초).\n하단 재생 버튼을 누르면 75초 음원과 함께 재생되고, 끝나면 자동으로 페이드아웃/페이드인되며 'CEO 인사말' 슬라이드로 넘어갑니다.">
     <div class="neon-intro-stage" style="position:relative;width:100%;height:100%;background:#000;">
       <iframe id="neonIntroFrame" src="intro-videos/intro-glossy-neon.html?embed=1"
         allow="autoplay"
         style="width:100%;height:100%;border:0;display:block;background:#000;pointer-events:none;"></iframe>
-      <div class="video-controls-bar" id="neonControlsBar" style="display:flex;z-index:25;transition:opacity 0.35s;">
-        <button type="button" id="btnNeonPlay">▶ 재생 / 일시정지</button>
-        <button type="button" id="btnNeonRestart" style="background:rgba(255,255,255,0.16);color:#fff;">↺ 처음부터</button>
+      <div class="video-controls-bar neon-subtle-bar" id="neonControlsBar" style="display:flex;z-index:25;">
+        <button type="button" id="btnNeonPlay" title="재생 / 일시정지">▶</button>
+        <button type="button" id="btnNeonRestart" title="처음부터">↺</button>
+        <div class="neon-prog-track"><div class="neon-prog-fill" id="neonProgFill"></div></div>
+        <span class="neon-time-txt" id="neonTimeTxt">0:00 / 1:15</span>
       </div>
     </div>
   </section>
 
-  <!-- (기존 S2 광속 워프 슬라이드는 S1 90초 통합 네온 인트로의 60~90초 피날레 홀드로 흡수되어 중복 제거됨) -->
+  <!-- S2: CEO Opening Address (Before 10-Year History) -->
+  <section class="slide" data-section="01 · 10주년" data-title="CEO 인사말"
+    data-notes="[CEO 인사말]\n인트로 영상 종료 후 대표이사님 등단 및 오프닝 인사말을 진행하는 슬라이드입니다.\n인사가 끝나면 클릭하여 '퀄리스포츠의 첫 출발' 10년 히스토리로 넘어갑니다.">
+    <div style="text-align:center;">
+      <h2 class="hero-title auto-in d1" style="font-size:clamp(36px,4.8vw,86px);white-space:nowrap;">CEO <span class="accent-text">인사말</span></h2>
+    </div>
+  </section>
 
   <!-- S3: 10-Year History (7-Step: Q1, Q3S, Q MAX, Q TOUR, PRO/PRO MAX, Bridge) -->
   <section class="slide" data-section="01 · 10주년" data-title="10년 히스토리 (Q1 → 현재는?)" data-max-step="6" data-step="0"
@@ -329,7 +337,7 @@ const SLIDES_HTML = `
     <canvas class="slide-fx-canvas" id="warrantyShatterCanvas" style="z-index:4;"></canvas>
     <div style="text-align:center;position:relative;z-index:2;">
       <div class="eyebrow auto-in d1">무상보증 (예정)</div>
-      <div class="warranty-center-wrap">
+      <div class="warranty-center-wrap auto-in d2">
         <div class="warranty-line"><span class="w-num-only" id="wNumOnly">0km</span></div>
         <div class="warranty-sub-stack" id="warrantySubReveal">
           <p><strong>1년 기준</strong> · 제품 등록 시 모터·배터리와 동일 기준 적용 예정</p>
@@ -415,8 +423,8 @@ const SLIDES_HTML = `
     <div class="studio-fullbleed">
       <img src="assets/images/exa_form_a5.png" alt="EXA FORM A5" class="bg-shift-left">
       <div class="studio-overlay right-grad">
-        <h2 class="hero-title auto-in d1" style="color:#ffffff;font-size:clamp(40px,5vw,88px);">EXA FORM A5<br><span style="color:#38bdf8;">리어 에어샥</span></h2>
-        <p class="auto-in d2" style="font-size:clamp(19px,1.8vw,30px);color:#cbd5e1;margin-top:2vh;line-height:1.5;">코일에서 에어 서스펜션으로,<br>한 단계 더 부드러워진 승차감</p>
+        <h2 class="hero-title auto-in d2" style="color:#ffffff;font-size:clamp(40px,5vw,88px);">EXA FORM A5<br><span style="color:#38bdf8;">리어 에어샥</span></h2>
+        <p class="auto-in d3" style="font-size:clamp(19px,1.8vw,30px);color:#cbd5e1;margin-top:2vh;line-height:1.5;">코일에서 에어 서스펜션으로,<br>한 단계 더 부드러워진 승차감</p>
       </div>
     </div>
   </section>
@@ -530,6 +538,7 @@ const SLIDES_HTML = `
         <div class="urban-img-box"><img src="assets/images/urban.png" alt="엑스트론 어반"></div>
         <div class="urban-meta-fixed">
           <div class="bike-name" style="font-size:clamp(24px,2.3vw,38px);">엑스트론 어반</div>
+          <div class="bike-meta urban-new-meta">20″</div>
         </div>
       </div>
       <div class="urban-card-slot u-mini">
@@ -549,8 +558,8 @@ const SLIDES_HTML = `
     <div class="studio-fullbleed">
       <img src="assets/images/mega_battery.png" alt="48V 28.5Ah Mega Battery" class="bg-shift-right">
       <div class="studio-overlay left-grad">
-        <h2 class="hero-title auto-in d1" style="color:#ffffff;font-size:clamp(42px,5.2vw,92px);">48V <span style="color:#c084fc;">28.5Ah</span></h2>
-        <p class="auto-in d2" style="font-size:clamp(19px,1.8vw,30px);color:#cbd5e1;margin-top:2vh;line-height:1.5;">
+        <h2 class="hero-title auto-in d2" style="color:#ffffff;font-size:clamp(42px,5.2vw,92px);">48V <span style="color:#c084fc;">28.5Ah</span></h2>
+        <p class="auto-in d3" style="font-size:clamp(19px,1.8vw,30px);color:#cbd5e1;margin-top:2vh;line-height:1.5;">
           20Ah 대비 <strong style="color:#ffffff;font-size:1.18em;">+42.5%</strong> 대용량 메가배터리<br>X AUTO · MAX · 어반 미니 선택 장착 출고
         </p>
       </div>
@@ -679,7 +688,7 @@ const SLIDES_HTML = `
           <div class="xenie-device-label">PC 화면</div>
         </div>
       </div>
-      <div class="phone-step-dots" id="phoneDots" style="margin-top:2.2vh;">
+      <div class="phone-step-dots auto-in d2" id="phoneDots" style="margin-top:2.2vh;">
         <span class="phone-dot on"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span>
       </div>
     </div>
@@ -908,7 +917,7 @@ const SLIDES_HTML = `
   const themeBtn = document.getElementById('btnTheme');
   const sfxBtn = document.getElementById('btnSfx');
 
-  // ---------- Minimal Keynote SFX (Auto-Shift eCVT + Smash Impacts Only) ----------
+  // ---------- Minimal Keynote SFX (Auto-Shift eCVT + 3 Distinct Crack Impacts) ----------
   const KeynoteSFX = (() => {
     let enabled = true;
     function updateBtn() {
@@ -923,28 +932,34 @@ const SLIDES_HTML = `
       };
     }
     const ecvtPool = makePool('assets/audio/ecvt_shift.wav', 4);
-    const smashPool = makePool('assets/audio/audiogen/impact.wav', 3);
+    const impactPools = {
+      '5k':   makePool('assets/audio/impact_5k.wav', 2),
+      '10k':  makePool('assets/audio/impact_10k.wav', 2),
+      'max6': makePool('assets/audio/impact_max6.wav', 2)
+    };
+
+    function playPool(pool, vol = 0.58) {
+      if (!enabled || !pool) return;
+      const a = pool.items[pool.idx++ % pool.items.length];
+      try {
+        a.pause();
+        a.currentTime = 0;
+        a.volume = Math.min(1.0, vol);
+        a.play().catch(() => {});
+      } catch (_) {}
+    }
 
     return {
       toggle: () => {
         enabled = !enabled;
         if (!enabled) {
           ecvtPool.items.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (_) {} });
-          smashPool.items.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (_) {} });
+          Object.values(impactPools).forEach(p => p.items.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (_) {} }));
         }
         updateBtn();
         return enabled;
       },
-      heroImpact: (scale = 1.0) => {
-        if (!enabled) return;
-        const a = smashPool.items[smashPool.idx++ % smashPool.items.length];
-        try {
-          a.pause();
-          a.currentTime = 0;
-          a.volume = Math.min(1.0, 0.72 * scale);
-          a.play().catch(() => {});
-        } catch (_) {}
-      },
+      impact: (kind = '10k', vol = 0.58) => playPool(impactPools[kind] || impactPools['10k'], vol),
       ecvtShift: (gear = 2) => {
         if (!enabled) return;
         const a = ecvtPool.items[ecvtPool.idx++ % ecvtPool.items.length];
@@ -975,6 +990,25 @@ const SLIDES_HTML = `
   neonAudio.preload = 'auto';
   let neonPlaying = false;
 
+  const neonPlayBtn = document.getElementById('btnNeonPlay');
+  const neonProgFill = document.getElementById('neonProgFill');
+  const neonTimeTxt = document.getElementById('neonTimeTxt');
+  const NEON_DUR = 75;
+  function fmtNeonTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    return `${m}:${String(s % 60).padStart(2, '0')}`;
+  }
+  function updateNeonProgressUI() {
+    const dur = (Number.isFinite(neonAudio.duration) && neonAudio.duration > 1) ? neonAudio.duration : NEON_DUR;
+    const cur = Math.min(dur, neonAudio.currentTime || 0);
+    if (neonProgFill) neonProgFill.style.width = `${(cur / dur) * 100}%`;
+    if (neonTimeTxt) neonTimeTxt.textContent = `${fmtNeonTime(cur)} / ${fmtNeonTime(dur)}`;
+    if (neonPlayBtn) neonPlayBtn.textContent = (neonPlaying && !neonAudio.paused) ? '❚❚' : '▶';
+  }
+  neonAudio.addEventListener('timeupdate', updateNeonProgressUI);
+  neonAudio.addEventListener('loadedmetadata', updateNeonProgressUI);
+
   function postToNeon(type) {
     try { neonFrame?.contentWindow?.postMessage({ type }, '*'); } catch (_) {}
   }
@@ -987,18 +1021,22 @@ const SLIDES_HTML = `
     }
     neonPlaying = true;
     neonAudio.play().catch(() => {});
+    updateNeonProgressUI();
   }
   function pauseNeonIntro() {
     neonPlaying = false;
     neonAudio.pause();
     postToNeon('neonPause');
+    updateNeonProgressUI();
   }
   function stopNeonIntro() {
     neonPlaying = false;
     neonAudio.pause();
     try { neonAudio.currentTime = 0; } catch (_) {}
     postToNeon('neonStop');
+    updateNeonProgressUI();
   }
+  updateNeonProgressUI();
 
   document.getElementById('btnNeonPlay')?.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -1234,7 +1272,7 @@ const SLIDES_HTML = `
             numEl.textContent = '5,000km';
             void numEl.offsetWidth;
             numEl.classList.add('flash-sm');
-            KeynoteSFX.heroImpact(0.75);
+            KeynoteSFX.impact('5k', 0.48);
           }, 2200));
           // 3) Pause clearly at 5,000km
           wTimers.push(setTimeout(() => {
@@ -1248,7 +1286,7 @@ const SLIDES_HTML = `
             numEl.textContent = '10,000km';
             void numEl.offsetWidth;
             numEl.classList.add('flash-lg');
-            KeynoteSFX.heroImpact(1.0);
+            KeynoteSFX.impact('10k', 0.62);
           }, 5050));
           wTimers.push(setTimeout(() => {
             numEl.classList.remove('flash-lg');
@@ -1705,7 +1743,7 @@ const SLIDES_HTML = `
         box.textContent = '6';
         void box.offsetWidth;
         box.classList.add('pop-six');
-        KeynoteSFX.heroImpact(0.9);
+        KeynoteSFX.impact('max6', 0.56);
       }, 1550);
     }
   }

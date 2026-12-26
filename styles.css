@@ -394,7 +394,7 @@ html, body {
 .history-cutout-img {
     position: relative;
     z-index: 1;
-    height: 65vh;
+    height: clamp(66vh, 74vh, 80vh);
     max-width: none;
     width: auto;
     object-fit: contain;
@@ -402,6 +402,9 @@ html, body {
     filter: var(--hero-drop);
     pointer-events: none;
 }
+/* Compensate slightly lower inner opaque fill on Q1 (93%) & Q3S (92.9%) to match Q MAX (97.3%) / Q TOUR (96.6%) */
+.theme-q1 .history-cutout-img { height: clamp(70vh, 78vh, 84vh); }
+.theme-q3s .history-cutout-img { height: clamp(69vh, 77vh, 83vh); }
 @media (min-aspect-ratio: 2/1) {
     .history-scene.is-split {
         padding: 0 5.5vw;
@@ -415,15 +418,18 @@ html, body {
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     }
     .history-cutout-img {
-        height: 70vh;
+        height: clamp(70vh, 76vh, 82vh);
     }
+    .theme-q1 .history-cutout-img { height: clamp(74vh, 80vh, 86vh); }
+    .theme-q3s .history-cutout-img { height: clamp(73vh, 79vh, 85vh); }
 }
 
-/* Subtle Per-Model Blurred Ambient Backdrop behind Q1 ~ Q TOUR Bikes */
+/* Subtle Per-Model Blurred Ambient Backdrop behind Q1 ~ XTRON PRO Bikes */
 .theme-q1 .history-photo-wrap::before,
 .theme-q3s .history-photo-wrap::before,
 .theme-qmax .history-photo-wrap::before,
-.theme-qtour .history-photo-wrap::before {
+.theme-qtour .history-photo-wrap::before,
+.theme-xpro .history-photo-wrap::before {
     content: '';
     position: absolute;
     z-index: 0;
@@ -442,7 +448,8 @@ html, body {
 .theme-q1 .history-photo-wrap::after,
 .theme-q3s .history-photo-wrap::after,
 .theme-qmax .history-photo-wrap::after,
-.theme-qtour .history-photo-wrap::after {
+.theme-qtour .history-photo-wrap::after,
+.theme-xpro .history-photo-wrap::after {
     content: '';
     position: absolute;
     z-index: 0;
@@ -461,14 +468,16 @@ html, body {
 .history-scene.show.theme-q1 .history-photo-wrap::before,
 .history-scene.show.theme-q3s .history-photo-wrap::before,
 .history-scene.show.theme-qmax .history-photo-wrap::before,
-.history-scene.show.theme-qtour .history-photo-wrap::before {
+.history-scene.show.theme-qtour .history-photo-wrap::before,
+.history-scene.show.theme-xpro .history-photo-wrap::before {
     opacity: 1;
     animation: historyAmbientBreath 11s ease-in-out infinite alternate;
 }
 .history-scene.show.theme-q1 .history-photo-wrap::after,
 .history-scene.show.theme-q3s .history-photo-wrap::after,
 .history-scene.show.theme-qmax .history-photo-wrap::after,
-.history-scene.show.theme-qtour .history-photo-wrap::after {
+.history-scene.show.theme-qtour .history-photo-wrap::after,
+.history-scene.show.theme-xpro .history-photo-wrap::after {
     opacity: 1;
 }
 @keyframes historyAmbientBreath {
@@ -479,10 +488,12 @@ html, body {
 .theme-q3s { --bike-glow-a: rgba(148, 163, 184, 0.15); --bike-glow-b: rgba(100, 116, 139, 0.10); --bike-floor-glow: rgba(148, 163, 184, 0.15); }
 .theme-qmax { --bike-glow-a: rgba(59, 130, 246, 0.20); --bike-glow-b: rgba(56, 189, 248, 0.10); --bike-floor-glow: rgba(59, 130, 246, 0.18); }
 .theme-qtour { --bike-glow-a: rgba(219, 234, 254, 0.15); --bike-glow-b: rgba(148, 163, 184, 0.09); --bike-floor-glow: rgba(203, 213, 225, 0.16); }
+.theme-xpro { --bike-glow-a: rgba(52, 211, 153, 0.18); --bike-glow-b: rgba(16, 185, 129, 0.09); --bike-floor-glow: rgba(52, 211, 153, 0.16); }
 [data-theme="light"] .theme-q1 .history-photo-wrap::before,
 [data-theme="light"] .theme-q3s .history-photo-wrap::before,
 [data-theme="light"] .theme-qmax .history-photo-wrap::before,
-[data-theme="light"] .theme-qtour .history-photo-wrap::before {
+[data-theme="light"] .theme-qtour .history-photo-wrap::before,
+[data-theme="light"] .theme-xpro .history-photo-wrap::before {
     filter: blur(58px);
     opacity: 0.45;
 }
@@ -1189,20 +1200,32 @@ html, body {
 .features-4-grid .feat-item h3 { font-size: clamp(24px, 2.3vw, 38px); font-weight: 800; color: var(--accent); margin-bottom: 10px; }
 .features-4-grid .feat-item p { font-size: clamp(17px, 1.5vw, 24px); color: var(--text-secondary); line-height: 1.45; }
 
-/* Seamless Side-Shifted Full-Bleed Images (A5 Left, Mega Battery Right) */
+/* Seamless Side-Shifted Full-Bleed Images (A5 Left, Mega Battery Right) with Smooth Fade-In */
 .bg-shift-left {
     position: absolute; top: 0; left: 0; width: 100vw; height: 100%;
     object-fit: cover; object-position: center;
-    transform: translateX(-20vw) scale(1.06);
+    opacity: 0;
+    transform: translateX(-22vw) scale(1.02);
+    transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
     -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 82%);
     mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 82%);
+}
+.slide.active .bg-shift-left {
+    opacity: 1;
+    transform: translateX(-20vw) scale(1.06);
 }
 .bg-shift-right {
     position: absolute; top: 0; right: 0; width: 100vw; height: 100%;
     object-fit: cover; object-position: center;
-    transform: translateX(24vw) scale(1.12);
+    opacity: 0;
+    transform: translateX(26vw) scale(1.08);
+    transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
     -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 56%, transparent 78%);
     mask-image: linear-gradient(270deg, #000 0%, #000 56%, transparent 78%);
+}
+.slide.active .bg-shift-right {
+    opacity: 1;
+    transform: translateX(24vw) scale(1.12);
 }
 
 /* ---------- S21: Portrait Smartphone Frame for Real Xenie Screenshots ---------- */
@@ -1278,7 +1301,14 @@ html, body {
 
 /* ---------- S27–S29: Raffle (Qualisports Blue / Green / Gold + Flash) ---------- */
 .raffle-stage { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.mystery-box-wrap { position: relative; display: flex; flex-direction: column; align-items: center; transition: opacity 0.45s ease, transform 0.45s ease; }
+.mystery-box-wrap {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    opacity: 0; transform: translateY(20px) scale(0.92);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+.slide.active:not([data-step="2"]) .mystery-box-wrap {
+    opacity: 1; transform: translateY(0) scale(1);
+}
 .mystery-box {
     width: clamp(210px, 27vh, 300px); height: clamp(210px, 27vh, 300px); border-radius: 40px;
     display: flex; align-items: center; justify-content: center;
