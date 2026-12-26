@@ -464,8 +464,8 @@ const SLIDES_HTML = `
           <div class="rack-callout" aria-hidden="true">
             <span class="rack-hotspot"></span>
             <svg class="rack-callout-line" viewBox="0 0 220 140" preserveAspectRatio="none">
-              <line x1="176" y1="118" x2="88" y2="54" stroke="var(--accent)" stroke-width="2" stroke-opacity="0.82"/>
-              <circle cx="176" cy="118" r="4" fill="var(--accent)"/>
+              <line x1="196" y1="154" x2="178" y2="54" stroke="var(--accent)" stroke-width="2" stroke-opacity="0.82"/>
+              <circle cx="196" cy="154" r="4" fill="var(--accent)"/>
             </svg>
             <div class="rack-lens"></div>
           </div>

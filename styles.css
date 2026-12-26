@@ -2227,16 +2227,16 @@ body.is-fullscreen.fs-cursor-hidden * {
 }
 .slide-stage .rack-callout-line {
     position: absolute;
-    left: -12%;
-    top: 22%;
-    width: 36%;
-    height: 30%;
+    left: -2%;
+    top: 16%;
+    width: 26%;
+    height: 36%;
     overflow: visible;
 }
 .slide-stage .rack-lens {
     position: absolute;
-    left: -210px;
-    top: -42px;
+    left: -25px;
+    top: -182px;
     width: 390px;
     height: 390px;
     border-radius: 50%;
