@@ -593,17 +593,17 @@ const SLIDES_HTML = `
     <p class="cues-footnote">소라 9단 재고 소진 시 순차 전환</p>
   </section>
 
-  <!-- NEW: EQ FAT — COMING SOON (Seamless Studio Full-Bleed) -->
-  <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="EQ FAT · COMING SOON"
+  <!-- NEW: EQ FAT — COMING SOON (Clean Transparent Cutout, Matched to XTRON PRO Scale) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="EQ FAT · COMING SOON"
     data-notes="[EQ FAT 티저]\n사양은 확정되었으며 모델명만 미정인 신규 2륜 라인업입니다.\n모델명 확정 시 타이틀을 업데이트하세요.">
-    <div class="eqfat-studio-wrap">
-      <img src="assets/images/eq_fat_studio.jpg" alt="EQ FAT" class="eqfat-studio-bg">
-      <div class="eqfat-studio-overlay">
-        <div class="eqfat-copy auto-in d1">
-          <div class="eyebrow">COMING SOON</div>
-          <h2 class="eqfat-title">EQ FAT</h2>
-          <p class="eqfat-note">모델명 미정</p>
-        </div>
+    <div class="eqfat-clean-split">
+      <div class="eqfat-copy auto-in d1">
+        <div class="eyebrow">COMING SOON</div>
+        <h2 class="eqfat-title">EQ FAT</h2>
+        <p class="eqfat-note">모델명 미정</p>
+      </div>
+      <div class="eqfat-clean-visual auto-in d2">
+        <img src="assets/images/eq_fat.png" alt="EQ FAT" class="eqfat-clean-img">
       </div>
     </div>
   </section>
@@ -631,38 +631,26 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- NEW: CARE X (케어엑스) — 제품 소개 (핵심 사양 · 3대 기능) -->
+  <!-- NEW: CARE X (케어엑스) — 3컬러 라인업 (레드 · 그린 · 그레이) -->
   <section class="slide" data-section="03 · 2027 업그레이드" data-title="CARE X · 4륜 전동차"
-    data-notes="[CARE X (케어엑스)]\n어르신의 장 보기와 가까운 외출을 돕는 4륜 시니어 전동차입니다.\n- 차체 폭 575mm / 배터리 48V 20Ah / 레드·그린·블랙 3컬러\n- 3대 중점 기능: NFC 카드 간편 시동 · 앞·뒤 바퀴 충격 완화 · 대용량 수납">
-    <div class="carex-split">
-      <div class="carex-visual auto-in d1">
-        <img src="assets/images/carex_red.png" alt="CARE X 4륜 전동차 레드" class="carex-hero-img">
-        <div class="carex-colors">
-          <span class="carex-dot" style="background:#b91c1c;" title="레드"></span>
-          <span class="carex-dot" style="background:#4d5d43;" title="그린"></span>
-          <span class="carex-dot" style="background:#64748b;" title="그레이"></span>
-          <span class="carex-color-label">레드 · 그린 · 그레이</span>
-        </div>
+    data-notes="[CARE X (케어엑스) 3컬러 라인업]\n어르신의 장 보기와 가까운 외출을 돕는 4륜 시니어 전동차입니다.\n- 컬러: 레드 · 그린 · 그레이 3종\n- 다음 슬라이드에서 3PL 주문 절차 및 대리점 판매 혜택을 안내합니다.">
+    <div class="carex-lineup-wrap">
+      <div style="text-align:center;">
+        <div class="eyebrow auto-in d1">4륜 시니어 전동차</div>
+        <h2 class="carex-title auto-in d1" style="margin-top:6px;">CARE X <span class="carex-ko">케어엑스</span></h2>
       </div>
-      <div class="carex-copy auto-in d2">
-        <div class="eyebrow">4륜 시니어 전동차</div>
-        <h2 class="carex-title">CARE X <span class="carex-ko">케어엑스</span></h2>
-        <p class="carex-lead">장 보기와 가까운 외출을 더 안전하고 편안하게</p>
-        <div class="carex-specs">
-          <div class="carex-spec-item">
-            <span class="spec-k">차체 폭</span>
-            <span class="spec-v">575mm</span>
-          </div>
-          <div class="carex-spec-divider"></div>
-          <div class="carex-spec-item">
-            <span class="spec-k">배터리</span>
-            <span class="spec-v">48V 20Ah</span>
-          </div>
+      <div class="carex-lineup-grid auto-in d2">
+        <div class="carex-lineup-item">
+          <img src="assets/images/carex_red.png" alt="CARE X 레드">
+          <div class="carex-color-name"><span class="carex-dot" style="background:#b91c1c;"></span>레드</div>
         </div>
-        <div class="carex-features">
-          <div class="carex-feat"><span class="cf-num">01</span><span class="cf-txt">NFC 카드로 간편하게 시동</span></div>
-          <div class="carex-feat"><span class="cf-num">02</span><span class="cf-txt">앞·뒤 바퀴 충격 완화</span></div>
-          <div class="carex-feat"><span class="cf-num">03</span><span class="cf-txt">장보기에 편한 대용량 수납</span></div>
+        <div class="carex-lineup-item">
+          <img src="assets/images/carex_green.png" alt="CARE X 그린">
+          <div class="carex-color-name"><span class="carex-dot" style="background:#4d5d43;"></span>그린</div>
+        </div>
+        <div class="carex-lineup-item">
+          <img src="assets/images/carex_grey.png" alt="CARE X 그레이">
+          <div class="carex-color-name"><span class="carex-dot" style="background:#64748b;"></span>그레이</div>
         </div>
       </div>
     </div>
@@ -861,7 +849,7 @@ const SLIDES_HTML = `
         <h2 class="slide-title auto-in d1"><span class="accent-text">2,000만 원</span> 추가 혜택</h2>
       </div>
       <div class="partner-single-wrap auto-in d2">
-        <div class="partner-tier-hero is-solo">
+        <div class="partner-tier-hero is-solo is-warranty-style">
           <div class="partner-bonus-reveal">
             <div class="bonus-top-pill">5% 추가 예치금 지급</div>
             <div class="bonus-mega"><span id="partnerBonusNum">+0만 원</span></div>

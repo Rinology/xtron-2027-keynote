@@ -2187,14 +2187,101 @@ body.is-fullscreen.fs-cursor-hidden * {
 }
 .slide-stage .rack-visual img { height: 100%; width: auto; max-width: 100%; }
 
-/* Locked MAX 4→6 & MAX 6 Complete */
+/* Locked MAX 4→6 & MAX 6 Complete (Clean 4-cell hairline cross divider like Partnership/Xenie) */
 .slide-stage .max-stage-body { height: 460px; margin-top: 28px; }
-.slide-stage .max-existing-4.is-text-only { max-width: 1040px; gap: 44px 72px; }
-.slide-stage .max-text-name { font-size: 60px; }
+.slide-stage .max-existing-4.is-text-only {
+    max-width: 1080px;
+    margin: 0 auto;
+    gap: 0;
+    align-content: center;
+}
+.slide-stage .max-existing-4.is-text-only .max-text-item {
+    padding: 54px 48px;
+}
+.slide-stage .max-existing-4.is-text-only .max-text-item:nth-child(2n) {
+    border-left: 1px solid var(--divider);
+}
+.slide-stage .max-existing-4.is-text-only .max-text-item:nth-child(n+3) {
+    border-top: 1px solid var(--divider);
+}
+.slide-stage .max-text-name { font-size: 56px; }
 .slide-stage .max-new-pair { gap: 96px; }
 .slide-stage .max-new-pair img { height: 340px; max-width: 520px; }
 .slide-stage .max-complete-grid { margin-top: 44px; }
 .slide-stage .max-group-bikes .open-bike img { height: 225px; }
+
+/* Locked EQ FAT Clean Cutout Split (Matched to XTRON PRO scale) */
+.slide-stage .eqfat-clean-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 64px;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    height: 100%;
+}
+.slide-stage .eqfat-clean-split .eqfat-title {
+    color: var(--text-primary);
+    text-shadow: none;
+    font-size: 88px;
+}
+.slide-stage .eqfat-clean-split .eqfat-note {
+    color: var(--text-muted);
+    font-size: 24px;
+}
+.slide-stage .eqfat-clean-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.slide-stage .eqfat-clean-img {
+    height: 520px;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+    filter: var(--hero-drop);
+}
+
+/* Locked CARE X 3-Color Lineup */
+.slide-stage .carex-lineup-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 44px;
+    width: 100%;
+    height: 100%;
+}
+.slide-stage .carex-lineup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 48px;
+    width: 100%;
+    max-width: 1320px;
+}
+.slide-stage .carex-lineup-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.slide-stage .carex-lineup-item img {
+    height: 440px;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+    filter: var(--hero-drop);
+}
+.slide-stage .carex-color-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
 
 /* Locked S27 PRO S (SORA -> CUES) */
 .slide-stage .cues-stage { height: 430px; margin-top: 32px; }
@@ -2217,10 +2304,22 @@ body.is-fullscreen.fs-cursor-hidden * {
 .slide-stage .cf-card { min-height: 200px; padding: 36px 24px; }
 .slide-stage .carex-pl-grid { max-width: 1120px; gap: 40px; margin-top: 36px; }
 
-/* Locked Xenie Dual Demo & Partnership Single Card */
-.slide-stage .partner-single-wrap { max-width: 760px; margin: 48px auto 0; }
-.slide-stage .partner-tier-hero.is-solo { min-height: 310px; padding: 48px 56px; }
-.slide-stage .bonus-mega { font-size: 112px; }
+/* Locked Xenie Dual Demo & Partnership Single Card (Borderless Warranty-Style Number) */
+.slide-stage .partner-single-wrap { max-width: 960px; margin: 40px auto 0; }
+.slide-stage .partner-tier-hero.is-solo.is-warranty-style {
+    min-height: 280px;
+    padding: 36px 24px;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0;
+    overflow: visible;
+}
+.slide-stage .partner-tier-hero.is-solo.is-warranty-style .bonus-top-pill {
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+.slide-stage .bonus-mega { font-size: 148px; }
 
 /* Keep generic titles & subtitles consistent on 1600×900 stage */
 .slide-stage .hero-title { font-size: clamp(44px, 76px, 112px); }
