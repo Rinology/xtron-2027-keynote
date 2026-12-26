@@ -463,9 +463,8 @@ const SLIDES_HTML = `
           <img src="assets/images/integrated_rear_rack.png" alt="투어맥스 일체형 리어랙" onerror="this.style.display='none'">
           <div class="rack-callout" aria-hidden="true">
             <span class="rack-hotspot"></span>
-            <svg class="rack-callout-line" viewBox="0 0 220 140" preserveAspectRatio="none">
-              <line x1="196" y1="154" x2="178" y2="54" stroke="var(--accent)" stroke-width="2" stroke-opacity="0.82"/>
-              <circle cx="196" cy="154" r="4" fill="var(--accent)"/>
+            <svg class="rack-callout-line" viewBox="0 0 960 676">
+              <line x1="210" y1="328" x2="180" y2="206" stroke="var(--accent)" stroke-width="2.5" stroke-opacity="0.88" stroke-linecap="round"/>
             </svg>
             <div class="rack-lens"></div>
           </div>

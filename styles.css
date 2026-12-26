@@ -2211,8 +2211,8 @@ body.is-fullscreen.fs-cursor-hidden * {
 }
 .slide-stage .rack-hotspot {
     position: absolute;
-    left: 20.5%;
-    top: 47.8%;
+    left: 22.8%;
+    top: 53.5%;
     width: 68px;
     height: 68px;
     transform: translate(-50%, -50%);
@@ -2227,11 +2227,11 @@ body.is-fullscreen.fs-cursor-hidden * {
 }
 .slide-stage .rack-callout-line {
     position: absolute;
-    left: -2%;
-    top: 16%;
-    width: 26%;
-    height: 36%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     overflow: visible;
+    pointer-events: none;
 }
 .slide-stage .rack-lens {
     position: absolute;
