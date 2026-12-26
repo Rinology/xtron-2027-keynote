@@ -797,16 +797,16 @@ html, body {
 }
 .slide[data-step="1"] .lcd-compact-list li.usb-slow-item { opacity: 1; transform: translateY(0); }
 
-/* ---------- S11: Electronic Shift Lever (Seamless Edge-Flush Left Handlebar) ---------- */
+/* ---------- S11: Electronic Shift Lever (Tight Hero Pod + Balanced Editorial Copy) ---------- */
 .lever-wrap {
     position: static;
     width: 100%; height: 100%;
     display: flex; align-items: center; justify-content: flex-end;
-    padding-right: 1vw;
+    padding-right: 4vw;
 }
 .lever-visual {
-    position: absolute; left: 0; top: 54%; transform: translateY(-50%);
-    width: min(60vw, 1180px);
+    position: absolute; left: 0; top: 52%; transform: translateY(-50%);
+    width: min(56vw, 1080px);
     pointer-events: none; z-index: 1;
     opacity: 0;
     transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
@@ -821,12 +821,43 @@ html, body {
 }
 .lever-copy {
     position: relative; z-index: 2;
-    width: min(39vw, 600px);
+    width: min(37vw, 560px);
     text-align: left;
 }
+.lever-title {
+    font-size: clamp(32px, 3.1vw, 54px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+}
+.lever-divider {
+    width: 56px; height: 3px; border-radius: 999px;
+    background: var(--accent); opacity: 0.72;
+    margin: 2.8vh 0;
+}
+.lever-feature-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 2.6vh;
+}
+.lever-feature-list li {
+    display: flex; flex-direction: column; gap: 6px;
+}
+.lever-feature-list li strong {
+    font-size: clamp(20px, 1.65vw, 27px);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+}
+.lever-feature-list li span {
+    font-size: clamp(15px, 1.2vw, 20px);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
 @media (min-aspect-ratio: 2/1) {
-    .lever-visual { width: 54vw; }
-    .lever-copy { width: 38vw; padding-right: 2vw; }
+    .lever-visual { width: 50vw; }
+    .lever-copy { width: 38vw; padding-right: 3vw; }
 }
 
 /* ---------- S10: X AUTO Drivetrain (Carbon Belt | Dedicated Chain) ---------- */

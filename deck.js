@@ -303,10 +303,11 @@ const SLIDES_HTML = `
         <img src="assets/images/xauto_shift_lever.png" alt="X AUTO 전자 변속 레버">
       </div>
       <div class="lever-copy">
-        <h2 class="slide-title auto-in d1">엄지 하나로 조작하는<br><span class="accent-text">전자 변속 레버</span></h2>
-        <ul class="lcd-compact-list auto-in d2" style="margin-top:3.2vh;">
-          <li>AUTO / MANUAL 모드 전환<span class="sub">주행 중 원하는 모드로 즉시 전환</span></li>
-          <li>+ / − 직관적인 수동 변속<span class="sub">가볍게 눌러 원하는 단수로 빠르게 변속</span></li>
+        <h2 class="lever-title auto-in d1">엄지 하나로 조작하는<br><span class="accent-text">전자 변속 레버</span></h2>
+        <div class="lever-divider auto-in d2"></div>
+        <ul class="lever-feature-list auto-in d2">
+          <li><strong>AUTO / MANUAL 모드 전환</strong><span>주행 중 원하는 모드로 즉시 전환</span></li>
+          <li><strong>+ / − 직관적인 수동 변속</strong><span>가볍게 눌러 원하는 단수로 빠르게 변속</span></li>
         </ul>
       </div>
     </div>
