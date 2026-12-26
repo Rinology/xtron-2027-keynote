@@ -2351,8 +2351,9 @@ body.is-fullscreen.fs-cursor-hidden * {
 }
 .slide-stage .eqfat-clean-visual.is-studio {
     position: relative;
-    width: 820px;
-    height: 540px;
+    width: 980px;
+    height: 620px;
+    margin-left: -140px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2361,11 +2362,15 @@ body.is-fullscreen.fs-cursor-hidden * {
 .slide-stage .eqfat-studio-card {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: 86% 62%;
+    object-fit: contain;
+    object-position: center center;
     display: block;
-    -webkit-mask-image: radial-gradient(ellipse 76% 74% at 62% 54%, #000 42%, rgba(0, 0, 0, 0.72) 66%, transparent 98%);
-    mask-image: radial-gradient(ellipse 76% 74% at 62% 54%, #000 42%, rgba(0, 0, 0, 0.72) 66%, transparent 98%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 36%, #000 88%, transparent 100%),
+                        linear-gradient(180deg, transparent 0%, #000 12%, #000 90%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 36%, #000 88%, transparent 100%),
+                linear-gradient(180deg, transparent 0%, #000 12%, #000 90%, transparent 100%);
+    mask-composite: intersect;
 }
 
 /* Locked CARE X 3-Color Lineup */
