@@ -824,30 +824,31 @@ html, body {
 }
 .slide[data-step="1"] .lcd-compact-list li.usb-slow-item { opacity: 1; transform: translateY(0); }
 
-/* ---------- S11: Electronic Shift Lever (Tight Hero Pod + Balanced Editorial Copy) ---------- */
+/* ---------- S11: Electronic Shift Lever (Centered Pod + Balanced Editorial Copy) ---------- */
 .lever-wrap {
     position: relative;
     width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: flex-start;
-    gap: clamp(2.8vw, 4.5vw, 72px);
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(4vw, 6vw, 96px);
 }
 .lever-visual {
     position: relative;
     flex: 0 0 auto;
-    margin-left: -6.5vw;
-    width: min(46vw, 820px);
-    max-height: 60vh;
+    margin-left: 0;
+    width: clamp(240px, 24vw, 380px);
+    max-height: 48vh;
+    display: flex; align-items: center; justify-content: center;
     pointer-events: none; z-index: 1;
     opacity: 0;
-    transform: translateX(-18px);
+    transform: translateY(12px) scale(0.96);
     transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
 }
 .slide.active .lever-visual {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0) scale(1);
 }
 .lever-visual img {
-    width: 100%; height: auto; max-height: 60vh; display: block; object-fit: contain;
+    width: 100%; height: auto; max-height: 48vh; display: block; object-fit: contain;
     filter: var(--hero-drop);
 }
 .lever-copy {
