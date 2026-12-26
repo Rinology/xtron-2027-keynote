@@ -15,7 +15,7 @@ const SLIDES_HTML = `
 
   <!-- S0: Pre-Show 10-Minute Countdown Placeholder (Test Stage) -->
   <section class="slide" data-section="00 · 오프닝 대기" data-title="카운트다운 (10분 대기 · 테스트)"
-    data-notes="[사전 대기 · 테스트 자리]\n정각 인트로 영상 재생 전 10분 카운트다운이 들어갈 자리입니다.\n클릭 또는 화살표(→)로 넘기면 네온 인트로 영상 슬라이드로 이동합니다.">
+    data-notes="[사전 대기 · 테스트 자리]\n정각 인트로 영상 재생 전 10분 카운트다운이 들어갈 자리입니다.\n클릭 / 다음 버튼 / 스페이스바 / → 키를 누르면 2번 슬라이드 네온 인트로 영상과 음원이 즉시 자동 재생됩니다.">
     <div style="text-align:center;">
       <div class="hero-title auto-in d1" style="font-size:clamp(56px,8vw,136px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
       <div class="slide-sub auto-in d2" style="margin-top:1.8vh;letter-spacing:-0.01em;">10분 카운트다운</div>
@@ -418,26 +418,7 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S14: Video 3 -->
-  <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="[영상 ③] 2027 업그레이드 라인업 영상"
-    data-notes="[영상 ③] MAX 시리즈 및 자토바이 업그레이드 소개 영상 (20~30초).">
-    <div class="video-stage" data-video-src="assets/videos/section3_lineup.mp4">
-      <video playsinline preload="metadata"></video>
-      <div class="video-fallback">
-        <div class="play-badge">▶</div>
-        <div class="eyebrow" style="margin:0;color:#38bdf8;">SECTION 03 · VIDEO ③ (20~30초)</div>
-        <h2>2027 업그레이드 라인업 영상</h2>
-        <p>MAX 시리즈와 자토바이의 업그레이드를 소개하는 영상 슬롯입니다.</p>
-        <div class="video-path-chip">assets/videos/section3_lineup.mp4</div>
-      </div>
-      <div class="video-controls-bar">
-        <button type="button" class="js-play-toggle">▶ 재생 / 일시정지</button>
-        <button type="button" class="js-restart" style="background:rgba(255,255,255,0.16);color:#fff;">↺ 처음부터</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cushion: UPGRADE (After Video 3, Before EXA FORM A5) -->
+  <!-- Cushion: UPGRADE (Before EXA FORM A5) -->
   <section class="slide" data-section="03 · 2027 업그레이드" data-title="전환: UPGRADE"
     data-notes="2027 업그레이드 영상 재생 후, 상세 업그레이드 항목 소개 전 쿠션 슬라이드입니다.">
     <div style="text-align:center;">
@@ -2041,6 +2022,7 @@ const SLIDES_HTML = `
 
   let prevSlideIdx = -1;
   function renderState() {
+    const isInitialLoad = (prevSlideIdx === -1);
     const slideChanged = (prevSlideIdx !== currentIdx);
     prevSlideIdx = currentIdx;
 
@@ -2087,7 +2069,9 @@ const SLIDES_HTML = `
 
     if (slideChanged) {
       pauseAllVideos();
-      if (!active.querySelector('#neonIntroFrame')) {
+      if (active.querySelector('#neonIntroFrame')) {
+        if (!isInitialLoad) playNeonIntro(true);
+      } else {
         stopNeonIntro();
       }
       const vStage = active.querySelector('.video-stage.has-video');
