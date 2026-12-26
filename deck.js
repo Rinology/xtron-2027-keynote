@@ -601,7 +601,7 @@ const SLIDES_HTML = `
     <p class="cues-footnote">소라 9단 재고 소진 시 순차 전환</p>
   </section>
 
-  <!-- NEW: EQ FAT — COMING SOON (Clean Transparent Cutout, Matched to XTRON PRO Scale) -->
+  <!-- NEW: EQ FAT — COMING SOON (Moody Studio Shot, Scaled to Match XTRON PRO + Seamless Radial Feather) -->
   <section class="slide" data-section="03 · 2027 업그레이드" data-title="EQ FAT · COMING SOON"
     data-notes="[EQ FAT 티저]\n사양은 확정되었으며 모델명만 미정인 신규 2륜 라인업입니다.\n모델명 확정 시 타이틀을 업데이트하세요.">
     <div class="eqfat-clean-split">
@@ -610,8 +610,8 @@ const SLIDES_HTML = `
         <h2 class="eqfat-title">EQ FAT</h2>
         <p class="eqfat-note">모델명 미정</p>
       </div>
-      <div class="eqfat-clean-visual auto-in d2">
-        <img src="assets/images/eq_fat.png" alt="EQ FAT" class="eqfat-clean-img">
+      <div class="eqfat-clean-visual is-studio auto-in d2">
+        <img src="assets/images/eq_fat_studio.jpg" alt="EQ FAT" class="eqfat-studio-card">
       </div>
     </div>
   </section>
