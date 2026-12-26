@@ -615,6 +615,99 @@ const SLIDES_HTML = `
     <p class="cues-footnote">소라 9단 재고 소진 시 순차 전환</p>
   </section>
 
+  <!-- Cushion: NEW CATEGORY (두 바퀴를 넘어, 더 넓은 시장으로) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="전환: NEW CATEGORY"
+    data-notes="[전환 쿠션] 기존 전기자전거 업그레이드에서 'EQ FAT(예고)'과 'CARE X(4륜 시니어 전동차)'로 시장 확장 이야기를 자연스럽게 연결합니다.">
+    <div style="text-align:center;">
+      <div class="eyebrow cinema-in" style="margin-bottom:1.2vh;">NEXT CATEGORY</div>
+      <h2 class="hero-title cinema-in" style="font-size:clamp(42px,5.6vw,98px);">두 바퀴를 넘어,<br><span class="accent-text">더 넓은 시장으로</span></h2>
+    </div>
+  </section>
+
+  <!-- NEW: EQ FAT (가칭) — COMING SOON 1-Page Teaser -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="EQ FAT (가칭) · COMING SOON"
+    data-notes="[EQ FAT (가칭) 티저]\n추후 공개될 신규 팻타이어 전기자전거 예고 페이지입니다.\n모델명과 세부 스펙은 추후 확정 시 업데이트됩니다.">
+    <div class="eqfat-teaser auto-in d1">
+      <div class="eqfat-glow-orb" aria-hidden="true"></div>
+      <div class="coming-pill">COMING SOON</div>
+      <h2 class="eqfat-title">EQ FAT <span class="eqfat-tbd">(가칭)</span></h2>
+      <div class="eqfat-divider"></div>
+      <p class="eqfat-sub">새로운 팻타이어 라인업, 곧 공개됩니다</p>
+      <p class="eqfat-note">모델명 · 세부 사양 미정</p>
+    </div>
+  </section>
+
+  <!-- NEW: CARE X (케어엑스) — 4륜 시니어 전동차 핵심 소개 -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="CARE X · 4륜 전동차 소개"
+    data-notes="[CARE X (케어엑스) 소개]\n어르신의 가까운 외출·장보기를 돕는 4륜 전동차입니다.\n핵심 스펙(폭 575mm · 48V 20Ah)과 3대 기능(NFC 카드 시동 · 충격 완화 · 대용량 수납)만 간결하게 짚어줍니다.">
+    <div class="carex-split">
+      <div class="carex-visual auto-in d1">
+        <img src="assets/images/carex_red.png" alt="CARE X 4륜 전동차 레드" class="carex-hero-img">
+        <div class="carex-colors">
+          <span class="carex-dot" style="background:#b91c1c;" title="레드"></span>
+          <span class="carex-dot" style="background:#4d5d43;" title="그린"></span>
+          <span class="carex-dot" style="background:#334155;" title="블랙"></span>
+          <span class="carex-color-label">3 COLORS · 레드 / 그린 / 블랙</span>
+        </div>
+      </div>
+      <div class="carex-copy auto-in d2">
+        <div class="eyebrow">4륜 시니어 전동차</div>
+        <h2 class="carex-title">CARE X <span class="carex-ko">케어엑스</span></h2>
+        <p class="carex-lead">장 보기와 가까운 외출을<br>더 안전하고 편안하게</p>
+        <div class="carex-specs">
+          <div class="carex-spec-item">
+            <span class="spec-k">차체 폭</span>
+            <span class="spec-v">575mm</span>
+          </div>
+          <div class="carex-spec-divider"></div>
+          <div class="carex-spec-item">
+            <span class="spec-k">배터리</span>
+            <span class="spec-v">48V 20Ah</span>
+          </div>
+        </div>
+        <div class="carex-features">
+          <div class="carex-feat"><span class="cf-num">01</span><span class="cf-txt">NFC 카드로 간편하게 시동</span></div>
+          <div class="carex-feat"><span class="cf-num">02</span><span class="cf-txt">앞·뒤 바퀴 충격 완화</span></div>
+          <div class="carex-feat"><span class="cf-num">03</span><span class="cf-txt">장보기에 편한 대용량 수납</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: CARE X · 3PL 무재고 직배송 판매 모델 -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="CARE X · 3PL 직배송 판매 안내"
+    data-notes="[CARE X 3PL 판매 방식]\n매장 전시 재고를 미리 매입하지 않아도 온라인·매장에서 주문 접수 후 본사 3PL 직배송으로 판매할 수 있습니다.\n- 대리점 직접 판매: 대당 570,000원 (판매가 189만원 / 공급가 132만원, 직배송비·수수료 차감 전)\n- 본사 고객 연계(ONE CARE): 대당 410,000원 지급 (상담·조립·안전 교육·A/S 접수)">
+    <div style="text-align:center;">
+      <div class="eyebrow auto-in d1">3PL 직배송 운영</div>
+      <h2 class="slide-title auto-in d1">전시 재고 없이도 판매하는 <span class="accent-text">CARE X</span></h2>
+    </div>
+    <div class="carex-pl-grid auto-in d2">
+      <div class="carex-pl-card is-primary">
+        <div class="pl-badge">대리점 직접 판매 · 3PL</div>
+        <div class="pl-price">570,000<span>원 / 대</span></div>
+        <div class="pl-meta">판매가 1,890,000원 · 공급가 1,320,000원</div>
+        <p class="pl-desc">직접 유치한 고객 주문 시<br>본사 재고로 3PL 직배송</p>
+        <div class="pl-note">직배송비 · 판매 수수료 차감 전</div>
+      </div>
+      <div class="carex-pl-card is-secondary">
+        <div class="pl-badge">본사 고객 연계 · ONE CARE</div>
+        <div class="pl-price">410,000<span>원 / 대</span></div>
+        <div class="pl-meta">원케어 지급액 (판매가 1,890,000원 기준)</div>
+        <p class="pl-desc">본사가 지역 대리점에 고객 연결<br>상담 · 조립 · 교육 · A/S 접수</p>
+        <div class="pl-note">브랜드스토어 수수료 8% 기준</div>
+      </div>
+    </div>
+    <div class="carex-flow auto-in d3">
+      <div class="cf-step"><span class="cf-step-n">01</span>주문 접수</div>
+      <span class="cf-arrow">→</span>
+      <div class="cf-step"><span class="cf-step-n">02</span>도매몰 주문</div>
+      <span class="cf-arrow">→</span>
+      <div class="cf-step"><span class="cf-step-n">03</span>배송정보 입력·결제</div>
+      <span class="cf-arrow">→</span>
+      <div class="cf-step is-final"><span class="cf-step-n">04</span>본사 검수 · 직배송</div>
+    </div>
+  </section>
+
   <!-- S18: Bridge to Section 4 (Slow Background → Text) -->
   <section class="slide" data-section="04 · 제니 & 파트너십" data-title="전환: 판매 이후, AS는 어떨까요?"
     data-notes="배경 등장 후 느린 템포로 텍스트가 페이드인됩니다.">
@@ -710,6 +803,7 @@ const SLIDES_HTML = `
       <div class="phone-step-dots auto-in d2" id="phoneDots" style="margin-top:2.2vh;">
         <span class="phone-dot on"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span>
       </div>
+      <div class="coming-pill subtle auto-in d3" style="margin-top:1.8vh;">COMING SOON</div>
     </div>
   </section>
 
