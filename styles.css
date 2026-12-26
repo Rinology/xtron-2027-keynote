@@ -721,7 +721,10 @@ html, body {
 .studio-fullbleed .studio-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.94; }
 .studio-fullbleed .studio-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 6vh 6.5vw; color: #f8fafc; }
 .studio-overlay.left-grad { background: linear-gradient(90deg, rgba(4, 7, 14, 0.92) 0%, rgba(4, 7, 14, 0.48) 46%, rgba(4, 7, 14, 0.05) 100%); }
-.studio-overlay.right-grad { align-items: flex-end; text-align: right; background: linear-gradient(270deg, rgba(4, 7, 14, 0.94) 0%, rgba(4, 7, 14, 0.45) 44%, rgba(4, 7, 14, 0.04) 100%); }
+.studio-overlay.right-grad { align-items: flex-end; text-align: right; padding-right: clamp(6.5vw, 11vw, 15vw); background: linear-gradient(270deg, rgba(4, 7, 14, 0.94) 0%, rgba(4, 7, 14, 0.45) 44%, rgba(4, 7, 14, 0.04) 100%); }
+@media (min-aspect-ratio: 2/1) {
+    .studio-overlay.right-grad { padding-right: clamp(11vw, 15vw, 19vw); }
+}
 
 /* S5 Tighter Gap (Unified with LCD Reference) */
 .split-tight {
@@ -1045,7 +1048,7 @@ html, body {
     position: static;
     display: flex; flex-direction: column; justify-content: center; gap: 2.2vh; height: 100%;
 }
-.rack-header { position: relative; z-index: 2; text-align: left; max-width: 48vw; margin-left: clamp(0px, calc(100vw - 1480px), 16vw); }
+.rack-header { position: relative; z-index: 2; text-align: left; max-width: 48vw; margin-left: clamp(2vw, calc((100vw - 1020px) * 0.42), 20vw); }
 .rack-header-title {
     font-size: clamp(30px, 3.5vw, 60px); font-weight: 900; line-height: 1.12;
     letter-spacing: -0.03em; white-space: nowrap;
@@ -1066,7 +1069,7 @@ html, body {
     position: relative; z-index: 2;
     display: flex; flex-direction: column; align-items: flex-start; gap: 1.2vh;
     padding-top: 1vh;
-    margin-left: clamp(0px, calc(100vw - 1480px), 16vw);
+    margin-left: clamp(2vw, calc((100vw - 1020px) * 0.42), 20vw);
 }
 .rack-before-line {
     font-size: clamp(16px, 1.4vw, 24px); font-weight: 600; color: var(--text-muted);
@@ -1088,7 +1091,7 @@ html, body {
 }
 .rack-visual {
     position: absolute; right: 0; bottom: 0; z-index: 1;
-    width: min(54vw, 980px); height: 62vh;
+    width: min(58vw, 1120px); height: 68vh;
     display: flex; align-items: flex-end; justify-content: flex-end;
     pointer-events: none;
     filter: var(--hero-drop);
@@ -1101,7 +1104,7 @@ html, body {
     mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 14%, #000 28%, #000 100%);
 }
 @media (min-aspect-ratio: 2/1) {
-    .rack-visual { width: 50vw; height: 68vh; }
+    .rack-visual { width: 54vw; height: 72vh; }
 }
 
 /* ---------- S16: MAX 6 Complete Shot (A5 4 | Tour Integrated Rack 2) ---------- */
@@ -1326,14 +1329,17 @@ html, body {
     position: absolute; top: 0; left: 0; width: 100vw; height: 100%;
     object-fit: cover; object-position: center;
     opacity: 0;
-    transform: translateX(-22vw) scale(1.02);
+    transform: translateX(-14vw) scale(1.02);
     transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
     -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 82%);
     mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 82%);
 }
 .slide.active .bg-shift-left {
     opacity: 1;
-    transform: translateX(-20vw) scale(1.06);
+    transform: translateX(-12vw) scale(1.06);
+}
+@media (min-aspect-ratio: 2/1) {
+    .slide.active .bg-shift-left { transform: translateX(-9vw) scale(1.06); }
 }
 .bg-shift-right {
     position: absolute; top: 0; right: 0; width: 100vw; height: 100%;
