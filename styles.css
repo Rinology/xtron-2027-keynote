@@ -1661,68 +1661,71 @@ body.is-tuning .progress-track,
 .overview-item .ov-num { font-size: 12px; font-weight: 800; color: #38bdf8; margin-bottom: 5px; }
 .overview-item .ov-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
 
-/* ---------- Opening Slide Subtle Ambient Geometric Shapes (Low-Load CSS Only) ---------- */
+/* ---------- Opening Slide Antigravity Snowfall + Soft Blue Snowdrift (Low-Load CSS Only) ---------- */
 .opening-geo-layer {
     position: fixed;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
-    z-index: 1;
-}
-.opening-geo-layer .geo-shape {
-    position: absolute;
+    z-index: 18;
     opacity: 0;
-    animation-timing-function: ease-in-out;
+    transition: opacity 0.5s ease;
+    display: none;
+}
+.opening-geo-layer.active {
+    display: block;
+    opacity: 1;
+}
+.opening-geo-layer .snow-dot {
+    position: absolute;
+    top: -18px;
+    border-radius: 50%;
+    background: rgba(125, 211, 252, 0.9);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+    animation-name: snowFall;
+    animation-timing-function: linear;
     animation-iteration-count: infinite;
     animation-play-state: paused;
     will-change: transform, opacity;
 }
-.slide.active .opening-geo-layer .geo-shape {
+.opening-geo-layer.active .snow-dot {
     animation-play-state: running;
 }
-.geo-ring {
-    border-radius: 50%;
-    border: 1.5px solid rgba(56, 189, 248, 0.65);
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.14);
+.opening-snow-drift {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(34px + var(--snow-progress, 0) * 86px);
+    opacity: calc(0.72 + var(--snow-progress, 0) * 0.28);
+    pointer-events: none;
+    transition: height 0.9s ease-out, opacity 0.9s ease-out;
 }
-.geo-diamond {
-    border: 1.5px solid rgba(148, 163, 184, 0.58);
-    border-radius: 8px;
-}
-.geo-line {
-    height: 1.5px;
-    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.68), transparent);
-}
-.geo-hex {
-    background: rgba(56, 189, 248, 0.12);
-    border: 1.5px solid rgba(56, 189, 248, 0.55);
-    clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
-}
-.geo-1 { width: 150px; height: 150px; left: 9%; top: 16%; animation: geoDriftA 18s -4s infinite; }
-.geo-2 { width: 78px; height: 78px; right: 12%; top: 20%; animation: geoDriftB 16s -8s infinite; }
-.geo-3 { width: 196px; height: 196px; right: 7%; bottom: 14%; animation: geoDriftA 22s -11s infinite; }
-.geo-4 { width: 68px; height: 68px; left: 16%; bottom: 20%; animation: geoDriftB 15s -3s infinite; }
-.geo-5 { width: 240px; left: 20%; top: 34%; animation: geoFadeLine 13s -5s infinite; transform: rotate(-18deg); }
-.geo-6 { width: 200px; right: 18%; bottom: 32%; animation: geoFadeLine 15s -9s infinite; transform: rotate(22deg); }
-.geo-7 { width: 96px; height: 96px; left: 47%; top: 10%; animation: geoDriftB 19s -6s infinite; }
-@keyframes geoDriftA {
-    0%, 100% { opacity: 0; transform: translateY(14px) rotate(0deg) scale(0.92); }
-    40%      { opacity: 0.42; transform: translateY(-10px) rotate(24deg) scale(1.04); }
-    72%      { opacity: 0.18; transform: translateY(-18px) rotate(36deg) scale(1.0); }
-}
-@keyframes geoDriftB {
-    0%, 100% { opacity: 0; transform: translateY(-10px) rotate(45deg) scale(0.9); }
-    38%      { opacity: 0.44; transform: translateY(8px) rotate(68deg) scale(1.05); }
-    70%      { opacity: 0.2; transform: translateY(16px) rotate(82deg) scale(0.98); }
-}
-@keyframes geoFadeLine {
-    0%, 100% { opacity: 0; }
-    45%      { opacity: 0.42; }
+@keyframes snowFall {
+    0%   { transform: translate3d(0, -10px, 0); opacity: 0; }
+    10%  { opacity: var(--sn-a, 0.55); }
+    50%  { transform: translate3d(var(--sn-drift, 14px), 52vh, 0); opacity: var(--sn-a, 0.55); }
+    90%  { opacity: calc(var(--sn-a, 0.55) * 0.75); }
+    100% { transform: translate3d(calc(var(--sn-drift, 14px) * -0.4), 104vh, 0); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .opening-geo-layer .geo-shape { animation: none !important; opacity: 0.08; }
+    .opening-geo-layer .snow-dot { animation: none !important; opacity: 0.25; top: 30%; }
 }
-/* Opening 00:00 -> Start Cue Message -> Smooth Handoff to Intro */
+/* Opening 00:00 -> Silent Warp Backdrop + Start Cue Message -> Smooth Handoff to Intro */
+.opening-warp-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 64;
+    opacity: 0;
+    transition: opacity 1.1s ease;
+}
+.opening-warp-canvas.show {
+    opacity: 1;
+}
 .opening-countdown-wrap {
     transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1739,24 +1742,48 @@ body.is-tuning .progress-track,
     justify-content: center;
     text-align: center;
     padding: 0 6vw;
-    font-size: clamp(32px, 4.2vw, 66px);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.35;
-    color: var(--text-primary);
     pointer-events: none;
-    z-index: 3;
+    z-index: 65;
     opacity: 0;
-    transform: translateY(14px) scale(0.97);
-    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.45s ease;
 }
 .opening-start-cue.show {
     opacity: 1;
+}
+.opening-start-cue-inner {
+    position: relative;
+    width: min(88vw, 1400px);
+    height: 160px;
+    text-align: center;
+}
+.opening-cue-line {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: clamp(40px, 5.4vw, 88px);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+    line-height: 1.25;
+    color: #f8fafc;
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.opening-cue-line.is-accent {
+    color: var(--accent);
+    text-shadow: 0 0 42px rgba(56, 189, 248, 0.45);
+}
+.opening-cue-line.show {
+    opacity: 1;
     transform: translateY(0) scale(1);
 }
-.opening-start-cue.fade-out {
+.opening-cue-line.fade-out {
     opacity: 0;
-    transform: translateY(-8px) scale(1.01);
+    transform: translateY(-14px) scale(1.03);
 }
 
 /* ---------- Pure Keynote Fullscreen Mode (Zero Clutter Unless Mouse Near Bottom) ---------- */

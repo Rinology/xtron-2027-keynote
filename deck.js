@@ -16,20 +16,24 @@ const SLIDES_HTML = `
   <!-- S0: Pre-Show Countdown (1~30m Configurable via E Tuning -> Auto-launches Intro at 00:00) -->
   <section class="slide" data-section="00 · 오프닝 대기" data-title="카운트다운 (오프닝 대기)"
     data-notes="[사전 대기 · 카운트다운]\nE 키 튜닝 패널에서 1분~30분까지 설정할 수 있습니다.\n스페이스바 / 클릭 / → / 시작 버튼을 누르면 초 단위로 실시간 감소하며, 00:00이 되면 자동으로 네온 인트로가 재생됩니다. (R 키: 초기화)">
-    <div class="opening-geo-layer" aria-hidden="true">
-      <span class="geo-shape geo-ring geo-1"></span>
-      <span class="geo-shape geo-diamond geo-2"></span>
-      <span class="geo-shape geo-ring geo-3"></span>
-      <span class="geo-shape geo-hex geo-4"></span>
-      <span class="geo-shape geo-line geo-5"></span>
-      <span class="geo-shape geo-line geo-6"></span>
-      <span class="geo-shape geo-diamond geo-7"></span>
+    <div class="opening-geo-layer" id="openingSnowLayer" aria-hidden="true">
+      <svg class="opening-snow-drift" viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,28 C120,10 240,42 360,24 C480,8 600,36 720,22 C840,8 960,40 1080,20 C1200,4 1320,34 1440,18 L1440,56 L0,56 Z" fill="rgba(125,211,252,0.16)" stroke="rgba(125,211,252,0.34)" stroke-width="1.5"/>
+        <path d="M0,38 C160,24 320,46 480,32 C640,18 800,44 960,30 C1120,16 1280,42 1440,28 L1440,56 L0,56 Z" fill="rgba(56,189,248,0.12)"/>
+      </svg>
     </div>
     <div class="opening-countdown-wrap" id="openingCountdownWrap" style="text-align:center;position:relative;z-index:2;">
       <div class="hero-title auto-in d1" id="openingCountdownNum" style="font-size:clamp(64px,11vmin,168px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
       <div class="slide-sub auto-in d2" style="margin-top:2vh;letter-spacing:-0.01em;">잠시후 27년 엑스트론 컨퍼런스가 시작됩니다</div>
     </div>
-    <div class="opening-start-cue" id="openingStartCue">지금부터 <span class="accent-text">2027 엑스트론 컨퍼런스</span>를<br>시작합니다</div>
+    <canvas class="opening-warp-canvas" id="openingWarpCanvas" aria-hidden="true"></canvas>
+    <div class="opening-start-cue" id="openingStartCue">
+      <div class="opening-start-cue-inner">
+        <span class="opening-cue-line" id="cueLine1">지금부터</span>
+        <span class="opening-cue-line is-accent" id="cueLine2">2027 엑스트론 컨퍼런스를</span>
+        <span class="opening-cue-line" id="cueLine3">시작합니다</span>
+      </div>
+    </div>
     <div class="replay-bar">
       <button type="button" class="replay-pill" id="btnCountdownStart">시작</button>
       <button type="button" class="replay-pill" id="btnCountdownReset">초기화</button>
@@ -1058,7 +1062,7 @@ const SLIDES_HTML = `
     stage.className = 'slide-stage';
     const children = Array.from(slide.children);
     children.forEach((ch) => {
-      if (ch.classList.contains('slide-fx-canvas') || ch.classList.contains('smoke-layer') || ch.classList.contains('replay-bar') || ch.classList.contains('opening-geo-layer') || ch.classList.contains('opening-start-cue')) {
+      if (ch.classList.contains('slide-fx-canvas') || ch.classList.contains('smoke-layer') || ch.classList.contains('replay-bar') || ch.classList.contains('opening-geo-layer') || ch.classList.contains('opening-start-cue') || ch.classList.contains('opening-warp-canvas')) {
         return;
       }
       stage.appendChild(ch);
@@ -1161,10 +1165,211 @@ const SLIDES_HTML = `
   const countdownEl = document.getElementById('openingCountdownNum');
   const countdownStartBtn = document.getElementById('btnCountdownStart');
   const countdownResetBtn = document.getElementById('btnCountdownReset');
+  // Populate Antigravity-style subtle falling blue snow dots on Slide 1 (mounted on body for guaranteed visibility)
+  const snowLayer = document.getElementById('openingSnowLayer');
+  if (snowLayer) {
+    document.body.appendChild(snowLayer);
+    for (let i = 0; i < 30; i++) {
+      const r1 = (Math.sin(i * 12.9898 + 1.1) * 43758.5453) % 1;
+      const r2 = (Math.sin(i * 78.233 + 2.3) * 43758.5453) % 1;
+      const r3 = (Math.sin(i * 39.425 + 3.7) * 43758.5453) % 1;
+      const f1 = r1 < 0 ? r1 + 1 : r1;
+      const f2 = r2 < 0 ? r2 + 1 : r2;
+      const f3 = r3 < 0 ? r3 + 1 : r3;
+      const dot = document.createElement('span');
+      dot.className = 'snow-dot';
+      const sz = 5 + Math.round(f1 * 6);
+      dot.style.width = `${sz}px`;
+      dot.style.height = `${sz}px`;
+      dot.style.left = `${(f2 * 98).toFixed(2)}%`;
+      dot.style.setProperty('--sn-a', (0.42 + f3 * 0.36).toFixed(2));
+      dot.style.setProperty('--sn-drift', `${Math.round((f1 - 0.5) * 38)}px`);
+      const dur = 10 + f3 * 11;
+      dot.style.animationDuration = `${dur.toFixed(1)}s`;
+      dot.style.animationDelay = `${(-f2 * dur).toFixed(1)}s`;
+      snowLayer.insertBefore(dot, snowLayer.firstChild);
+    }
+  }
+
   const openingStartCueEl = document.getElementById('openingStartCue');
-  const openingWindAudio = new Audio('assets/audio/opening_wind_cue.wav');
-  openingWindAudio.preload = 'auto';
-  openingWindAudio.volume = 0.72;
+  const openingWarpCanvas = document.getElementById('openingWarpCanvas');
+  // Mount directly on <body> so slide transform/clip never shifts fixed viewport centering
+  if (openingWarpCanvas) document.body.appendChild(openingWarpCanvas);
+  if (openingStartCueEl) document.body.appendChild(openingStartCueEl);
+  const openingWarpCtx = openingWarpCanvas ? openingWarpCanvas.getContext('2d') : null;
+  let openingWarpRAF = null;
+  let openingWarpStart = 0;
+
+  // Exact port of intro-glossy-neon.html drawStars + drawHyperspeed + drawStarFlare for ZERO visual seam!
+  const owMulberry = (seed) => {
+    let a = seed >>> 0;
+    return () => {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+  const owRng = owMulberry(20271200);
+  const owStars = Array.from({ length: 280 }, () => ({
+    x: owRng(), y: owRng(),
+    z: 0.18 + owRng() * 1.0,
+    size: 0.8 + owRng() * 2.6,
+    twinkle: owRng() * Math.PI * 2,
+    hue: owRng() * 360
+  }));
+  const owSpeedLines = Array.from({ length: 160 }, () => ({
+    angle: owRng() * Math.PI * 2,
+    innerR: 120 + owRng() * 260,
+    len: 280 + owRng() * 720,
+    width: 1.2 + owRng() * 5.6,
+    speed: 1.8 + owRng() * 3.5,
+    phase: owRng(),
+    bright: 0.45 + owRng() * 0.5
+  }));
+  const owEaseInCubic = (x) => x * x * x;
+
+  function stopOpeningWarp() {
+    if (openingWarpRAF) { cancelAnimationFrame(openingWarpRAF); openingWarpRAF = null; }
+    openingWarpCanvas?.classList.remove('show');
+  }
+  function startOpeningWarp() {
+    stopOpeningWarp();
+    if (!openingWarpCanvas || !openingWarpCtx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = window.innerWidth, H = window.innerHeight;
+    const scale1080 = Math.max(W / 1920, H / 1080);
+    openingWarpCanvas.width = Math.floor(W * dpr);
+    openingWarpCanvas.height = Math.floor(H * dpr);
+    openingWarpCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    openingWarpCanvas.classList.add('show');
+    openingWarpStart = performance.now();
+
+    const loop = (now) => {
+      const t = (now - openingWarpStart) / 1000;
+      const cx = W * 0.5, cy = H * 0.5;
+      const c = openingWarpCtx;
+
+      // Exact dark cosmic radial background matching intro-glossy-neon.html
+      const bg = c.createRadialGradient(cx, cy - 20, 30, cx, cy, Math.hypot(cx, cy) * 1.05);
+      bg.addColorStop(0, '#07122a');
+      bg.addColorStop(0.5, '#030816');
+      bg.addColorStop(1, '#02040a');
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      const fadeIn = Math.min(1, t / 0.9);
+      const starAlpha = fadeIn * 0.88;
+      // 1) Continuous rainbow starfield (identical to drawStars)
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < owStars.length; i++) {
+        const s = owStars[i];
+        const u = (s.x + (t * 48 * s.z) / Math.max(1920, W)) % 1;
+        const sx = u * W;
+        const sy = s.y * H;
+        const tw = 0.55 + 0.45 * Math.sin(t * 4.2 + s.twinkle);
+        c.globalAlpha = Math.max(0, Math.min(1, starAlpha * tw * s.z));
+        c.fillStyle = `hsl(${(s.hue + t * 38) % 360}, 88%, 78%)`;
+        c.beginPath();
+        c.arc(sx, sy, s.size * scale1080, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+
+      // 2) Exact hyperspeed streaks (100% identical speed & curve to intro-glossy-neon.html)
+      const warpA = fadeIn * 0.76;
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < owSpeedLines.length; i++) {
+        const l = owSpeedLines[i];
+        const cycle = (t * l.speed * 1.0 + l.phase) % 1;
+        const r0 = (l.innerR * 0.7 + (1300 - l.innerR * 0.7) * owEaseInCubic(cycle)) * scale1080;
+        const r1 = r0 + l.len * (0.45 + cycle * 1.15) * scale1080;
+        const x0 = cx + Math.cos(l.angle) * r0, y0 = cy + Math.sin(l.angle) * r0;
+        const x1 = cx + Math.cos(l.angle) * r1, y1 = cy + Math.sin(l.angle) * r1;
+        const g = c.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, 'rgba(255,255,255,0)');
+        g.addColorStop(0.25, `rgba(224,242,254,${l.bright})`);
+        g.addColorStop(1, 'rgba(56,189,248,0)');
+        c.globalAlpha = Math.max(0, Math.min(1, warpA * (1 - cycle * 0.35)));
+        c.strokeStyle = g;
+        c.lineWidth = l.width * (0.6 + cycle * 1.2) * scale1080;
+        c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+      }
+      c.restore();
+
+      // 3) Exact central anamorphic star flare (identical timing & size to intro-glossy-neon.html)
+      const sm = (x) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); };
+      const flareR = (65 + (220 - 65) * sm((t - 0.08) / 3.02)) * scale1080;
+      const flareA = fadeIn * 0.50;
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.globalAlpha = flareA;
+      const fg = c.createRadialGradient(cx, cy, 0, cx, cy, flareR);
+      fg.addColorStop(0, '#ffffff');
+      fg.addColorStop(0.22, '#7dd3fc');
+      fg.addColorStop(0.6, '#7dd3fc55');
+      fg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = fg;
+      c.beginPath(); c.arc(cx, cy, flareR, 0, Math.PI * 2); c.fill();
+
+      c.save();
+      c.translate(cx, cy);
+      c.scale(4.6, 0.075);
+      const hg = c.createRadialGradient(0, 0, 0, 0, 0, flareR);
+      hg.addColorStop(0, '#ffffff');
+      hg.addColorStop(0.35, '#7dd3fc');
+      hg.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = hg;
+      c.beginPath(); c.arc(0, 0, flareR, 0, Math.PI * 2); c.fill();
+      c.restore();
+      c.restore();
+
+      openingWarpRAF = requestAnimationFrame(loop);
+    };
+    openingWarpRAF = requestAnimationFrame(loop);
+  }
+  // Clean Web Audio countdown tick for the final 10 seconds (zero external files needed)
+  let cdAudioCtx = null;
+  function playCountdownTick(isZero = false) {
+    try {
+      if (!cdAudioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        cdAudioCtx = new AC();
+      }
+      if (cdAudioCtx.state === 'suspended') cdAudioCtx.resume().catch(() => {});
+      const now = cdAudioCtx.currentTime;
+      const osc = cdAudioCtx.createOscillator();
+      const gain = cdAudioCtx.createGain();
+      if (isZero) {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.exponentialRampToValueAtTime(1046.5, now + 0.14);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+        osc.connect(gain); gain.connect(cdAudioCtx.destination);
+        osc.start(now); osc.stop(now + 0.46);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(660, now + 0.09);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+        osc.connect(gain); gain.connect(cdAudioCtx.destination);
+        osc.start(now); osc.stop(now + 0.13);
+      }
+    } catch (_) {}
+  }
+
+  const cueLines = [
+    document.getElementById('cueLine1'),
+    document.getElementById('cueLine2'),
+    document.getElementById('cueLine3')
+  ];
   let countdownSecs = getCountdownInitialSecs();
   let countdownRunning = false;
   let countdownInterval = null;
@@ -1173,15 +1378,21 @@ const SLIDES_HTML = `
   function clearOpeningCue() {
     countdownCueTimers.forEach(clearTimeout);
     countdownCueTimers = [];
-    try { openingWindAudio.pause(); openingWindAudio.currentTime = 0; } catch (_) {}
+    stopOpeningWarp();
     const cdSlide = countdownEl?.closest('.slide');
     cdSlide?.classList.remove('opening-starting');
     openingStartCueEl?.classList.remove('show', 'fade-out');
+    cueLines.forEach(el => el?.classList.remove('show', 'fade-out'));
   }
   function renderOpeningCountdown() {
     const mm = Math.floor(countdownSecs / 60);
     const ss = countdownSecs % 60;
     if (countdownEl) countdownEl.textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+    if (snowLayer) {
+      const total = getCountdownInitialSecs();
+      const prog = total > 0 ? Math.max(0, Math.min(1, 1 - countdownSecs / total)) : 0;
+      snowLayer.style.setProperty('--snow-progress', prog.toFixed(4));
+    }
     if (countdownStartBtn) {
       countdownStartBtn.textContent = countdownRunning ? '일시정지' : '시작';
       countdownStartBtn.classList.toggle('active-mode', countdownRunning);
@@ -1205,33 +1416,64 @@ const SLIDES_HTML = `
     clearOpeningCue();
     const cdSlide = countdownEl?.closest('.slide');
     cdSlide?.classList.add('opening-starting');
+    snowLayer?.classList.remove('active');
+    openingStartCueEl?.classList.add('show');
+
+    // Step 1: "지금부터" + silent warp backdrop begins simultaneously
     countdownCueTimers.push(setTimeout(() => {
-      openingStartCueEl?.classList.add('show');
-      try {
-        openingWindAudio.currentTime = 0;
-        openingWindAudio.play().catch(() => {});
-      } catch (_) {}
-    }, 650));
+      startOpeningWarp();
+      cueLines[0]?.classList.add('show');
+    }, 450));
     countdownCueTimers.push(setTimeout(() => {
-      openingStartCueEl?.classList.remove('show');
-      openingStartCueEl?.classList.add('fade-out');
-    }, 3300));
+      cueLines[0]?.classList.remove('show');
+      cueLines[0]?.classList.add('fade-out');
+    }, 2100));
+
+    // Step 2: "2027 엑스트론 컨퍼런스를"
+    countdownCueTimers.push(setTimeout(() => {
+      cueLines[1]?.classList.add('show');
+    }, 2650));
+    countdownCueTimers.push(setTimeout(() => {
+      cueLines[1]?.classList.remove('show');
+      cueLines[1]?.classList.add('fade-out');
+    }, 4550));
+
+    // Step 3: "시작합니다"
+    countdownCueTimers.push(setTimeout(() => {
+      cueLines[2]?.classList.add('show');
+    }, 5100));
+    countdownCueTimers.push(setTimeout(() => {
+      cueLines[2]?.classList.remove('show');
+      cueLines[2]?.classList.add('fade-out');
+    }, 6800));
+
+    // Handoff straight into the neon intro video + music
     countdownLaunchTimer = setTimeout(() => {
       clearOpeningCue();
       if (slides[currentIdx]?.querySelector('#openingCountdownNum')) {
         goToSlide(currentIdx + 1, 0);
       }
-    }, 4350);
+    }, 7600);
   }
   function startOpeningCountdown(reset = false) {
     stopOpeningCountdown();
     if (reset || countdownSecs <= 0) countdownSecs = getCountdownInitialSecs();
     countdownRunning = true;
     renderOpeningCountdown();
+    // Unlock audio context cleanly on user interaction
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC && !cdAudioCtx) cdAudioCtx = new AC();
+      if (cdAudioCtx && cdAudioCtx.state === 'suspended') cdAudioCtx.resume().catch(() => {});
+    } catch (_) {}
     countdownInterval = setInterval(() => {
       if (countdownSecs > 0) countdownSecs -= 1;
       renderOpeningCountdown();
+      if (countdownSecs > 0 && countdownSecs <= 10) {
+        playCountdownTick(false);
+      }
       if (countdownSecs <= 0) {
+        playCountdownTick(true);
         playOpeningStartCue();
       }
     }, 1000);
@@ -2213,8 +2455,10 @@ const SLIDES_HTML = `
       pauseAllVideos();
       if (active.querySelector('#openingCountdownNum')) {
         resetOpeningCountdown();
+        snowLayer?.classList.add('active');
       } else {
         stopOpeningCountdown();
+        snowLayer?.classList.remove('active');
       }
       if (active.querySelector('#neonIntroFrame')) {
         if (!isInitialLoad) playNeonIntro(true);
@@ -2463,6 +2707,7 @@ const SLIDES_HTML = `
       el.classList.contains('gold-flash-overlay') ||
       el.classList.contains('opening-geo-layer') ||
       el.classList.contains('opening-start-cue') ||
+      el.classList.contains('opening-warp-canvas') ||
       el.classList.contains('slide-stage');
     const mark = (el, attr) => {
       if (el && !el.classList.contains('slide-stage') && !el.closest('.video-stage')) {
