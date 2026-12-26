@@ -39,7 +39,7 @@ const SLIDES_HTML = `
 
   <!-- S3: 10-Year History (7-Step: Q1, Q3S, Q MAX, Q TOUR, PRO/PRO MAX, Bridge) -->
   <section class="slide" data-section="01 · 10주년" data-title="10년 히스토리 (Q1 → 현재는?)" data-max-step="6" data-step="0"
-    data-notes="[7-Step 구성]\n0) '퀄리스포츠의 첫 출발' 한 줄.\n1) Q1 (2017) — 좌 텍스트 · 우 사진 (화이트 Q1).\n2) Q3S (2019) — 좌 사진 · 우 텍스트 (그레이 Q3S).\n3) Q MAX (2021) — 좌 텍스트 · 우 사진 (블루 Q MAX · 풀서스펜션).\n4) Q TOUR (2023) — 좌 사진 · 우 텍스트 (실버 Q TOUR · 36V 20Ah 탑재).\n5) '본격적인 엑스트론의 시대' + PRO(2024) · PRO MAX(2026) 천천히 등장.\n6) '엑스트론의 현재는?' 느린 페이드인 → 다음 클릭으로 X AUTO 영상 재생!">
+    data-notes="[7-Step 구성]\n0) '퀄리스포츠의 첫 출발' 한 줄.\n1) Q1 (2017) — 좌 텍스트 · 우 사진 (화이트 Q1).\n2) Q3S (2019) — 좌 사진 · 우 텍스트 (그레이 Q3S).\n3) Q MAX (2021) — 좌 텍스트 · 우 사진 (블루 Q MAX · 풀서스펜션).\n4) Q TOUR (2021) — 좌 사진 · 우 텍스트 (실버 Q TOUR · 36V 20Ah 탑재).\n5) '본격적인 엑스트론의 시대' + PRO(2024) · PRO MAX(2026) 천천히 등장.\n6) '엑스트론의 현재는?' 느린 페이드인 → 다음 클릭으로 X AUTO 영상 재생!">
     <div class="history-stage">
       <div class="history-scene show" data-hstep="0">
         <h2 class="hero-title auto-in d1" style="font-size:clamp(36px,4.8vw,86px);white-space:nowrap;">퀄리스포츠의 <span class="accent-text">첫 출발</span></h2>
@@ -96,7 +96,7 @@ const SLIDES_HTML = `
             <img src="assets/images/03b_2023_q_tour.png" alt="Q TOUR Silver" class="history-cutout-img">
           </div>
           <div class="history-copy">
-            <div class="history-year-pill">2023</div>
+            <div class="history-year-pill">2021</div>
             <div class="history-split-name">Q TOUR</div>
             <div class="history-accent-bar"></div>
             <h3 class="history-split-headline">36V 20Ah 대용량 배터리 탑재</h3>
@@ -1055,6 +1055,46 @@ const SLIDES_HTML = `
     e.stopPropagation();
     playNeonIntro(true);
   });
+
+  // Interactive seeking (click & drag) on the Slide 1 intro progress bar
+  const neonProgTrack = document.querySelector('.neon-prog-track');
+  function seekNeonByRatio(ratio) {
+    const dur = (Number.isFinite(neonAudio.duration) && neonAudio.duration > 1) ? neonAudio.duration : NEON_DUR;
+    const clamped = Math.max(0, Math.min(1, ratio));
+    const target = clamped * dur;
+    try { neonAudio.currentTime = target; } catch (_) {}
+    try { neonFrame?.contentWindow?.postMessage({ type: 'neonSeek', time: target }, '*'); } catch (_) {}
+    if (neonProgFill) neonProgFill.style.width = `${clamped * 100}%`;
+    if (neonTimeTxt) neonTimeTxt.textContent = `${fmtNeonTime(target)} / ${fmtNeonTime(dur)}`;
+  }
+  if (neonProgTrack) {
+    let neonScrubbing = false;
+    const ratioFromEvent = (e) => {
+      const r = neonProgTrack.getBoundingClientRect();
+      return r.width > 0 ? (e.clientX - r.left) / r.width : 0;
+    };
+    neonProgTrack.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      neonScrubbing = true;
+      neonProgTrack.setPointerCapture?.(e.pointerId);
+      seekNeonByRatio(ratioFromEvent(e));
+    });
+    neonProgTrack.addEventListener('pointermove', (e) => {
+      if (!neonScrubbing) return;
+      e.stopPropagation();
+      seekNeonByRatio(ratioFromEvent(e));
+    });
+    const endScrub = (e) => {
+      if (!neonScrubbing) return;
+      e.stopPropagation();
+      neonScrubbing = false;
+      neonProgTrack.releasePointerCapture?.(e.pointerId);
+    };
+    neonProgTrack.addEventListener('pointerup', endScrub);
+    neonProgTrack.addEventListener('pointercancel', endScrub);
+    neonProgTrack.addEventListener('click', (e) => e.stopPropagation());
+  }
   neonAudio.addEventListener('ended', () => {
     neonPlaying = false;
     if (slides[currentIdx]?.querySelector('#neonIntroFrame')) {

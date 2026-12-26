@@ -137,7 +137,7 @@
 <body>
 <div class="font-preload" style="font-weight:900;">10TH ANNIVERSARY FUTURE RIDE 엑스트론 PRO MAX VOLT PERFORMANCE EXTEND Q1 Q2 Q3 Q3S Q MAX Q TOUR</div>
 <div class="font-preload" style="font-weight:800;">Q1 Q2 Q3 Q3S QMAX QTOUR 2017년부터 함께 달려온 10년의 이야기 첫 번째 도전에서 새로운 기준까지 퀄리스포츠의 첫 출발 더 가벼운 일상 새로운 기준 선택의 폭을 넓히다 풀서스펜션 승차감 대용량 배터리</div>
-<div class="font-preload" style="font-weight:700;">한계를 넘어 퍼포먼스의 시대로 48V 싯포스트에서 KTX형 배터리로 현재의 더 넓게 확장하다 새로운 표준 2017 2018 2019 2021 2023</div>
+<div class="font-preload" style="font-weight:700;">한계를 넘어 퍼포먼스의 시대로 48V 싯포스트에서 KTX형 배터리로 현재의 더 넓게 확장하다 새로운 표준 2017 2018 2019 2021</div>
 <div class="font-preload" style="font-weight:600;">QUALISPORTS에서 XTRON까지의 여정 멈추지 않은 여러분의 믿음이 만든 빛나는 10년 미래를 달리다 16인치 컴팩트 폴딩 도심형 폴딩의 진화 라인업 확장 도심·레저 스포티 폴딩 노면 충격을 부드럽게 36V 20Ah 장거리 투어링</div>
 
 <div id="stage-wrap">
@@ -489,14 +489,18 @@
     if (alpha <= 0.005) return;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
+    const spanW = Math.max(W, fullW);
+    const spanH = Math.max(H, fullH);
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
-      const x = (s.x + t * speed * s.z) % W;
+      const u = ((s.x / W) + (t * speed * s.z) / spanW) % 1;
+      const x = fullX + u * spanW;
+      const y = fullY + (s.y / H) * spanH;
       const tw = 0.55 + 0.45 * Math.sin(t * 4.2 + s.twinkle);
       ctx.globalAlpha = clamp(alpha * tw * s.z, 0, 1);
       ctx.fillStyle = tint === 'rainbow' ? `hsl(${(s.hue + t * 38) % 360}, 88%, 78%)` : tint;
       ctx.beginPath();
-      ctx.arc(x, s.y, s.size, 0, Math.PI * 2);
+      ctx.arc(x, y, s.size, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
@@ -559,19 +563,22 @@
   function drawBottomWave(t, alpha) {
     if (alpha <= 0.005) return;
     ctx.save();
-    const wg = ctx.createLinearGradient(0, H * 0.74, W, H);
+    const x0 = fullX - 20;
+    const x1 = fullX + fullW + 20;
+    const yBot = fullY + fullH + 20;
+    const wg = ctx.createLinearGradient(x0, H * 0.74, x1, yBot);
     wg.addColorStop(0, '#ec4899');
     wg.addColorStop(0.5, '#06b6d4');
     wg.addColorStop(1, '#4f46e5');
     ctx.fillStyle = wg;
     ctx.globalAlpha = alpha * 0.58;
     ctx.beginPath();
-    ctx.moveTo(0, H);
-    for (let x = 0; x <= W; x += 60) {
+    ctx.moveTo(x0, yBot);
+    for (let x = x0; x <= x1; x += 60) {
       const y = H * 0.86 + Math.sin(x * 0.0045 + t * 1.45) * 46 + Math.cos(x * 0.009 - t * 1.0) * 18;
       ctx.lineTo(x, y);
     }
-    ctx.lineTo(W, H);
+    ctx.lineTo(x1, yBot);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
@@ -650,8 +657,9 @@
     ctx.globalCompositeOperation = 'lighter';
     for (let i = 0; i < geoShards.length; i++) {
       const g = geoShards[i];
-      const x = ((g.x + t * g.vx) % (W + 220) + W + 220) % (W + 220) - 110;
-      const y = ((g.y + t * g.vy) % (H + 220) + H + 220) % (H + 220) - 110;
+      const sw = fullW + 220, sh = fullH + 220;
+      const x = fullX - 110 + (((g.x + t * g.vx) % sw + sw) % sw);
+      const y = fullY - 110 + (((g.y + t * g.vy) % sh + sh) % sh);
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(g.rot + t * g.vrot);
@@ -747,10 +755,12 @@
       for (let i = 0; i < laserShafts.length; i++) {
         const s = laserShafts[i];
         const drift = Math.sin(t * s.speed + s.phase) * 42;
-        const xTop = s.x0 + drift;
-        const xBot = xTop + Math.tan(s.tilt) * H;
+        const yTop = fullY - 40;
+        const yBot = fullY + fullH + 40;
+        const xTop = s.x0 + drift + Math.tan(s.tilt) * yTop;
+        const xBot = xTop + Math.tan(s.tilt) * (yBot - yTop);
         const flick = 0.65 + 0.35 * Math.sin(t * 2.2 + s.phase);
-        const lg = ctx.createLinearGradient(xTop, 0, xBot, H);
+        const lg = ctx.createLinearGradient(xTop, yTop, xBot, yBot);
         lg.addColorStop(0, 'rgba(233, 213, 255, 0)');
         lg.addColorStop(0.25, 'rgba(192, 132, 252, 0.72)');
         lg.addColorStop(0.50, 'rgba(255, 255, 255, 0.95)');
@@ -759,10 +769,10 @@
         ctx.strokeStyle = lg;
         ctx.globalAlpha = clamp(laserA * flick * 0.45, 0, 1);
         ctx.lineWidth = s.width * 3.4;
-        ctx.beginPath(); ctx.moveTo(xTop, 0); ctx.lineTo(xBot, H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xTop, yTop); ctx.lineTo(xBot, yBot); ctx.stroke();
         ctx.globalAlpha = clamp(laserA * flick * 0.85, 0, 1);
         ctx.lineWidth = s.width;
-        ctx.beginPath(); ctx.moveTo(xTop, 0); ctx.lineTo(xBot, H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xTop, yTop); ctx.lineTo(xBot, yBot); ctx.stroke();
       }
     }
     ctx.restore();
@@ -1080,12 +1090,18 @@
     );
     palette.forEach((c, idx) => grad.addColorStop(idx / (palette.length - 1), c));
 
-    // Cap shadowBlur strictly <= 14 for guaranteed 60FPS playback!
-    if (glowBlur > 0) {
-      ctx.shadowColor = glowColor;
-      ctx.shadowBlur = Math.min(glowBlur, 14);
-    }
+    // Pass 1: Soft outer neon glow (capped <= 12 for 60FPS)
     ctx.fillStyle = grad;
+    if (glowBlur > 0) {
+      ctx.save();
+      ctx.shadowColor = glowColor;
+      ctx.shadowBlur = Math.min(glowBlur, 12);
+      drawStr('fill', 0, 0);
+      ctx.restore();
+    }
+    // Pass 2: Razor-sharp unblurred glyph fill on top so Korean & English edges stay crystal clear!
+    ctx.shadowBlur = 0;
+    ctx.shadowColor = 'transparent';
     drawStr('fill', 0, 0);
     if (tracking && 'letterSpacing' in ctx) ctx.letterSpacing = '0px';
     ctx.restore();
@@ -1471,7 +1487,7 @@
       ctx.fillStyle = sg; ctx.fillRect(-W * 0.6, -54, W * 1.2, 108);
       ctx.restore();
 
-      drawTiltedPill('2023', CX + 40 + glideX, CY - 266, pin, fade, '#a78bfa', 0.065, 0.11);
+      drawTiltedPill('2021', CX + 40 + glideX, CY - 266, pin, fade, '#a78bfa', 0.065, 0.11);
       drawThemedGlossyText('Q TOUR', CX + 40 + glideX, CY - 80, t, {
         size: 210, weight: 900, italic: false, tracking: -6,
         rot: 0.065, skewX: 0.11,
@@ -2250,13 +2266,15 @@
     const rect = canvas.getBoundingClientRect();
     const cw = Math.max(1, Math.round(rect.width || window.innerWidth || W));
     const ch = Math.max(1, Math.round(rect.height || window.innerHeight || H));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2.5);
     const bw = Math.max(1, Math.round(cw * dpr));
     const bh = Math.max(1, Math.round(ch * dpr));
     if (canvas.width !== bw || canvas.height !== bh) {
       canvas.width = bw;
       canvas.height = bh;
     }
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     viewW = cw; viewH = ch; viewDpr = dpr;
     stageScale = Math.min(cw / W, ch / H);
     stageOx = (cw - W * stageScale) * 0.5;
@@ -2344,6 +2362,14 @@
         currentTime = 0;
         embedEndedNotified = false;
         syncAudio(false);
+      } else if (msg === 'neonSeek') {
+        const target = Number(e.data.time);
+        if (Number.isFinite(target)) {
+          currentTime = clamp(target, 0, DURATION);
+          embedEndedNotified = false;
+          renderFrame(currentTime);
+          updateHUD();
+        }
       }
     });
   }
