@@ -2351,9 +2351,9 @@ body.is-fullscreen.fs-cursor-hidden * {
 }
 .slide-stage .eqfat-clean-visual.is-studio {
     position: relative;
-    width: 980px;
-    height: 620px;
-    margin-left: -140px;
+    width: 1120px;
+    height: 740px;
+    margin-left: -200px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2365,11 +2365,11 @@ body.is-fullscreen.fs-cursor-hidden * {
     object-fit: contain;
     object-position: center center;
     display: block;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 36%, #000 88%, transparent 100%),
-                        linear-gradient(180deg, transparent 0%, #000 12%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 16%, #000 36%, #000 84%, rgba(0, 0, 0, 0.35) 94%, transparent 100%),
+                        linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 12%, #000 28%, #000 68%, rgba(0, 0, 0, 0.32) 86%, transparent 100%);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 36%, #000 88%, transparent 100%),
-                linear-gradient(180deg, transparent 0%, #000 12%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 16%, #000 36%, #000 84%, rgba(0, 0, 0, 0.35) 94%, transparent 100%),
+                linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 12%, #000 28%, #000 68%, rgba(0, 0, 0, 0.32) 86%, transparent 100%);
     mask-composite: intersect;
 }
 
