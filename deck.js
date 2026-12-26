@@ -13,12 +13,12 @@
 const SLIDES_HTML = `
   <!-- ==================== SECTION 1: 10주년 ==================== -->
 
-  <!-- S0: Pre-Show 10-Minute Countdown Placeholder (Test Stage) -->
-  <section class="slide" data-section="00 · 오프닝 대기" data-title="카운트다운 (10분 대기 · 테스트)"
-    data-notes="[사전 대기 · 테스트 자리]\n정각 인트로 영상 재생 전 10분 카운트다운이 들어갈 자리입니다.\n클릭 / 다음 버튼 / 스페이스바 / → 키를 누르면 2번 슬라이드 네온 인트로 영상과 음원이 즉시 자동 재생됩니다.">
+  <!-- S0: Pre-Show 10-Minute Countdown (Displays MM:00, ticks every 60s -> Auto-launches Intro at 00:00) -->
+  <section class="slide" data-section="00 · 오프닝 대기" data-title="카운트다운 (10분 대기)"
+    data-notes="[사전 대기 · 10분 카운트다운]\n실제로는 분(MM) 단위로만 10:00 → 09:00 → ... → 00:00 으로 줄어듭니다.\n00:00이 되면 자동으로 다음 슬라이드(네온 인트로 영상·음원)가 재생됩니다.\n테스트 시 스페이스바 / 클릭 / → / 다음 버튼을 누르면 즉시 영상으로 진입합니다. (R 키: 10:00 초기화)">
     <div style="text-align:center;">
-      <div class="hero-title auto-in d1" style="font-size:clamp(56px,8vw,136px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
-      <div class="slide-sub auto-in d2" style="margin-top:1.8vh;letter-spacing:-0.01em;">10분 카운트다운</div>
+      <div class="hero-title auto-in d1" id="openingCountdownNum" style="font-size:clamp(64px,11vmin,168px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
+      <div class="slide-sub auto-in d2" style="margin-top:2vh;letter-spacing:-0.01em;">잠시 후 행사가 시작됩니다</div>
     </div>
   </section>
 
@@ -1100,6 +1100,36 @@ const SLIDES_HTML = `
   gifProbe.onload = () => { const imgEl = document.getElementById('xautoExplodedImg'); if (imgEl) imgEl.src = 'assets/images/xauto_exploded.gif'; };
   gifProbe.src = 'assets/images/xauto_exploded.gif';
 
+  // Opening Pre-Show 10-Minute Countdown (Ticks by minute: 10:00 -> 09:00 -> ... -> 00:00 -> Auto-play Intro)
+  const countdownEl = document.getElementById('openingCountdownNum');
+  let countdownMins = 10;
+  let countdownInterval = null;
+  let countdownLaunchTimer = null;
+  function renderOpeningCountdown() {
+    if (countdownEl) countdownEl.textContent = `${String(countdownMins).padStart(2, '0')}:00`;
+  }
+  function stopOpeningCountdown() {
+    if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+    if (countdownLaunchTimer) { clearTimeout(countdownLaunchTimer); countdownLaunchTimer = null; }
+  }
+  function startOpeningCountdown(reset = true) {
+    stopOpeningCountdown();
+    if (reset) countdownMins = 10;
+    renderOpeningCountdown();
+    countdownInterval = setInterval(() => {
+      if (countdownMins > 0) countdownMins -= 1;
+      renderOpeningCountdown();
+      if (countdownMins <= 0) {
+        stopOpeningCountdown();
+        countdownLaunchTimer = setTimeout(() => {
+          if (slides[currentIdx]?.querySelector('#openingCountdownNum')) {
+            goToSlide(currentIdx + 1, 0);
+          }
+        }, 550);
+      }
+    }, 60000);
+  }
+
   // Native HTML Neon Intro (S1) bridge — Audio played directly in parent window so file:// never blocks sound!
   const neonFrame = document.getElementById('neonIntroFrame');
   const neonAudio = new Audio('intro-videos/neon_master_75s_dynamic.wav');
@@ -2065,6 +2095,11 @@ const SLIDES_HTML = `
 
     if (slideChanged) {
       pauseAllVideos();
+      if (active.querySelector('#openingCountdownNum')) {
+        startOpeningCountdown(true);
+      } else {
+        stopOpeningCountdown();
+      }
       if (active.querySelector('#neonIntroFrame')) {
         if (!isInitialLoad) playNeonIntro(true);
       } else {
@@ -2124,7 +2159,8 @@ const SLIDES_HTML = `
     else if (e.key.toLowerCase() === 'g') overviewModal.classList.toggle('open');
     else if (e.key.toLowerCase() === 'r') {
       const a = slides[currentIdx];
-      if (a.querySelector('#warpIntroCanvas')) startWarpIntro();
+      if (a.querySelector('#openingCountdownNum')) startOpeningCountdown(true);
+      else if (a.querySelector('#warpIntroCanvas')) startWarpIntro();
       else if (a.querySelector('#simSpeedVal')) startSpeedSim(simMode, 150);
       else if (a.querySelector('#bikeManualAnim')) startClimbOnce();
       else if (a.querySelector('#wNumOnly')) startWarrantySmash();
