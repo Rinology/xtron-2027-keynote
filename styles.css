@@ -806,7 +806,7 @@ html, body {
 }
 .lever-visual {
     position: absolute; left: 0; top: 52%; transform: translateY(-50%);
-    width: min(56vw, 1080px);
+    width: min(49vw, 940px);
     pointer-events: none; z-index: 1;
     opacity: 0;
     transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
@@ -818,13 +818,6 @@ html, body {
 .lever-visual img {
     width: 100%; height: auto; display: block; object-fit: contain;
     filter: var(--hero-drop);
-}
-.lever-visual img.lever-grip-blur {
-    position: absolute; inset: 0;
-    filter: blur(7px);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 48%, rgba(0, 0, 0, 0.72) 72%, #000 94%);
-    mask-image: linear-gradient(90deg, transparent 0%, transparent 48%, rgba(0, 0, 0, 0.72) 72%, #000 94%);
-    opacity: 0.92;
 }
 .lever-copy {
     position: relative; z-index: 2;
@@ -863,7 +856,7 @@ html, body {
     color: var(--text-secondary);
 }
 @media (min-aspect-ratio: 2/1) {
-    .lever-visual { width: 50vw; }
+    .lever-visual { width: 44vw; }
     .lever-copy { width: 38vw; padding-right: 3vw; }
 }
 
@@ -894,6 +887,14 @@ html, body {
 }
 .drive-desc {
     font-size: clamp(16px, 1.35vw, 22px); color: var(--text-secondary); line-height: 1.5;
+}
+.drive-footnote {
+    text-align: center;
+    margin-top: 1.2vh;
+    font-size: clamp(13px, 1.1vw, 17px);
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
 }
 
 /* ---------- S10: Huge Centered 75%-Width Warranty Smash (No Early Divider!) ---------- */

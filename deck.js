@@ -301,7 +301,6 @@ const SLIDES_HTML = `
     <div class="lever-wrap">
       <div class="lever-visual">
         <img src="assets/images/xauto_shift_lever.png" alt="X AUTO 전자 변속 레버">
-        <img src="assets/images/xauto_shift_lever.png" alt="" aria-hidden="true" class="lever-grip-blur">
       </div>
       <div class="lever-copy">
         <h2 class="lever-title auto-in d1">엄지 하나로 조작하는<br><span class="accent-text">전자 변속 레버</span></h2>
@@ -320,7 +319,7 @@ const SLIDES_HTML = `
     <div class="drive-wrap">
       <div class="drive-header">
         <h2 class="slide-title auto-in d1">프레임에 맞춘 <span class="accent-text">2가지 구동 방식</span></h2>
-        <p class="slide-sub auto-in d2" style="margin-top:1.2vh;">실제 주행감은 동일합니다 · <strong style="color:var(--text-primary);font-weight:700;">저소음 · 이탈 걱정 ZERO · 고내구성 · 간편한 정비</strong></p>
+        <p class="slide-sub auto-in d2" style="margin-top:1.2vh;"><strong style="color:var(--text-primary);font-weight:700;">저소음 · 이탈 걱정 ZERO · 고내구성 · 간편한 정비</strong></p>
       </div>
       <div class="drive-grid auto-in d3">
         <div class="drive-col">
@@ -338,6 +337,7 @@ const SLIDES_HTML = `
           <div class="drive-desc">시티 eCVT · 투어 eCVT</div>
         </div>
       </div>
+      <p class="drive-footnote auto-in d4">실제 주행감은 동일합니다</p>
     </div>
   </section>
 
