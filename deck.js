@@ -13,13 +13,23 @@
 const SLIDES_HTML = `
   <!-- ==================== SECTION 1: 10주년 ==================== -->
 
-  <!-- S0: Pre-Show 10-Minute Countdown (Real-time MM:SS ticking every 1s -> Auto-launches Intro at 00:00) -->
-  <section class="slide" data-section="00 · 오프닝 대기" data-title="카운트다운 (10분 대기)"
-    data-notes="[사전 대기 · 10분 카운트다운]\n하단 '시작' 버튼을 누르면 초 단위로 10:00 → 09:59 → 09:58 → ... → 00:00 으로 실시간 감소합니다.\n00:00이 되면 자동으로 다음 슬라이드(네온 인트로 영상·음원)가 재생됩니다.\n테스트 시 스페이스바 / 클릭 / → / 다음 버튼을 누르면 즉시 영상으로 진입합니다. (R 키: 10:00 초기화)">
-    <div style="text-align:center;">
+  <!-- S0: Pre-Show Countdown (1~30m Configurable via E Tuning -> Auto-launches Intro at 00:00) -->
+  <section class="slide" data-section="00 · 오프닝 대기" data-title="카운트다운 (오프닝 대기)"
+    data-notes="[사전 대기 · 카운트다운]\nE 키 튜닝 패널에서 1분~30분까지 설정할 수 있습니다.\n스페이스바 / 클릭 / → / 시작 버튼을 누르면 초 단위로 실시간 감소하며, 00:00이 되면 자동으로 네온 인트로가 재생됩니다. (R 키: 초기화)">
+    <div class="opening-geo-layer" aria-hidden="true">
+      <span class="geo-shape geo-ring geo-1"></span>
+      <span class="geo-shape geo-diamond geo-2"></span>
+      <span class="geo-shape geo-ring geo-3"></span>
+      <span class="geo-shape geo-hex geo-4"></span>
+      <span class="geo-shape geo-line geo-5"></span>
+      <span class="geo-shape geo-line geo-6"></span>
+      <span class="geo-shape geo-diamond geo-7"></span>
+    </div>
+    <div class="opening-countdown-wrap" id="openingCountdownWrap" style="text-align:center;position:relative;z-index:2;">
       <div class="hero-title auto-in d1" id="openingCountdownNum" style="font-size:clamp(64px,11vmin,168px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
       <div class="slide-sub auto-in d2" style="margin-top:2vh;letter-spacing:-0.01em;">잠시후 27년 엑스트론 컨퍼런스가 시작됩니다</div>
     </div>
+    <div class="opening-start-cue" id="openingStartCue">지금부터 <span class="accent-text">2027 엑스트론 컨퍼런스</span>를<br>시작합니다</div>
     <div class="replay-bar">
       <button type="button" class="replay-pill" id="btnCountdownStart">시작</button>
       <button type="button" class="replay-pill" id="btnCountdownReset">초기화</button>
@@ -1048,7 +1058,7 @@ const SLIDES_HTML = `
     stage.className = 'slide-stage';
     const children = Array.from(slide.children);
     children.forEach((ch) => {
-      if (ch.classList.contains('slide-fx-canvas') || ch.classList.contains('smoke-layer') || ch.classList.contains('replay-bar')) {
+      if (ch.classList.contains('slide-fx-canvas') || ch.classList.contains('smoke-layer') || ch.classList.contains('replay-bar') || ch.classList.contains('opening-geo-layer') || ch.classList.contains('opening-start-cue')) {
         return;
       }
       stage.appendChild(ch);
@@ -1142,19 +1152,32 @@ const SLIDES_HTML = `
   gifProbe.onload = () => { const imgEl = document.getElementById('xautoExplodedImg'); if (imgEl) imgEl.src = 'assets/images/xauto_exploded.gif'; };
   gifProbe.src = 'assets/images/xauto_exploded.gif';
 
-  // Opening Pre-Show Countdown (10~30 min configurable via E tuning, auto-saved to localStorage/USB)
+  // Opening Pre-Show Countdown (1~30 min configurable via E tuning, auto-saved to localStorage)
   let countdownMinsOverride = 10;
   function getCountdownInitialSecs() {
-    const m = Math.max(10, Math.min(30, parseInt(countdownMinsOverride, 10) || 10));
+    const m = Math.max(1, Math.min(30, parseInt(countdownMinsOverride, 10) || 10));
     return m * 60;
   }
   const countdownEl = document.getElementById('openingCountdownNum');
   const countdownStartBtn = document.getElementById('btnCountdownStart');
   const countdownResetBtn = document.getElementById('btnCountdownReset');
+  const openingStartCueEl = document.getElementById('openingStartCue');
+  const openingWindAudio = new Audio('assets/audio/opening_wind_cue.wav');
+  openingWindAudio.preload = 'auto';
+  openingWindAudio.volume = 0.72;
   let countdownSecs = getCountdownInitialSecs();
   let countdownRunning = false;
   let countdownInterval = null;
   let countdownLaunchTimer = null;
+  let countdownCueTimers = [];
+  function clearOpeningCue() {
+    countdownCueTimers.forEach(clearTimeout);
+    countdownCueTimers = [];
+    try { openingWindAudio.pause(); openingWindAudio.currentTime = 0; } catch (_) {}
+    const cdSlide = countdownEl?.closest('.slide');
+    cdSlide?.classList.remove('opening-starting');
+    openingStartCueEl?.classList.remove('show', 'fade-out');
+  }
   function renderOpeningCountdown() {
     const mm = Math.floor(countdownSecs / 60);
     const ss = countdownSecs % 60;
@@ -1168,12 +1191,37 @@ const SLIDES_HTML = `
     countdownRunning = false;
     if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
     if (countdownLaunchTimer) { clearTimeout(countdownLaunchTimer); countdownLaunchTimer = null; }
+    clearOpeningCue();
     renderOpeningCountdown();
   }
   function resetOpeningCountdown() {
     stopOpeningCountdown();
     countdownSecs = getCountdownInitialSecs();
     renderOpeningCountdown();
+  }
+  function playOpeningStartCue() {
+    countdownRunning = false;
+    if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+    clearOpeningCue();
+    const cdSlide = countdownEl?.closest('.slide');
+    cdSlide?.classList.add('opening-starting');
+    countdownCueTimers.push(setTimeout(() => {
+      openingStartCueEl?.classList.add('show');
+      try {
+        openingWindAudio.currentTime = 0;
+        openingWindAudio.play().catch(() => {});
+      } catch (_) {}
+    }, 650));
+    countdownCueTimers.push(setTimeout(() => {
+      openingStartCueEl?.classList.remove('show');
+      openingStartCueEl?.classList.add('fade-out');
+    }, 3300));
+    countdownLaunchTimer = setTimeout(() => {
+      clearOpeningCue();
+      if (slides[currentIdx]?.querySelector('#openingCountdownNum')) {
+        goToSlide(currentIdx + 1, 0);
+      }
+    }, 4350);
   }
   function startOpeningCountdown(reset = false) {
     stopOpeningCountdown();
@@ -1184,12 +1232,7 @@ const SLIDES_HTML = `
       if (countdownSecs > 0) countdownSecs -= 1;
       renderOpeningCountdown();
       if (countdownSecs <= 0) {
-        stopOpeningCountdown();
-        countdownLaunchTimer = setTimeout(() => {
-          if (slides[currentIdx]?.querySelector('#openingCountdownNum')) {
-            goToSlide(currentIdx + 1, 0);
-          }
-        }, 550);
+        playOpeningStartCue();
       }
     }, 1000);
   }
@@ -2257,7 +2300,7 @@ const SLIDES_HTML = `
     }
   });
 
-  // Pure Keynote Fullscreen Auto-Hide UI & Cursor
+  // Pure Keynote Auto-Hide Bottom UI & Fullscreen Cursor (Never hide cursor while tuning!)
   let fsUiTimer = null, fsCursorTimer = null;
   function syncFullscreenClass() {
     const isFs = Boolean(document.fullscreenElement);
@@ -2269,32 +2312,43 @@ const SLIDES_HTML = `
     } else {
       document.body.classList.remove('fs-ui-awake');
       if (fsCursorTimer) clearTimeout(fsCursorTimer);
-      fsCursorTimer = setTimeout(() => {
-        if (document.fullscreenElement && !document.body.classList.contains('fs-ui-awake')) {
-          document.body.classList.add('fs-cursor-hidden');
-        }
-      }, 2200);
+      if (!document.body.classList.contains('is-tuning')) {
+        fsCursorTimer = setTimeout(() => {
+          if (document.fullscreenElement && !document.body.classList.contains('fs-ui-awake') && !document.body.classList.contains('is-tuning')) {
+            document.body.classList.add('fs-cursor-hidden');
+          }
+        }, 2200);
+      }
     }
   }
   document.addEventListener('fullscreenchange', syncFullscreenClass);
   window.addEventListener('mousemove', (e) => {
-    if (!document.fullscreenElement) return;
-    document.body.classList.remove('fs-cursor-hidden');
-    if (fsCursorTimer) clearTimeout(fsCursorTimer);
-
     const nearBottom = e.clientY >= window.innerHeight - 96;
+    const isFs = Boolean(document.fullscreenElement);
+    const isTuning = document.body.classList.contains('is-tuning');
+
+    if (isFs) {
+      document.body.classList.remove('fs-cursor-hidden');
+      if (fsCursorTimer) { clearTimeout(fsCursorTimer); fsCursorTimer = null; }
+    }
+
     if (nearBottom) {
-      document.body.classList.add('fs-ui-awake');
+      document.body.classList.add('ui-near-bottom');
+      if (isFs) document.body.classList.add('fs-ui-awake');
       if (fsUiTimer) clearTimeout(fsUiTimer);
       fsUiTimer = setTimeout(() => {
-        document.body.classList.remove('fs-ui-awake');
-      }, 2200);
+        document.body.classList.remove('ui-near-bottom', 'fs-ui-awake');
+      }, 1900);
     } else {
       if (fsUiTimer) { clearTimeout(fsUiTimer); fsUiTimer = null; }
-      document.body.classList.remove('fs-ui-awake');
-      fsCursorTimer = setTimeout(() => {
-        if (document.fullscreenElement) document.body.classList.add('fs-cursor-hidden');
-      }, 2200);
+      document.body.classList.remove('ui-near-bottom', 'fs-ui-awake');
+      if (isFs && !isTuning) {
+        fsCursorTimer = setTimeout(() => {
+          if (document.fullscreenElement && !document.body.classList.contains('is-tuning')) {
+            document.body.classList.add('fs-cursor-hidden');
+          }
+        }, 2200);
+      }
     }
   });
   syncFullscreenClass();
@@ -2304,36 +2358,55 @@ const SLIDES_HTML = `
   // Uses CSS individual properties (scale, translate) -> ZERO animation conflicts
   // ==========================================================================
   const VC_STORAGE_KEY = 'xtron_keynote_venue_overrides_v1';
-  const VC_DEFAULT = { allScale: 1, textScale: 1, textX: 0, textY: 0, imgScale: 1, imgX: 0, imgY: 0 };
+  const VC_SIDE_KEY = 'xtron_keynote_tune_side_v1';
+  const VC_DEFAULT = { allScale: 1, gapScale: 1, textScale: 1, textX: 0, textY: 0, imgScale: 1, imgX: 0, imgY: 0 };
 
   function loadVenueOverrides() {
-    let base = {};
-    if (window.VENUE_OVERRIDES && typeof window.VENUE_OVERRIDES === 'object') {
-      base = JSON.parse(JSON.stringify(window.VENUE_OVERRIDES));
-    }
+    const fileObj = (window.VENUE_OVERRIDES && typeof window.VENUE_OVERRIDES === 'object')
+      ? JSON.parse(JSON.stringify(window.VENUE_OVERRIDES))
+      : {};
+    let localObj = {};
     try {
       const raw = localStorage.getItem(VC_STORAGE_KEY);
       if (raw) {
-        const local = JSON.parse(raw);
-        if (local && typeof local === 'object') {
-          Object.assign(base, local);
-        }
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') localObj = parsed;
       }
     } catch (_) {}
-    return base;
+    const fileTs = Number(fileObj._savedAt || 0);
+    const localTs = Number(localObj._savedAt || 0);
+    // Prefer whichever source was saved more recently
+    if (fileTs > localTs) return Object.assign({}, localObj, fileObj);
+    return Object.assign({}, fileObj, localObj);
   }
 
   let venueOverrides = loadVenueOverrides();
-  countdownMinsOverride = Math.max(10, Math.min(30, parseInt(venueOverrides._countdownMins, 10) || 10));
+  countdownMinsOverride = Math.max(1, Math.min(30, parseInt(venueOverrides._countdownMins, 10) || 10));
   if (!countdownRunning) {
     countdownSecs = getCountdownInitialSecs();
     renderOpeningCountdown();
   }
 
+  function countTunedSlides() {
+    return Object.keys(venueOverrides).filter(k => k.startsWith('s:')).length;
+  }
+
+  function markOverviewTunedDots() {
+    if (!overviewGrid) return;
+    Array.from(overviewGrid.children).forEach((el, i) => {
+      const hasAny = Object.keys(venueOverrides).some(k => k === `s:${i}` || k.startsWith(`s:${i}:`));
+      el.classList.toggle('is-tuned', hasAny);
+    });
+  }
+
   function saveVenueOverrides() {
     try {
+      venueOverrides._savedAt = Date.now();
       localStorage.setItem(VC_STORAGE_KEY, JSON.stringify(venueOverrides));
     } catch (_) {}
+    markOverviewTunedDots();
+    const metaEl = document.getElementById('vcSavedMeta');
+    if (metaEl) metaEl.textContent = `자동 저장됨 · 튜닝된 슬라이드 ${countTunedSlides()}개`;
   }
 
   function getSlideTuneKey(idx = currentIdx) {
@@ -2363,6 +2436,7 @@ const SLIDES_HTML = `
   function isDefaultTune(data) {
     return (
       Math.abs((data.allScale ?? 1) - 1) < 0.001 &&
+      Math.abs((data.gapScale ?? 1) - 1) < 0.001 &&
       Math.abs((data.textScale ?? 1) - 1) < 0.001 &&
       Math.round(data.textX || 0) === 0 &&
       Math.round(data.textY || 0) === 0 &&
@@ -2387,6 +2461,8 @@ const SLIDES_HTML = `
       el.classList.contains('smoke-layer') ||
       el.classList.contains('replay-bar') ||
       el.classList.contains('gold-flash-overlay') ||
+      el.classList.contains('opening-geo-layer') ||
+      el.classList.contains('opening-start-cue') ||
       el.classList.contains('slide-stage');
     const mark = (el, attr) => {
       if (el && !el.classList.contains('slide-stage') && !el.closest('.video-stage')) {
@@ -2522,8 +2598,31 @@ const SLIDES_HTML = `
         return;
       }
 
-      // Specific text targets
-      markAll(root, '.split-tight > div:first-child, .lcd-glide-copy, .lcd-detail-layout > div:last-child, .lever-copy, .rack-header, .rack-compare-col, .carex-copy, .drive-header, .partner-asym-grid, .partner-common-list, .partner-single-wrap, .features-4-grid, .carex-flow-grid, .carex-pl-grid, .warranty-center-wrap, .lineup-title-wrap', 'data-vc-text');
+      // Specific text targets (cards/items split individually so spacing, size, and position can be tuned per item!)
+      markAll(root, '.split-tight > div:first-child, .lcd-glide-copy, .lcd-detail-layout > div:last-child, .lever-copy, .rack-header, .rack-compare-col, .carex-copy, .drive-header, .partner-asym-grid, .partner-single-wrap, .cf-card, .carex-pl-card, .warranty-center-wrap, .lineup-title-wrap', 'data-vc-text');
+
+      // 2x2 crosshair grid cells (S31, S37, S41): wrap inner text so crosshair borders stay fixed & text scales inward toward center!
+      root.querySelectorAll('.features-4-grid .feat-item, .partner-common-list li').forEach(cell => {
+        let inner = cell.querySelector('.vc-cell-inner');
+        if (!inner) {
+          inner = document.createElement('div');
+          inner.className = 'vc-cell-inner';
+          while (cell.firstChild) inner.appendChild(cell.firstChild);
+          cell.appendChild(inner);
+        }
+        mark(inner, 'data-vc-text');
+        const lbl = (inner.querySelector('h3')?.textContent || '항목').trim().slice(0, 10);
+        inner.setAttribute('data-vc-text-label', lbl);
+      });
+
+      // Split S49 .center-stack (2027 XTRON CONFERENCE / 미래를 달리다 / FUTURE RIDE / 감사합니다.) into individual tunable lines
+      const centerStack = root.querySelector('.center-stack');
+      if (centerStack) {
+        Array.from(centerStack.children).forEach(ch => {
+          mark(ch, 'data-vc-text');
+          ch.setAttribute('data-vc-text-center', '1');
+        });
+      }
 
       // Specific image targets (individually indexed so 2+ images can be tuned separately!)
       const multiImgEls = Array.from(root.querySelectorAll(
@@ -2618,24 +2717,38 @@ const SLIDES_HTML = `
         el.setAttribute('data-vc-text-idx', String(idx));
         if (!el.getAttribute('data-vc-text-label')) {
           let lbl = `텍스트 ${idx + 1}`;
-          if (el.classList.contains('features-4-grid')) lbl = '4대 항목';
-          else if (el.classList.contains('carex-flow-grid')) lbl = '주문 절차';
-          else if (el.classList.contains('carex-pl-grid')) lbl = '판매 혜택';
-          else if (el.classList.contains('partner-common-list')) lbl = '공통 혜택';
-          else if (el.classList.contains('warranty-center-wrap')) lbl = '중앙 숫자';
-          else if (el.classList.contains('drive-header') || el.classList.contains('rack-header') || el.classList.contains('lineup-title-wrap')) lbl = '제목';
-          else if (el.classList.contains('rack-compare-col')) lbl = '하중 비교';
-          else if (el.querySelector('h1, h2, h3')) lbl = '제목';
+          if (el.classList.contains('feat-item')) {
+            lbl = (el.querySelector('h3')?.textContent || '항목').trim().slice(0, 10);
+          } else if (el.classList.contains('cf-card')) {
+            lbl = (el.querySelector('.cf-card-t')?.textContent || '단계').trim().slice(0, 10);
+          } else if (el.classList.contains('carex-pl-card')) {
+            lbl = el.classList.contains('is-primary') ? '직접 판매' : '고객 연계';
+          } else if (el.tagName === 'LI' && el.closest('.partner-common-list')) {
+            lbl = (el.querySelector('h3')?.textContent || '혜택').trim().slice(0, 10);
+          } else if (el.classList.contains('warranty-center-wrap')) {
+            lbl = '중앙 숫자';
+          } else if (el.classList.contains('drive-header') || el.classList.contains('rack-header') || el.classList.contains('lineup-title-wrap')) {
+            lbl = '제목';
+          } else if (el.classList.contains('rack-compare-col')) {
+            lbl = '하중 비교';
+          } else if (el.classList.contains('eyebrow')) {
+            lbl = '상단 라벨';
+          } else if (el.closest('.center-stack')) {
+            lbl = (el.textContent || '문구').trim().slice(0, 10);
+          } else if (el.querySelector('h1, h2, h3')) {
+            lbl = '제목';
+          }
           el.setAttribute('data-vc-text-label', lbl);
         }
       });
 
-      // Tag whole-slide scaling target ONLY on children inside .slide-stage (never on .slide-stage itself!)
+      // Tag whole-slide scaling target ONLY on standalone non-parent children inside .slide-stage (never double-scale!)
       Array.from(root.children).forEach(el => {
         if (
           !isFxLayer(el) &&
           !el.hasAttribute('data-vc-text') &&
-          !el.hasAttribute('data-vc-img')
+          !el.hasAttribute('data-vc-img') &&
+          !el.querySelector('[data-vc-text="1"], [data-vc-img="1"]')
         ) {
           el.setAttribute('data-vc-all', '1');
         }
@@ -2646,6 +2759,7 @@ const SLIDES_HTML = `
   function applyTuneToScope(scope, data) {
     if (!scope) return;
     scope.style.setProperty('--vc-all-scale', String(data.allScale ?? 1));
+    scope.style.setProperty('--vc-gap', String(data.gapScale ?? 1));
     scope.style.setProperty('--vc-t-scale', String(data.textScale ?? 1));
     scope.style.setProperty('--vc-t-x', `${Math.round(data.textX || 0)}px`);
     scope.style.setProperty('--vc-t-y', `${Math.round(data.textY || 0)}px`);
@@ -2712,47 +2826,85 @@ const SLIDES_HTML = `
     <div class="tune-head">
       <span class="tune-title">현장 화면 튜닝 (E)</span>
       <span class="tune-target-tag" id="tuneTargetTag">SLIDE 1</span>
+      <button type="button" class="tune-side-btn" id="tuneSideBtn" title="패널 좌/우 위치 전환">⇄</button>
       <button type="button" class="tune-close" id="tuneCloseBtn" title="닫기 (E / ESC)">✕</button>
     </div>
     <div class="tune-hint">
-      조절 즉시 이 브라우저에 자동 저장됩니다.<br>
-      <strong class="t-blue">텍스트</strong>·<strong class="t-green">이미지</strong>를 클릭/드래그하면 개별 선택·이동됩니다.<br>
-      드래그 시 중앙·요소 정렬 자석 <span style="color:#cbd5e1;">(Shift: 자유 이동)</span>
+      조절 즉시 <strong>이 PC에 슬라이드별 자동 저장</strong>됩니다.<br>
+      <strong class="t-blue">텍스트</strong>·<strong class="t-green">이미지</strong> 클릭/드래그 · 라벨 더블클릭: 초기화<br>
+      드래그 시 자석 정렬 <span style="color:#cbd5e1;">(Shift: 자유 이동)</span>
     </div>
+    <div class="tune-video-note" id="vcVideoNote">영상 · 인트로 슬라이드는<br>전체 화면 고정으로 표시됩니다.</div>
     <div class="tune-group" id="vcCountdownGroup" style="display:none;">
       <div class="tune-group-label"><span class="dot" style="background:#f59e0b;"></span>카운트다운 시간 (1번 슬라이드)</div>
-      <div class="tune-row"><label>대기 시간</label><input type="range" id="vcCountdownMins" min="10" max="30" step="1" value="10"><span class="tune-val" id="vcCountdownMinsVal">10분</span></div>
+      <div class="tune-row"><label data-vc-reset="cd" title="더블클릭: 10분 초기화">대기 시간</label><input type="range" id="vcCountdownMins" min="1" max="30" step="1" value="10"><span class="tune-val" id="vcCountdownMinsVal">10분</span></div>
     </div>
-    <div class="tune-group">
+    <div class="tune-group" id="vcAllGroup">
       <div class="tune-group-label"><span class="dot" style="background:#cbd5e1;"></span>슬라이드 전체</div>
-      <div class="tune-row"><label>전체 크기</label><input type="range" id="vcAllScale" min="0.7" max="1.8" step="0.02" value="1"><span class="tune-val" id="vcAllScaleVal">100%</span></div>
+      <div class="tune-row"><label data-vc-reset="allScale" title="더블클릭: 100% 초기화">전체 크기</label><input type="range" id="vcAllScale" min="0.7" max="1.8" step="0.02" value="1"><span class="tune-val" id="vcAllScaleVal">100%</span></div>
+      <div class="tune-row" id="vcGapRow" style="display:none;"><label data-vc-reset="gapScale" title="더블클릭: 100% 초기화">항목 간격</label><input type="range" id="vcGapScale" min="0.35" max="1.8" step="0.05" value="1"><span class="tune-val" id="vcGapScaleVal">100%</span></div>
     </div>
-    <div class="tune-group is-text">
+    <div class="tune-group is-text" id="vcTextGroup">
       <div class="tune-group-label"><span class="dot" style="background:#38bdf8;"></span>텍스트 <span id="vcTextTargetName" style="color:#7dd3fc;font-weight:700;margin-left:auto;">전체</span></div>
       <div class="tune-img-picker tune-text-picker" id="vcTextPicker"></div>
-      <div class="tune-row"><label>크기</label><input type="range" id="vcTextScale" min="0.65" max="2.2" step="0.02" value="1"><span class="tune-val" id="vcTextScaleVal">100%</span></div>
-      <div class="tune-row"><label>좌우 (X)</label><input type="range" id="vcTextX" min="-480" max="480" step="2" value="0"><span class="tune-val" id="vcTextXVal">0px</span></div>
-      <div class="tune-row"><label>상하 (Y)</label><input type="range" id="vcTextY" min="-320" max="320" step="2" value="0"><span class="tune-val" id="vcTextYVal">0px</span></div>
+      <div class="tune-row"><label data-vc-reset="textScale" title="더블클릭: 100% 초기화">크기</label><input type="range" id="vcTextScale" min="0.65" max="2.2" step="0.02" value="1"><span class="tune-val" id="vcTextScaleVal">100%</span></div>
+      <div class="tune-row"><label data-vc-reset="textX" title="더블클릭: 0px 초기화">좌우 (X)</label><input type="range" id="vcTextX" min="-480" max="480" step="2" value="0"><span class="tune-val" id="vcTextXVal">0px</span></div>
+      <div class="tune-row"><label data-vc-reset="textY" title="더블클릭: 0px 초기화">상하 (Y)</label><input type="range" id="vcTextY" min="-320" max="320" step="2" value="0"><span class="tune-val" id="vcTextYVal">0px</span></div>
     </div>
-    <div class="tune-group is-img">
+    <div class="tune-group is-img" id="vcImgGroup">
       <div class="tune-group-label"><span class="dot" style="background:#34d399;"></span>이미지 <span id="vcImgTargetName" style="color:#6ee7b7;font-weight:700;margin-left:auto;">전체</span></div>
       <div class="tune-img-picker" id="vcImgPicker"></div>
-      <div class="tune-row"><label>크기</label><input type="range" id="vcImgScale" min="0.65" max="2.8" step="0.02" value="1"><span class="tune-val" id="vcImgScaleVal">100%</span></div>
-      <div class="tune-row"><label>좌우 (X)</label><input type="range" id="vcImgX" min="-480" max="480" step="2" value="0"><span class="tune-val" id="vcImgXVal">0px</span></div>
-      <div class="tune-row"><label>상하 (Y)</label><input type="range" id="vcImgY" min="-320" max="320" step="2" value="0"><span class="tune-val" id="vcImgYVal">0px</span></div>
+      <div class="tune-row"><label data-vc-reset="imgScale" title="더블클릭: 100% 초기화">크기</label><input type="range" id="vcImgScale" min="0.65" max="2.8" step="0.02" value="1"><span class="tune-val" id="vcImgScaleVal">100%</span></div>
+      <div class="tune-row"><label data-vc-reset="imgX" title="더블클릭: 0px 초기화">좌우 (X)</label><input type="range" id="vcImgX" min="-480" max="480" step="2" value="0"><span class="tune-val" id="vcImgXVal">0px</span></div>
+      <div class="tune-row"><label data-vc-reset="imgY" title="더블클릭: 0px 초기화">상하 (Y)</label><input type="range" id="vcImgY" min="-320" max="320" step="2" value="0"><span class="tune-val" id="vcImgYVal">0px</span></div>
     </div>
     <div class="tune-actions">
-      <button type="button" class="tune-btn is-primary" id="vcExportBtn">USB 저장 (venue-overrides.js)</button>
       <button type="button" class="tune-btn" id="vcResetSlideBtn">현재 초기화</button>
       <button type="button" class="tune-btn is-danger" id="vcResetAllBtn">전체 초기화</button>
+      <button type="button" class="tune-btn is-primary" id="vcExportBtn" title="다른 PC로 옮길 때만 선택적으로 사용">백업 파일 저장 (선택)</button>
     </div>
+    <div class="tune-saved-meta" id="vcSavedMeta"></div>
     <div class="tune-status" id="vcStatus"></div>
   `;
   document.body.appendChild(tunePanel);
 
-  // Stop clicks/drags on panel from advancing slides
-  ['click', 'pointerdown', 'mousedown', 'touchstart'].forEach(evt => {
+  // Restore saved panel side (left/right)
+  try {
+    if (localStorage.getItem(VC_SIDE_KEY) === 'left') tunePanel.classList.add('is-left');
+  } catch (_) {}
+
+  // Prevent focused buttons inside tuning panel from hijacking Space/Enter during rehearsal
+  tunePanel.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const btn = e.target.closest('button');
+    if (btn) setTimeout(() => btn.blur(), 0);
+  });
+  ['pointerdown', 'mousedown', 'touchstart'].forEach(evt => {
     tunePanel.addEventListener(evt, (e) => e.stopPropagation());
+  });
+  document.getElementById('tuneSideBtn')?.addEventListener('click', () => {
+    const isLeft = tunePanel.classList.toggle('is-left');
+    try { localStorage.setItem(VC_SIDE_KEY, isLeft ? 'left' : 'right'); } catch (_) {}
+  });
+  // Double-click any slider label to reset just that single value
+  tunePanel.querySelectorAll('label[data-vc-reset]').forEach(lbl => {
+    lbl.addEventListener('dblclick', () => {
+      const f = lbl.dataset.vcReset;
+      if (f === 'cd') {
+        countdownMinsOverride = 10;
+        delete venueOverrides._countdownMins;
+        stopOpeningCountdown();
+        countdownSecs = getCountdownInitialSecs();
+        renderOpeningCountdown();
+        saveVenueOverrides();
+        syncTunePanelUI();
+      } else if (f === 'allScale' || f === 'gapScale' || f === 'textScale' || f === 'imgScale') {
+        updateTuneField(f, 1);
+      } else {
+        updateTuneField(f, 0);
+      }
+      flashTuneStatus('항목을 기본값으로 되돌렸습니다.');
+    });
   });
 
   const vcUI = {
@@ -2764,6 +2916,9 @@ const SLIDES_HTML = `
     imgTargetName: document.getElementById('vcImgTargetName'),
     allScale: document.getElementById('vcAllScale'),
     allScaleVal: document.getElementById('vcAllScaleVal'),
+    gapRow: document.getElementById('vcGapRow'),
+    gapScale: document.getElementById('vcGapScale'),
+    gapScaleVal: document.getElementById('vcGapScaleVal'),
     textScale: document.getElementById('vcTextScale'),
     textScaleVal: document.getElementById('vcTextScaleVal'),
     textX: document.getElementById('vcTextX'),
@@ -2917,6 +3072,19 @@ const SLIDES_HTML = `
     const st = parseInt(s?.dataset.step || '0', 10);
     if (vcUI.tag) vcUI.tag.textContent = `SLIDE ${currentIdx + 1}` + (hasHistory ? ` · STEP ${st + 1}` : '');
 
+    const isVideoSlide = Boolean(s?.querySelector('.video-stage') || s?.querySelector('#neonIntroFrame'));
+    const vidNote = document.getElementById('vcVideoNote');
+    const allGrp = document.getElementById('vcAllGroup');
+    const txtGrp = document.getElementById('vcTextGroup');
+    const imgGrp = document.getElementById('vcImgGroup');
+    if (vidNote) vidNote.style.display = isVideoSlide ? 'block' : 'none';
+    if (allGrp) allGrp.style.display = isVideoSlide ? 'none' : 'block';
+    if (txtGrp) txtGrp.style.display = isVideoSlide ? 'none' : 'block';
+    if (imgGrp) imgGrp.style.display = isVideoSlide ? 'none' : 'block';
+    const metaEl = document.getElementById('vcSavedMeta');
+    if (metaEl) metaEl.textContent = `자동 저장됨 · 튜닝된 슬라이드 ${countTunedSlides()}개`;
+    markOverviewTunedDots();
+
     if (vcUI.cdGroup) {
       const isCdSlide = Boolean(s?.querySelector('#openingCountdownNum'));
       vcUI.cdGroup.style.display = isCdSlide ? 'block' : 'none';
@@ -2934,6 +3102,13 @@ const SLIDES_HTML = `
     const d = getTuneData(key);
     vcUI.allScale.value = d.allScale;
     vcUI.allScaleVal.textContent = `${Math.round(d.allScale * 100)}%`;
+    if (vcUI.gapRow && vcUI.gapScale && vcUI.gapScaleVal) {
+      const hasGapGrid = Boolean(scope?.querySelector('.features-4-grid, .partner-common-list, .carex-flow-grid, .carex-pl-grid'));
+      vcUI.gapRow.style.display = hasGapGrid ? 'grid' : 'none';
+      const gs = d.gapScale ?? 1;
+      vcUI.gapScale.value = String(gs);
+      vcUI.gapScaleVal.textContent = `${Math.round(gs * 100)}%`;
+    }
 
     const txtItem = (selectedTextIdx !== 'all' && d.textItems && d.textItems[selectedTextIdx]) ? d.textItems[selectedTextIdx] : null;
     const tscale = txtItem ? (txtItem.scale ?? d.textScale ?? 1) : (d.textScale ?? 1);
@@ -2975,6 +3150,15 @@ const SLIDES_HTML = `
       cur.items[selectedImgIdx] = prev;
     } else {
       cur[field] = value;
+      // When dragging the '전체' slider, sync every item's matching property so nothing gets left behind!
+      if (selectedTextIdx === 'all' && cur.textItems && (field === 'textScale' || field === 'textX' || field === 'textY')) {
+        const prop = field === 'textScale' ? 'scale' : (field === 'textX' ? 'x' : 'y');
+        Object.keys(cur.textItems).forEach(k => { cur.textItems[k][prop] = value; });
+      }
+      if (selectedImgIdx === 'all' && cur.items && (field === 'imgScale' || field === 'imgX' || field === 'imgY')) {
+        const prop = field === 'imgScale' ? 'scale' : (field === 'imgX' ? 'x' : 'y');
+        Object.keys(cur.items).forEach(k => { cur.items[k][prop] = value; });
+      }
     }
     cleanTuneEntry(key, cur);
     applyTuneToScope(getTuneScope(), cur);
@@ -2983,6 +3167,7 @@ const SLIDES_HTML = `
   }
 
   vcUI.allScale.addEventListener('input', () => updateTuneField('allScale', parseFloat(vcUI.allScale.value)));
+  vcUI.gapScale?.addEventListener('input', () => updateTuneField('gapScale', parseFloat(vcUI.gapScale.value)));
   vcUI.textScale.addEventListener('input', () => updateTuneField('textScale', parseFloat(vcUI.textScale.value)));
   vcUI.textX.addEventListener('input', () => updateTuneField('textX', parseFloat(vcUI.textX.value)));
   vcUI.textY.addEventListener('input', () => updateTuneField('textY', parseFloat(vcUI.textY.value)));
@@ -2990,7 +3175,7 @@ const SLIDES_HTML = `
   vcUI.imgX.addEventListener('input', () => updateTuneField('imgX', parseFloat(vcUI.imgX.value)));
   vcUI.imgY.addEventListener('input', () => updateTuneField('imgY', parseFloat(vcUI.imgY.value)));
   vcUI.cdMins?.addEventListener('input', () => {
-    const mins = Math.max(10, Math.min(30, parseInt(vcUI.cdMins.value, 10) || 10));
+    const mins = Math.max(1, Math.min(30, parseInt(vcUI.cdMins.value, 10) || 10));
     countdownMinsOverride = mins;
     if (mins === 10) delete venueOverrides._countdownMins;
     else venueOverrides._countdownMins = mins;
@@ -3005,8 +3190,14 @@ const SLIDES_HTML = `
     const willOpen = typeof force === 'boolean' ? force : !tunePanel.classList.contains('open');
     tunePanel.classList.toggle('open', willOpen);
     document.body.classList.toggle('is-tuning', willOpen);
-    if (willOpen) syncTunePanelUI();
-    else { highlightSelectedText(); highlightSelectedImg(); }
+    if (willOpen) {
+      document.body.classList.remove('fs-cursor-hidden');
+      if (fsCursorTimer) { clearTimeout(fsCursorTimer); fsCursorTimer = null; }
+      syncTunePanelUI();
+    } else {
+      highlightSelectedText();
+      highlightSelectedImg();
+    }
   }
 
   document.getElementById('btnTune')?.addEventListener('click', (e) => { e.stopPropagation(); toggleTunePanel(); });
@@ -3029,6 +3220,8 @@ const SLIDES_HTML = `
   });
 
   document.getElementById('vcResetAllBtn')?.addEventListener('click', () => {
+    const cnt = countTunedSlides();
+    if (cnt > 0 && !confirm(`튜닝된 ${cnt}개 슬라이드의 설정을 모두 초기화할까요?`)) return;
     venueOverrides = {};
     selectedTextIdx = 'all';
     selectedImgIdx = 'all';
@@ -3036,6 +3229,7 @@ const SLIDES_HTML = `
     resetOpeningCountdown();
     try { localStorage.removeItem(VC_STORAGE_KEY); } catch (_) {}
     applyAllVenueOverrides();
+    markOverviewTunedDots();
     syncTunePanelUI();
     flashTuneStatus('모든 슬라이드 설정을 초기화했습니다.');
   });
@@ -3296,5 +3490,6 @@ const SLIDES_HTML = `
 
   tagTuneTargets();
   applyAllVenueOverrides();
+  markOverviewTunedDots();
   renderState();
 })();
