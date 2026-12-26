@@ -1269,14 +1269,14 @@ html, body {
 .phone-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--divider); transition: all 0.3s ease; }
 .phone-dot.on { width: 26px; border-radius: 999px; background: var(--accent); }
 
-/* ---------- S34: Partnership ② — Seamless Borderless Asymmetric Comparison ---------- */
+/* ---------- S34: Partnership ② — Quiet 1,000만 원 vs Luminous Spotlight 2,000만 원 ---------- */
 .partner-asym-grid {
     display: grid;
     grid-template-columns: 0.72fr 1.48fr;
-    gap: 0;
+    gap: 3vw;
     align-items: center;
     max-width: 1180px;
-    margin: 7.5vh auto 0;
+    margin: 6.5vh auto 0;
 }
 .partner-tier-anchor {
     display: flex;
@@ -1284,34 +1284,45 @@ html, body {
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 5vh 3vw;
-    border-right: 1px solid var(--divider);
-    opacity: 0.62;
+    padding: 5vh 2vw;
+    opacity: 0.56;
 }
 .tier-anchor-amount {
-    font-size: clamp(26px, 2.5vw, 42px);
+    font-size: clamp(24px, 2.3vw, 38px);
     font-weight: 800;
     color: var(--text-secondary);
     letter-spacing: -0.02em;
 }
 .tier-anchor-sub {
     margin-top: 1.4vh;
-    font-size: clamp(16px, 1.35vw, 22px);
+    font-size: clamp(16px, 1.3vw, 21px);
     font-weight: 600;
     color: var(--text-muted);
 }
 .partner-tier-hero {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 4vh 4vw;
+    padding: 5.5vh 4vw;
+    min-height: 38vh;
+    border-radius: 30px;
+    background: radial-gradient(ellipse 90% 80% at 50% 40%, rgba(56, 189, 248, 0.16) 0%, rgba(37, 99, 235, 0.08) 55%, rgba(15, 23, 42, 0.25) 100%);
+    border: 1.5px solid rgba(56, 189, 248, 0.48);
+    box-shadow: 0 24px 68px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+}
+[data-theme="light"] .partner-tier-hero {
+    background: radial-gradient(ellipse 90% 80% at 50% 40%, rgba(0, 102, 204, 0.12) 0%, rgba(56, 189, 248, 0.06) 60%, rgba(255, 255, 255, 0.85) 100%);
+    border-color: rgba(0, 102, 204, 0.42);
+    box-shadow: 0 22px 54px rgba(0, 102, 204, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .tier-hero-amount {
     font-size: clamp(34px, 3.3vw, 54px);
     font-weight: 900;
-    color: var(--text-primary);
+    color: var(--accent);
     letter-spacing: -0.025em;
     margin-bottom: 2.6vh;
 }
