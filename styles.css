@@ -2226,7 +2226,7 @@ body.is-fullscreen.fs-cursor-hidden * {
 }
 .slide-stage .max-text-name { font-size: 54px; color: var(--accent); }
 .slide-stage .max-text-sub {
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 600;
     color: var(--text-secondary);
     letter-spacing: -0.01em;

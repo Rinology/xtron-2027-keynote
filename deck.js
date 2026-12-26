@@ -478,10 +478,10 @@ const SLIDES_HTML = `
     </div>
     <div class="max-stage-body">
       <div class="max-existing-4 is-text-only">
-        <div class="max-text-item"><div class="max-text-name">프로 맥스</div><div class="max-text-sub">20″ 풀서스펜션</div></div>
-        <div class="max-text-item"><div class="max-text-name">프로 미니 맥스</div><div class="max-text-sub">16″ 컴팩트 폴딩</div></div>
-        <div class="max-text-item"><div class="max-text-name">시티 맥스</div><div class="max-text-sub">20″ 도심형 스텝스루</div></div>
-        <div class="max-text-item"><div class="max-text-name">투어 맥스</div><div class="max-text-sub">20″ 장거리 투어링</div></div>
+        <div class="max-text-item"><div class="max-text-name">프로 맥스</div><div class="max-text-sub">새로운 표준</div></div>
+        <div class="max-text-item"><div class="max-text-name">프로 미니 맥스</div><div class="max-text-sub">컴팩트 폴딩</div></div>
+        <div class="max-text-item"><div class="max-text-name">시티 맥스</div><div class="max-text-sub">3.0 팻타이어 적용</div></div>
+        <div class="max-text-item"><div class="max-text-name">투어 맥스</div><div class="max-text-sub">편리한 탑승</div></div>
       </div>
       <div class="max-new-2">
         <div class="max-new-pair">
