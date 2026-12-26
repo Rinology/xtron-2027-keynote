@@ -2349,15 +2349,20 @@ body.is-fullscreen.fs-cursor-hidden * {
     align-items: center;
     justify-content: center;
 }
+.slide-stage .eqfat-clean-split .eqfat-copy {
+    position: relative;
+    z-index: 3;
+}
 .slide-stage .eqfat-clean-visual.is-studio {
     position: relative;
     width: 1120px;
     height: 740px;
-    margin-left: -200px;
+    margin-left: -460px;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: visible;
+    pointer-events: none;
 }
 .slide-stage .eqfat-studio-card {
     width: 100%;
