@@ -301,6 +301,7 @@ const SLIDES_HTML = `
     <div class="lever-wrap">
       <div class="lever-visual">
         <img src="assets/images/xauto_shift_lever.png" alt="X AUTO 전자 변속 레버">
+        <img src="assets/images/xauto_shift_lever.png" alt="" aria-hidden="true" class="lever-grip-blur">
       </div>
       <div class="lever-copy">
         <h2 class="lever-title auto-in d1">엄지 하나로 조작하는<br><span class="accent-text">전자 변속 레버</span></h2>
