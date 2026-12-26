@@ -147,8 +147,8 @@
 <div id="hud">
   <button id="btn-play">Pause</button>
   <button id="btn-restart">Restart</button>
-  <input id="scrubber" type="range" min="0" max="75" step="0.01" value="0">
-  <span id="time-readout">00.00 / 75.00s</span>
+  <input id="scrubber" type="range" min="0" max="81" step="0.01" value="0">
+  <span id="time-readout">00.00 / 81.00s</span>
   <span id="scene-tag">01 OPENING</span>
   <button id="btn-fs">Fullscreen</button>
 </div>
@@ -161,8 +161,8 @@
   const canvas = document.getElementById('stage');
   const ctx = canvas.getContext('2d', { alpha: false });
   const W = 1920, H = 1080, CX = W / 2, CY = H / 2;
-  const PRE_INTRO = 0.0;
-  const DURATION = 75.0; // Clean 75s Neon Intro (no glitch pre-intro)
+  const PRE_INTRO = 6.0;
+  const DURATION = 81.0; // 6s silent 2D typography pre-intro + 75s Neon Intro
 
   // High-res upscaled XTRON x qualisports brand logo + XTRON glitch pre-intro logos
   const logoImg = new Image();
@@ -2183,7 +2183,7 @@
   // Master Dispatcher & HUD Controls
   // =========================================================================
   function getSceneName(t) {
-    if (t < PRE_INTRO) return '00 XTRON LOGO GLITCH';
+    if (t < PRE_INTRO) return '00 OPENING TYPOGRAPHY';
     const mt = t - PRE_INTRO;
     if (mt < 2.0)  return '00 COSMIC WARP LAUNCH';
     if (mt < 10.0) return '01 OPENING · 10년의 이야기';
@@ -2195,6 +2195,146 @@
     return '07 FUTURE RIDE FINALE';
   }
 
+  // Silent 6s 2D Motion Typography Pre-Intro on the EXACT SAME unified cosmic warp canvas
+  function renderPreIntroTypography(t) {
+    // Same cosmic radial background + stars + hyperspeed + central flare as 00 COSMIC WARP LAUNCH
+    const bgRadius = Math.hypot(fullW, fullH) * 0.56;
+    const bg = ctx.createRadialGradient(CX, CY - 30, 40, CX, CY, bgRadius);
+    bg.addColorStop(0, 'rgb(8, 22, 48)');
+    bg.addColorStop(0.5, 'rgb(4, 10, 26)');
+    bg.addColorStop(1, 'rgb(2, 4, 11)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(fullX, fullY, fullW, fullH);
+
+    // Continuous rainbow starfield & hyperspeed seamlessly flowing into mt=0
+    const starA = smoothstep(t, 0.0, 1.0) * 0.88;
+    drawStars(t, starA, 48, 'rainbow');
+    const warpA = smoothstep(t, 0.05, 1.1) * 0.76;
+    drawHyperspeed(t, warpA, 1.0);
+    const flareR = lerp(42, 130, smoothstep(t, 0.0, 5.95));
+    drawStarFlare(CX, CY, flareR, '#7dd3fc', smoothstep(t, 0.1, 1.4) * 0.42, 4.4);
+
+    // ---- Cue 1 (0.35s ~ 2.10s): "지금부터" — crisp scale/tracking snap + center-out neon underline ----
+    if (t >= 0.30 && t <= 2.15) {
+      const pIn = easeOutExpo(norm(t, 0.35, 1.05));
+      const pOut = easeInCubic(norm(t, 1.65, 2.10));
+      const a = smoothstep(t, 0.35, 0.65) * (1 - pOut);
+      if (a > 0.01) {
+        ctx.save();
+        ctx.translate(CX, CY + lerp(34, 0, pIn) - pOut * 36);
+        const sc = lerp(1.18, 1.0, pIn) * lerp(1.0, 0.94, pOut);
+        ctx.scale(sc, sc);
+        ctx.globalAlpha = a;
+        ctx.font = '900 108px "Paperozi", "Pretendard", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.38)';
+        ctx.shadowBlur = 32;
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText('지금부터', 0, -6);
+
+        // 2D neon underline expanding from center outward
+        const lineW = lerp(0, 360, easeOutCubic(norm(t, 0.45, 1.15))) * (1 - pOut);
+        const lg = ctx.createLinearGradient(-lineW / 2, 0, lineW / 2, 0);
+        lg.addColorStop(0, 'rgba(56,189,248,0)');
+        lg.addColorStop(0.5, 'rgba(186,230,253,0.95)');
+        lg.addColorStop(1, 'rgba(56,189,248,0)');
+        ctx.fillStyle = lg;
+        ctx.fillRect(-lineW / 2, 62, lineW, 4);
+        ctx.restore();
+      }
+    }
+
+    // ---- Cue 2 (2.05s ~ 4.15s): "2027 엑스트론 컨퍼런스를" — L->R mask wipe + light sweep ----
+    if (t >= 2.00 && t <= 4.20) {
+      const pReveal = easeOutExpo(norm(t, 2.05, 2.90));
+      const pOut = easeInCubic(norm(t, 3.65, 4.15));
+      const a = smoothstep(t, 2.05, 2.30) * (1 - pOut);
+      if (a > 0.01) {
+        const boxW = 1480;
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.translate(CX - pOut * 60, CY);
+        // Clip wipe mask left -> right
+        ctx.beginPath();
+        ctx.rect(-boxW / 2, -110, boxW * pReveal, 220);
+        ctx.clip();
+
+        ctx.font = '900 94px "Paperozi", "Pretendard", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const tg = ctx.createLinearGradient(-560, 0, 560, 0);
+        tg.addColorStop(0, '#e0f2fe');
+        tg.addColorStop(0.45, '#38bdf8');
+        tg.addColorStop(1, '#7dd3fc');
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.45)';
+        ctx.shadowBlur = 34;
+        ctx.fillStyle = tg;
+        ctx.fillText('2027 엑스트론 컨퍼런스를', 0, 0);
+
+        // Moving 2D diagonal light sheen across text
+        const sheenX = lerp(-boxW * 0.55, boxW * 0.55, norm(t, 2.35, 3.55));
+        const sg = ctx.createLinearGradient(sheenX - 110, 0, sheenX + 110, 0);
+        sg.addColorStop(0, 'rgba(255,255,255,0)');
+        sg.addColorStop(0.5, 'rgba(255,255,255,0.65)');
+        sg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.globalCompositeOperation = 'source-atop';
+        ctx.fillStyle = sg;
+        ctx.fillRect(-boxW / 2, -110, boxW, 220);
+        ctx.restore();
+
+        // Crisp leading vertical laser edge during wipe
+        if (pReveal > 0.02 && pReveal < 0.98) {
+          const edgeX = CX - boxW / 2 + boxW * pReveal;
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = a * 0.8;
+          ctx.fillStyle = '#bae6fd';
+          ctx.fillRect(edgeX - 2, CY - 70, 4, 140);
+          ctx.restore();
+        }
+      }
+    }
+
+    // ---- Cue 3 (4.08s ~ 6.00s): "시작합니다" — elastic pop + horizontal anamorphic flare burst ----
+    if (t >= 4.05 && t <= 6.02) {
+      const pIn = easeOutBack(norm(t, 4.10, 4.78));
+      const pOut = easeInCubic(norm(t, 5.42, 5.95));
+      const a = smoothstep(t, 4.10, 4.32) * (1 - pOut);
+      if (a > 0.01) {
+        ctx.save();
+        ctx.translate(CX, CY);
+        const sc = lerp(0.76, 1.0, pIn) * lerp(1.0, 1.24, pOut);
+        ctx.scale(sc, sc);
+        ctx.globalAlpha = a;
+        ctx.font = '900 124px "Paperozi", "Pretendard", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.58)';
+        ctx.shadowBlur = 46;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('시작합니다', 0, 0);
+        ctx.restore();
+
+        // Horizontal flare burst right on word landing
+        const burstA = windowFade(t, 4.10, 4.25, 4.55, 5.35) * 0.72;
+        if (burstA > 0.01) {
+          drawStarFlare(CX, CY, lerp(110, 320, easeOutCubic(norm(t, 4.10, 4.85))), '#7dd3fc', burstA, 6.2);
+        }
+      }
+    }
+
+    // Gentle light bloom right at 5.75s -> 6.00s bridging directly into music + main intro
+    if (t > 5.70) {
+      const b = smoothstep(t, 5.70, 6.00);
+      ctx.save();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.globalAlpha = b * 0.45;
+      ctx.fillRect(fullX, fullY, fullW, fullH);
+      ctx.restore();
+    }
+  }
+
   function renderFrame(t) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#060b14';
@@ -2202,7 +2342,7 @@
     ctx.save();
     ctx.setTransform(viewDpr * stageScale, 0, 0, viewDpr * stageScale, viewDpr * stageOx, viewDpr * stageOy);
     if (t < PRE_INTRO) {
-      renderXtronGlitchPreIntro(t);
+      renderPreIntroTypography(t);
       ctx.restore();
       return;
     }
@@ -2247,6 +2387,8 @@
   const isExportMode = urlParams.get('export') === '1';
   const isEmbedMode = urlParams.get('embed') === '1';
   let embedEndedNotified = false;
+  let embedBgmCued = false;
+  let lastParentTimePush = 0;
 
   // Responsive viewport scaling: fills 100% of any aspect ratio (16:9, 16:10, 21:9) with zero crop or black bars
   let viewW = W, viewH = H, viewDpr = 1;
@@ -2296,8 +2438,14 @@
 
   function syncAudio(playNow) {
     if (!bgmAudio || isExportMode || isEmbedMode) return;
-    if (Math.abs((bgmAudio.currentTime || 0) - currentTime) > 0.15) {
-      try { bgmAudio.currentTime = clamp(currentTime, 0, DURATION); } catch (_) {}
+    if (currentTime < PRE_INTRO) {
+      bgmAudio.pause();
+      try { if (bgmAudio.currentTime !== 0) bgmAudio.currentTime = 0; } catch (_) {}
+      return;
+    }
+    const targetAudioT = clamp(currentTime - PRE_INTRO, 0, DURATION - PRE_INTRO);
+    if (Math.abs((bgmAudio.currentTime || 0) - targetAudioT) > 0.15) {
+      try { bgmAudio.currentTime = targetAudioT; } catch (_) {}
     }
     if (playNow) bgmAudio.play().catch(() => {});
     else bgmAudio.pause();
@@ -2315,10 +2463,21 @@
     const dt = Math.min((ts - lastTs) / 1000, 0.05);
     lastTs = ts;
     if (playing) {
-      if (bgmAudio && !bgmAudio.paused && !bgmAudio.ended && bgmAudio.readyState >= 2) {
-        currentTime = Math.min(bgmAudio.currentTime, DURATION);
+      if (!isEmbedMode && bgmAudio && currentTime >= PRE_INTRO && !bgmAudio.paused && !bgmAudio.ended && bgmAudio.readyState >= 2) {
+        currentTime = Math.min(PRE_INTRO + bgmAudio.currentTime, DURATION);
       } else {
         currentTime += dt;
+        if (!isEmbedMode && currentTime >= PRE_INTRO && bgmAudio && bgmAudio.paused && !bgmAudio.ended) {
+          syncAudio(true);
+        }
+      }
+      if (isEmbedMode && !embedBgmCued && currentTime >= PRE_INTRO) {
+        embedBgmCued = true;
+        try { window.parent.postMessage({ type: 'neonCueBgm' }, '*'); } catch (_) {}
+      }
+      if (isEmbedMode && ts - lastParentTimePush > 180) {
+        lastParentTimePush = ts;
+        try { window.parent.postMessage({ type: 'neonTime', time: currentTime, duration: DURATION }, '*'); } catch (_) {}
       }
       if (currentTime >= DURATION) {
         currentTime = DURATION;
@@ -2339,7 +2498,7 @@
     window.addEventListener('message', (e) => {
       const msg = e.data && e.data.type;
       if (msg === 'neonPlay') {
-        if (currentTime >= DURATION - 0.05) currentTime = 0;
+        if (currentTime >= DURATION - 0.05) { currentTime = 0; embedBgmCued = false; }
         embedEndedNotified = false;
         playing = true;
         syncAudio(true);
@@ -2347,25 +2506,28 @@
         playing = false;
         syncAudio(false);
       } else if (msg === 'neonToggle') {
-        if (currentTime >= DURATION - 0.05) currentTime = 0;
+        if (currentTime >= DURATION - 0.05) { currentTime = 0; embedBgmCued = false; }
         embedEndedNotified = false;
         playing = !playing;
         syncAudio(playing);
       } else if (msg === 'neonRestart') {
         currentTime = 0;
         embedEndedNotified = false;
+        embedBgmCued = false;
         playing = true;
         syncAudio(true);
       } else if (msg === 'neonStop') {
         playing = false;
         currentTime = 0;
         embedEndedNotified = false;
+        embedBgmCued = false;
         syncAudio(false);
       } else if (msg === 'neonSeek') {
         const target = Number(e.data.time);
         if (Number.isFinite(target)) {
           currentTime = clamp(target, 0, DURATION);
           embedEndedNotified = false;
+          embedBgmCued = currentTime >= PRE_INTRO;
           renderFrame(currentTime);
           updateHUD();
         }

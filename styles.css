@@ -1702,6 +1702,30 @@ body.is-tuning .progress-track,
     pointer-events: none;
     transition: height 0.9s ease-out, opacity 0.9s ease-out;
 }
+/* Proportional snow cap accumulating right on top of the countdown digits (1m -> 1m, 30m -> 30m) */
+.cd-num-snow-wrap {
+    position: relative;
+    display: inline-block;
+}
+.cd-snow-cap {
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    top: -0.05em;
+    height: 36px;
+    pointer-events: none;
+    z-index: 3;
+    transform-origin: center bottom;
+    transform: scaleY(calc(var(--snow-progress, 0)));
+    opacity: calc(var(--snow-progress, 0) * 1.12);
+    transition: transform 0.95s ease-out, opacity 0.95s ease-out;
+    filter: drop-shadow(0 2px 8px rgba(186, 230, 253, 0.55));
+}
+.cd-snow-cap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
 @keyframes snowFall {
     0%   { transform: translate3d(0, -10px, 0); opacity: 0; }
     10%  { opacity: var(--sn-a, 0.55); }
@@ -2862,6 +2886,43 @@ body.is-tuning [data-vc-img="1"].vc-selected {
     text-align: right;
     color: #f1f5f9;
     font-variant-numeric: tabular-nums;
+}
+.tune-num-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    font-size: 10.5px;
+    color: #94a3b8;
+    font-weight: 700;
+}
+.tune-num-input {
+    width: 42px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    color: #f1f5f9;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: right;
+    padding: 2px 4px;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    -moz-appearance: textfield;
+}
+.tune-num-input::-webkit-outer-spin-button,
+.tune-num-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.tune-num-input:focus {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+}
+.tune-group.is-img .tune-num-input:focus {
+    border-color: #34d399;
+    background: rgba(52, 211, 153, 0.14);
 }
 .tune-actions {
     display: grid;

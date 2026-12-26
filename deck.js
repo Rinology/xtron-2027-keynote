@@ -23,7 +23,14 @@ const SLIDES_HTML = `
       </svg>
     </div>
     <div class="opening-countdown-wrap" id="openingCountdownWrap" style="text-align:center;position:relative;z-index:2;">
-      <div class="hero-title auto-in d1" id="openingCountdownNum" style="font-size:clamp(64px,11vmin,168px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
+      <div class="cd-num-snow-wrap">
+        <div class="cd-snow-cap" aria-hidden="true">
+          <svg viewBox="0 0 600 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8,36 C26,14 68,18 98,24 C132,6 184,12 222,22 C258,4 316,10 356,22 C398,6 452,14 494,24 C532,14 568,18 592,36 C560,39 48,39 8,36 Z" fill="rgba(224,242,254,0.92)" stroke="rgba(125,211,252,0.75)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="hero-title auto-in d1" id="openingCountdownNum" style="font-size:clamp(64px,11vmin,168px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
+      </div>
       <div class="slide-sub auto-in d2" style="margin-top:2vh;letter-spacing:-0.01em;">잠시후 27년 엑스트론 컨퍼런스가 시작됩니다</div>
     </div>
     <canvas class="opening-warp-canvas" id="openingWarpCanvas" aria-hidden="true"></canvas>
@@ -1388,11 +1395,12 @@ const SLIDES_HTML = `
     const mm = Math.floor(countdownSecs / 60);
     const ss = countdownSecs % 60;
     if (countdownEl) countdownEl.textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-    if (snowLayer) {
-      const total = getCountdownInitialSecs();
-      const prog = total > 0 ? Math.max(0, Math.min(1, 1 - countdownSecs / total)) : 0;
-      snowLayer.style.setProperty('--snow-progress', prog.toFixed(4));
-    }
+    const total = getCountdownInitialSecs();
+    const prog = total > 0 ? Math.max(0, Math.min(1, 1 - countdownSecs / total)) : 0;
+    const progStr = prog.toFixed(4);
+    if (snowLayer) snowLayer.style.setProperty('--snow-progress', progStr);
+    const cdWrap = document.getElementById('openingCountdownWrap');
+    if (cdWrap) cdWrap.style.setProperty('--snow-progress', progStr);
     if (countdownStartBtn) {
       countdownStartBtn.textContent = countdownRunning ? '일시정지' : '시작';
       countdownStartBtn.classList.toggle('active-mode', countdownRunning);
@@ -1417,43 +1425,13 @@ const SLIDES_HTML = `
     const cdSlide = countdownEl?.closest('.slide');
     cdSlide?.classList.add('opening-starting');
     snowLayer?.classList.remove('active');
-    openingStartCueEl?.classList.add('show');
-
-    // Step 1: "지금부터" + silent warp backdrop begins simultaneously
-    countdownCueTimers.push(setTimeout(() => {
-      startOpeningWarp();
-      cueLines[0]?.classList.add('show');
-    }, 450));
-    countdownCueTimers.push(setTimeout(() => {
-      cueLines[0]?.classList.remove('show');
-      cueLines[0]?.classList.add('fade-out');
-    }, 2100));
-
-    // Step 2: "2027 엑스트론 컨퍼런스를"
-    countdownCueTimers.push(setTimeout(() => {
-      cueLines[1]?.classList.add('show');
-    }, 2650));
-    countdownCueTimers.push(setTimeout(() => {
-      cueLines[1]?.classList.remove('show');
-      cueLines[1]?.classList.add('fade-out');
-    }, 4550));
-
-    // Step 3: "시작합니다"
-    countdownCueTimers.push(setTimeout(() => {
-      cueLines[2]?.classList.add('show');
-    }, 5100));
-    countdownCueTimers.push(setTimeout(() => {
-      cueLines[2]?.classList.remove('show');
-      cueLines[2]?.classList.add('fade-out');
-    }, 6800));
-
-    // Handoff straight into the neon intro video + music
+    // Hand straight off to intro-glossy-neon.html (which now contains the unified 6s silent 2D typography pre-intro)
     countdownLaunchTimer = setTimeout(() => {
       clearOpeningCue();
       if (slides[currentIdx]?.querySelector('#openingCountdownNum')) {
         goToSlide(currentIdx + 1, 0);
       }
-    }, 7600);
+    }, 450);
   }
   function startOpeningCountdown(reset = false) {
     stopOpeningCountdown();
@@ -1469,7 +1447,7 @@ const SLIDES_HTML = `
     countdownInterval = setInterval(() => {
       if (countdownSecs > 0) countdownSecs -= 1;
       renderOpeningCountdown();
-      if (countdownSecs > 0 && countdownSecs <= 10) {
+      if (countdownSecs > 0 && countdownSecs <= 3) {
         playCountdownTick(false);
       }
       if (countdownSecs <= 0) {
@@ -1497,34 +1475,45 @@ const SLIDES_HTML = `
   const neonPlayBtn = document.getElementById('btnNeonPlay');
   const neonProgFill = document.getElementById('neonProgFill');
   const neonTimeTxt = document.getElementById('neonTimeTxt');
-  const NEON_DUR = 75;
+  const NEON_PRE_INTRO = 6.0;
+  const NEON_DUR = 81.0;
+  let neonVirtualTime = 0;
   function fmtNeonTime(sec) {
     const s = Math.max(0, Math.floor(sec || 0));
     const m = Math.floor(s / 60);
     return `${m}:${String(s % 60).padStart(2, '0')}`;
   }
   function updateNeonProgressUI() {
-    const dur = (Number.isFinite(neonAudio.duration) && neonAudio.duration > 1) ? neonAudio.duration : NEON_DUR;
-    const cur = Math.min(dur, neonAudio.currentTime || 0);
-    if (neonProgFill) neonProgFill.style.width = `${(cur / dur) * 100}%`;
-    if (neonTimeTxt) neonTimeTxt.textContent = `${fmtNeonTime(cur)} / ${fmtNeonTime(dur)}`;
-    if (neonPlayBtn) neonPlayBtn.textContent = (neonPlaying && !neonAudio.paused) ? '❚❚' : '▶';
+    const cur = Math.min(NEON_DUR, neonVirtualTime || 0);
+    if (neonProgFill) neonProgFill.style.width = `${(cur / NEON_DUR) * 100}%`;
+    if (neonTimeTxt) neonTimeTxt.textContent = `${fmtNeonTime(cur)} / ${fmtNeonTime(NEON_DUR)}`;
+    if (neonPlayBtn) neonPlayBtn.textContent = neonPlaying ? '❚❚' : '▶';
   }
-  neonAudio.addEventListener('timeupdate', updateNeonProgressUI);
+  neonAudio.addEventListener('timeupdate', () => {
+    if (!neonAudio.paused) {
+      neonVirtualTime = NEON_PRE_INTRO + (neonAudio.currentTime || 0);
+      updateNeonProgressUI();
+    }
+  });
   neonAudio.addEventListener('loadedmetadata', updateNeonProgressUI);
 
   function postToNeon(type) {
     try { neonFrame?.contentWindow?.postMessage({ type }, '*'); } catch (_) {}
   }
   function playNeonIntro(restart = false) {
-    if (restart || neonAudio.ended || neonAudio.currentTime >= 74.9) {
-      neonAudio.currentTime = 0;
+    if (restart || neonAudio.ended || neonVirtualTime >= NEON_DUR - 0.1) {
+      neonVirtualTime = 0;
+      neonAudio.pause();
+      try { neonAudio.currentTime = 0; } catch (_) {}
       postToNeon('neonRestart');
+      neonPlaying = true;
     } else {
       postToNeon('neonPlay');
+      neonPlaying = true;
+      if (neonVirtualTime >= NEON_PRE_INTRO) {
+        neonAudio.play().catch(() => {});
+      }
     }
-    neonPlaying = true;
-    neonAudio.play().catch(() => {});
     updateNeonProgressUI();
   }
   function pauseNeonIntro() {
@@ -1535,6 +1524,7 @@ const SLIDES_HTML = `
   }
   function stopNeonIntro() {
     neonPlaying = false;
+    neonVirtualTime = 0;
     neonAudio.pause();
     try { neonAudio.currentTime = 0; } catch (_) {}
     postToNeon('neonStop');
@@ -1544,7 +1534,7 @@ const SLIDES_HTML = `
 
   document.getElementById('btnNeonPlay')?.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (neonPlaying && !neonAudio.paused) pauseNeonIntro();
+    if (neonPlaying) pauseNeonIntro();
     else playNeonIntro(false);
   });
   document.getElementById('btnNeonRestart')?.addEventListener('click', (e) => {
@@ -1555,13 +1545,19 @@ const SLIDES_HTML = `
   // Interactive seeking (click & drag) on the Slide 1 intro progress bar
   const neonProgTrack = document.querySelector('.neon-prog-track');
   function seekNeonByRatio(ratio) {
-    const dur = (Number.isFinite(neonAudio.duration) && neonAudio.duration > 1) ? neonAudio.duration : NEON_DUR;
     const clamped = Math.max(0, Math.min(1, ratio));
-    const target = clamped * dur;
-    try { neonAudio.currentTime = target; } catch (_) {}
+    const target = clamped * NEON_DUR;
+    neonVirtualTime = target;
     try { neonFrame?.contentWindow?.postMessage({ type: 'neonSeek', time: target }, '*'); } catch (_) {}
+    if (target < NEON_PRE_INTRO) {
+      neonAudio.pause();
+      try { neonAudio.currentTime = 0; } catch (_) {}
+    } else {
+      try { neonAudio.currentTime = target - NEON_PRE_INTRO; } catch (_) {}
+      if (neonPlaying) neonAudio.play().catch(() => {});
+    }
     if (neonProgFill) neonProgFill.style.width = `${clamped * 100}%`;
-    if (neonTimeTxt) neonTimeTxt.textContent = `${fmtNeonTime(target)} / ${fmtNeonTime(dur)}`;
+    if (neonTimeTxt) neonTimeTxt.textContent = `${fmtNeonTime(target)} / ${fmtNeonTime(NEON_DUR)}`;
   }
   if (neonProgTrack) {
     let neonScrubbing = false;
@@ -1598,7 +1594,19 @@ const SLIDES_HTML = `
     }
   });
   window.addEventListener('message', (e) => {
-    if (e.data && e.data.type === 'neonIntroEnded') {
+    if (!e.data) return;
+    if (e.data.type === 'neonCueBgm') {
+      if (neonPlaying && slides[currentIdx]?.querySelector('#neonIntroFrame')) {
+        try { neonAudio.currentTime = 0; } catch (_) {}
+        neonAudio.play().catch(() => {});
+      }
+    } else if (e.data.type === 'neonTime') {
+      const t = Number(e.data.time);
+      if (Number.isFinite(t)) {
+        neonVirtualTime = t;
+        updateNeonProgressUI();
+      }
+    } else if (e.data.type === 'neonIntroEnded') {
       neonPlaying = false;
       neonAudio.pause();
       if (slides[currentIdx]?.querySelector('#neonIntroFrame')) {
@@ -2518,6 +2526,11 @@ const SLIDES_HTML = `
     if (!e.target.closest('button') && !e.target.closest('.video-controls-bar')) next();
   });
   window.addEventListener('keydown', (e) => {
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+      if (e.key === 'Escape') { e.target.blur(); }
+      return;
+    }
     if (overviewModal.classList.contains('open')) { if (e.key === 'Escape' || e.key.toLowerCase() === 'g') overviewModal.classList.remove('open'); return; }
     if (e.key === 'Escape' && document.body.classList.contains('is-tuning')) { e.preventDefault(); toggleTunePanel(false); return; }
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
@@ -3086,22 +3099,22 @@ const SLIDES_HTML = `
     </div>
     <div class="tune-group" id="vcAllGroup">
       <div class="tune-group-label"><span class="dot" style="background:#cbd5e1;"></span>슬라이드 전체</div>
-      <div class="tune-row"><label data-vc-reset="allScale" title="더블클릭: 100% 초기화">전체 크기</label><input type="range" id="vcAllScale" min="0.7" max="1.8" step="0.02" value="1"><span class="tune-val" id="vcAllScaleVal">100%</span></div>
-      <div class="tune-row" id="vcGapRow" style="display:none;"><label data-vc-reset="gapScale" title="더블클릭: 100% 초기화">항목 간격</label><input type="range" id="vcGapScale" min="0.35" max="1.8" step="0.05" value="1"><span class="tune-val" id="vcGapScaleVal">100%</span></div>
+      <div class="tune-row"><label data-vc-reset="allScale" title="더블클릭: 100% 초기화">전체 크기</label><input type="range" id="vcAllScale" min="0.7" max="1.8" step="0.02" value="1"><span class="tune-num-wrap"><input type="number" class="tune-num-input" id="vcAllScaleVal" min="70" max="180" step="1" value="100">%</span></div>
+      <div class="tune-row" id="vcGapRow" style="display:none;"><label data-vc-reset="gapScale" title="더블클릭: 100% 초기화">항목 간격</label><input type="range" id="vcGapScale" min="0.35" max="1.8" step="0.05" value="1"><span class="tune-num-wrap"><input type="number" class="tune-num-input" id="vcGapScaleVal" min="35" max="180" step="1" value="100">%</span></div>
     </div>
     <div class="tune-group is-text" id="vcTextGroup">
       <div class="tune-group-label"><span class="dot" style="background:#38bdf8;"></span>텍스트 <span id="vcTextTargetName" style="color:#7dd3fc;font-weight:700;margin-left:auto;">전체</span></div>
       <div class="tune-img-picker tune-text-picker" id="vcTextPicker"></div>
-      <div class="tune-row"><label data-vc-reset="textScale" title="더블클릭: 100% 초기화">크기</label><input type="range" id="vcTextScale" min="0.65" max="2.2" step="0.02" value="1"><span class="tune-val" id="vcTextScaleVal">100%</span></div>
-      <div class="tune-row"><label data-vc-reset="textX" title="더블클릭: 0px 초기화">좌우 (X)</label><input type="range" id="vcTextX" min="-480" max="480" step="2" value="0"><span class="tune-val" id="vcTextXVal">0px</span></div>
-      <div class="tune-row"><label data-vc-reset="textY" title="더블클릭: 0px 초기화">상하 (Y)</label><input type="range" id="vcTextY" min="-320" max="320" step="2" value="0"><span class="tune-val" id="vcTextYVal">0px</span></div>
+      <div class="tune-row"><label data-vc-reset="textScale" title="더블클릭: 100% 초기화">크기</label><input type="range" id="vcTextScale" min="0.65" max="2.2" step="0.02" value="1"><span class="tune-num-wrap"><input type="number" class="tune-num-input" id="vcTextScaleVal" min="65" max="220" step="1" value="100">%</span></div>
+      <div class="tune-row"><label data-vc-reset="textX" title="더블클릭: 0px 초기화">좌우 (X)</label><input type="range" id="vcTextX" min="-480" max="480" step="2" value="0"><span class="tune-num-wrap"><input type="number" class="tune-num-input" id="vcTextXVal" min="-480" max="480" step="1" value="0">px</span></div>
+      <div class="tune-row"><label data-vc-reset="textY" title="더블클릭: 0px 초기화">상하 (Y)</label><input type="range" id="vcTextY" min="-320" max="320" step="2" value="0"><span class="tune-num-wrap"><input type="number" class="tune-num-input" id="vcTextYVal" min="-320" max="320" step="1" value="0">px</span></div>
     </div>
     <div class="tune-group is-img" id="vcImgGroup">
       <div class="tune-group-label"><span class="dot" style="background:#34d399;"></span>이미지 <span id="vcImgTargetName" style="color:#6ee7b7;font-weight:700;margin-left:auto;">전체</span></div>
       <div class="tune-img-picker" id="vcImgPicker"></div>
-      <div class="tune-row"><label data-vc-reset="imgScale" title="더블클릭: 100% 초기화">크기</label><input type="range" id="vcImgScale" min="0.65" max="2.8" step="0.02" value="1"><span class="tune-val" id="vcImgScaleVal">100%</span></div>
-      <div class="tune-row"><label data-vc-reset="imgX" title="더블클릭: 0px 초기화">좌우 (X)</label><input type="range" id="vcImgX" min="-480" max="480" step="2" value="0"><span class="tune-val" id="vcImgXVal">0px</span></div>
-      <div class="tune-row"><label data-vc-reset="imgY" title="더블클릭: 0px 초기화">상하 (Y)</label><input type="range" id="vcImgY" min="-320" max="320" step="2" value="0"><span class="tune-val" id="vcImgYVal">0px</span></div>
+      <div class="tune-row"><label data-vc-reset="imgScale" title="더블클릭: 100% 초기화">크기</label><input type="range" id="vcImgScale" min="0.65" max="2.8" step="0.02" value="1"><span class="tune-num-wrap"><input type="number" class="tune-num-input" id="vcImgScaleVal" min="65" max="280" step="1" value="100">%</span></div>
+      <div class="tune-row"><label data-vc-reset="imgX" title="더블클릭: 0px 초기화">좌우 (X)</label><input type="range" id="vcImgX" min="-480" max="480" step="2" value="0"><span class="tune-num-wrap"><input type="number" class="tune-num-input" id="vcImgXVal" min="-480" max="480" step="1" value="0">px</span></div>
+      <div class="tune-row"><label data-vc-reset="imgY" title="더블클릭: 0px 초기화">상하 (Y)</label><input type="range" id="vcImgY" min="-320" max="320" step="2" value="0"><span class="tune-num-wrap"><input type="number" class="tune-num-input" id="vcImgYVal" min="-320" max="320" step="1" value="0">px</span></div>
     </div>
     <div class="tune-actions">
       <button type="button" class="tune-btn" id="vcResetSlideBtn">현재 초기화</button>
@@ -3346,13 +3359,13 @@ const SLIDES_HTML = `
 
     const d = getTuneData(key);
     vcUI.allScale.value = d.allScale;
-    vcUI.allScaleVal.textContent = `${Math.round(d.allScale * 100)}%`;
+    if (document.activeElement !== vcUI.allScaleVal) vcUI.allScaleVal.value = String(Math.round(d.allScale * 100));
     if (vcUI.gapRow && vcUI.gapScale && vcUI.gapScaleVal) {
       const hasGapGrid = Boolean(scope?.querySelector('.features-4-grid, .partner-common-list, .carex-flow-grid, .carex-pl-grid'));
       vcUI.gapRow.style.display = hasGapGrid ? 'grid' : 'none';
       const gs = d.gapScale ?? 1;
       vcUI.gapScale.value = String(gs);
-      vcUI.gapScaleVal.textContent = `${Math.round(gs * 100)}%`;
+      if (document.activeElement !== vcUI.gapScaleVal) vcUI.gapScaleVal.value = String(Math.round(gs * 100));
     }
 
     const txtItem = (selectedTextIdx !== 'all' && d.textItems && d.textItems[selectedTextIdx]) ? d.textItems[selectedTextIdx] : null;
@@ -3360,22 +3373,22 @@ const SLIDES_HTML = `
     const tx = txtItem ? (txtItem.x ?? d.textX ?? 0) : (d.textX ?? 0);
     const ty = txtItem ? (txtItem.y ?? d.textY ?? 0) : (d.textY ?? 0);
     vcUI.textScale.value = tscale;
-    vcUI.textScaleVal.textContent = `${Math.round(tscale * 100)}%`;
+    if (document.activeElement !== vcUI.textScaleVal) vcUI.textScaleVal.value = String(Math.round(tscale * 100));
     vcUI.textX.value = Math.round(tx);
-    vcUI.textXVal.textContent = `${Math.round(tx)}px`;
+    if (document.activeElement !== vcUI.textXVal) vcUI.textXVal.value = String(Math.round(tx));
     vcUI.textY.value = Math.round(ty);
-    vcUI.textYVal.textContent = `${Math.round(ty)}px`;
+    if (document.activeElement !== vcUI.textYVal) vcUI.textYVal.value = String(Math.round(ty));
 
     const imgItem = (selectedImgIdx !== 'all' && d.items && d.items[selectedImgIdx]) ? d.items[selectedImgIdx] : null;
     const iscale = imgItem ? (imgItem.scale ?? d.imgScale ?? 1) : (d.imgScale ?? 1);
     const ix = imgItem ? (imgItem.x ?? d.imgX ?? 0) : (d.imgX ?? 0);
     const iy = imgItem ? (imgItem.y ?? d.imgY ?? 0) : (d.imgY ?? 0);
     vcUI.imgScale.value = iscale;
-    vcUI.imgScaleVal.textContent = `${Math.round(iscale * 100)}%`;
+    if (document.activeElement !== vcUI.imgScaleVal) vcUI.imgScaleVal.value = String(Math.round(iscale * 100));
     vcUI.imgX.value = Math.round(ix);
-    vcUI.imgXVal.textContent = `${Math.round(ix)}px`;
+    if (document.activeElement !== vcUI.imgXVal) vcUI.imgXVal.value = String(Math.round(ix));
     vcUI.imgY.value = Math.round(iy);
-    vcUI.imgYVal.textContent = `${Math.round(iy)}px`;
+    if (document.activeElement !== vcUI.imgYVal) vcUI.imgYVal.value = String(Math.round(iy));
   }
 
   function updateTuneField(field, value) {
@@ -3419,6 +3432,50 @@ const SLIDES_HTML = `
   vcUI.imgScale.addEventListener('input', () => updateTuneField('imgScale', parseFloat(vcUI.imgScale.value)));
   vcUI.imgX.addEventListener('input', () => updateTuneField('imgX', parseFloat(vcUI.imgX.value)));
   vcUI.imgY.addEventListener('input', () => updateTuneField('imgY', parseFloat(vcUI.imgY.value)));
+
+  // Direct numeric px inputs (bidirectional sync with sliders)
+  const bindPxInput = (inputEl, field, min, max) => {
+    if (!inputEl) return;
+    const apply = () => {
+      const raw = parseFloat(inputEl.value);
+      if (!Number.isFinite(raw)) return;
+      const clamped = Math.max(min, Math.min(max, Math.round(raw)));
+      updateTuneField(field, clamped);
+    };
+    inputEl.addEventListener('input', apply);
+    inputEl.addEventListener('change', () => {
+      const raw = parseFloat(inputEl.value);
+      const clamped = Number.isFinite(raw) ? Math.max(min, Math.min(max, Math.round(raw))) : 0;
+      inputEl.value = String(clamped);
+      updateTuneField(field, clamped);
+    });
+  };
+  bindPxInput(vcUI.textXVal, 'textX', -480, 480);
+  bindPxInput(vcUI.textYVal, 'textY', -320, 320);
+  bindPxInput(vcUI.imgXVal, 'imgX', -480, 480);
+  bindPxInput(vcUI.imgYVal, 'imgY', -320, 320);
+
+  // Direct numeric % inputs (bidirectional sync with scale/gap sliders)
+  const bindPctInput = (inputEl, field, minPct, maxPct) => {
+    if (!inputEl) return;
+    const apply = () => {
+      const raw = parseFloat(inputEl.value);
+      if (!Number.isFinite(raw)) return;
+      const clamped = Math.max(minPct, Math.min(maxPct, Math.round(raw)));
+      updateTuneField(field, clamped / 100);
+    };
+    inputEl.addEventListener('input', apply);
+    inputEl.addEventListener('change', () => {
+      const raw = parseFloat(inputEl.value);
+      const clamped = Number.isFinite(raw) ? Math.max(minPct, Math.min(maxPct, Math.round(raw))) : 100;
+      inputEl.value = String(clamped);
+      updateTuneField(field, clamped / 100);
+    });
+  };
+  bindPctInput(vcUI.allScaleVal, 'allScale', 70, 180);
+  bindPctInput(vcUI.gapScaleVal, 'gapScale', 35, 180);
+  bindPctInput(vcUI.textScaleVal, 'textScale', 65, 220);
+  bindPctInput(vcUI.imgScaleVal, 'imgScale', 65, 280);
   vcUI.cdMins?.addEventListener('input', () => {
     const mins = Math.max(1, Math.min(30, parseInt(vcUI.cdMins.value, 10) || 10));
     countdownMinsOverride = mins;
