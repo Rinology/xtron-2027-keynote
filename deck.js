@@ -716,22 +716,21 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S33: Partnership ② — Option A Asymmetric Comparison (1,000만 원 Anchor vs 2,000만 원 +100만 원 Hero!) -->
+  <!-- S33: Partnership ② — Seamless Borderless Asymmetric Comparison (1,000만 원 vs 2,000만 원 +100만 원) -->
   <section class="slide has-fx-bg" data-section="04 · 제니 & 파트너십" data-title="2027 파트너십 ② (선결제 추가 혜택)" data-max-step="1" data-step="0"
-    data-notes="[2-Step · 시안 A]\n0) 좌측 1,000만 원(공통 혜택 적용)과 우측 2,000만 원 선결제가 비대칭 대비로 등장합니다.\n1) 클릭 → '5% 추가 예치금 지급'과 함께 +0만 원 → +100만 원 카운트업 완료 시 글로시 + 은은한 골드·블루 빛 번짐 및 보케 1회 재생.\nR 키로 숫자 애니메이션만 다시 재생할 수 있습니다.">
+    data-notes="[2-Step · 심리스 비대칭 비교]\n0) 테두리 없는 심리스 구성으로 좌측 1,000만 원(공통 혜택 적용)과 우측 2,000만 원 선결제가 대비됩니다.\n1) 클릭 → '5% 추가 예치금 지급'과 함께 +0만 원 → +100만 원 카운트업 완료 시 글로시 + 은은한 골드·블루 빛 번짐 및 보케 1회 재생.\nR 키로 숫자 애니메이션만 다시 재생할 수 있습니다.">
     <canvas class="slide-fx-canvas" id="partnerFxCanvas"></canvas>
     <div style="position:relative;z-index:2;width:100%;">
       <div style="text-align:center;">
-        <h2 class="slide-title auto-in d1">2,000만 원 선결제 시, <span class="accent-text">추가 혜택</span></h2>
-        <p class="slide-sub auto-in d2" style="margin-top:1vh;">공통 혜택은 1,000만 원 · 2,000만 원 동일 적용</p>
+        <h2 class="slide-title auto-in d1">선결제 <span class="accent-text">추가 혜택</span></h2>
       </div>
-      <div class="partner-asym-grid auto-in d3">
+      <div class="partner-asym-grid auto-in d2">
         <div class="partner-tier-anchor">
-          <div class="tier-anchor-amount">1,000만 원 선결제</div>
+          <div class="tier-anchor-amount">1,000만 원</div>
           <div class="tier-anchor-sub">공통 혜택 적용</div>
         </div>
         <div class="partner-tier-hero">
-          <div class="tier-hero-amount">2,000만 원 선결제</div>
+          <div class="tier-hero-amount">2,000만 원</div>
           <div class="partner-bonus-reveal">
             <div class="bonus-top-pill">5% 추가 예치금 지급</div>
             <div class="bonus-mega"><span id="partnerBonusNum">+0만 원</span></div>
