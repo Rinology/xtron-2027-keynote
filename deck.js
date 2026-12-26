@@ -13,6 +13,15 @@
 const SLIDES_HTML = `
   <!-- ==================== SECTION 1: 10주년 ==================== -->
 
+  <!-- S0: Pre-Show 10-Minute Countdown Placeholder (Test Stage) -->
+  <section class="slide" data-section="00 · 오프닝 대기" data-title="카운트다운 (10분 대기 · 테스트)"
+    data-notes="[사전 대기 · 테스트 자리]\n정각 인트로 영상 재생 전 10분 카운트다운이 들어갈 자리입니다.\n클릭 또는 화살표(→)로 넘기면 네온 인트로 영상 슬라이드로 이동합니다.">
+    <div style="text-align:center;">
+      <div class="hero-title auto-in d1" style="font-size:clamp(56px,8vw,136px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
+      <div class="slide-sub auto-in d2" style="margin-top:1.8vh;letter-spacing:-0.01em;">10분 카운트다운</div>
+    </div>
+  </section>
+
   <!-- S1: Native HTML 75s Integrated Neon Intro (Full Resolution Canvas -> Auto Fade to CEO Greeting) -->
   <section class="slide full-bleed" data-section="01 · 10주년" data-title="[영상 ①] 10주년 · FUTURE RIDE 네온 인트로 (HTML 75초)"
     data-notes="[영상 ①] 고해상도 네온 인트로 HTML 직접 연동 (1분 15초).\n하단 재생 버튼을 누르면 75초 음원과 함께 재생되고, 끝나면 자동으로 페이드아웃/페이드인되며 'CEO 인사말' 슬라이드로 넘어갑니다.">
@@ -615,17 +624,17 @@ const SLIDES_HTML = `
     <p class="cues-footnote">소라 9단 재고 소진 시 순차 전환</p>
   </section>
 
-  <!-- NEW: EQ FAT — COMING SOON (Grouped with 2-Wheel Lineup, right after Mid-Motor) -->
-  <section class="slide" data-section="03 · 2027 업그레이드" data-title="EQ FAT · COMING SOON"
+  <!-- NEW: EQ FAT — COMING SOON (Seamless Studio Full-Bleed) -->
+  <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="EQ FAT · COMING SOON"
     data-notes="[EQ FAT 티저]\n사양은 확정되었으며 모델명만 미정인 신규 2륜 라인업입니다.\n모델명 확정 시 타이틀을 업데이트하세요.">
-    <div class="eqfat-split">
-      <div class="eqfat-copy auto-in d1">
-        <div class="eyebrow">COMING SOON</div>
-        <h2 class="eqfat-title">EQ FAT</h2>
-        <p class="eqfat-note">모델명 미정</p>
-      </div>
-      <div class="eqfat-visual auto-in d2">
-        <img src="assets/images/eq_fat.png" alt="EQ FAT" class="eqfat-hero-img">
+    <div class="eqfat-studio-wrap">
+      <img src="assets/images/eq_fat_studio.jpg" alt="EQ FAT" class="eqfat-studio-bg">
+      <div class="eqfat-studio-overlay">
+        <div class="eqfat-copy auto-in d1">
+          <div class="eyebrow">COMING SOON</div>
+          <h2 class="eqfat-title">EQ FAT</h2>
+          <p class="eqfat-note">모델명 미정</p>
+        </div>
       </div>
     </div>
   </section>

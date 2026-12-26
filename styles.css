@@ -1609,48 +1609,78 @@ body.is-fullscreen.fs-cursor-hidden * {
     opacity: 0.72;
 }
 
-/* ---------- EQ FAT Seamless Split ---------- */
-.eqfat-split {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
-    align-items: center;
-    gap: clamp(2.5vw, 4.5vw, 72px);
+/* ---------- EQ FAT Seamless Studio Full-Bleed ---------- */
+.eqfat-studio-wrap {
+    position: relative;
     width: 100%;
-    max-width: 1620px;
-    margin: 0 auto;
     height: 100%;
+    overflow: hidden;
+    background: var(--bg-stage);
+}
+.eqfat-studio-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 58%;
+    opacity: 0;
+    transform: scale(1.03);
+    transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 18%, #000 38%, #000 90%, transparent 100%),
+                        linear-gradient(180deg, transparent 0%, #000 14%, #000 92%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 18%, #000 38%, #000 90%, transparent 100%),
+                linear-gradient(180deg, transparent 0%, #000 14%, #000 92%, transparent 100%);
+    mask-composite: intersect;
+}
+.slide.active .eqfat-studio-bg {
+    opacity: 0.96;
+    transform: scale(1);
+}
+.eqfat-studio-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 6vh clamp(6.5vw, 10vw, 14vw);
+    z-index: 2;
+    pointer-events: none;
 }
 .eqfat-copy {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    gap: 1.6vh;
+    gap: 1.4vh;
     text-align: left;
-}
-.eqfat-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.eqfat-hero-img {
-    height: clamp(320px, 60vh, 660px);
-    max-width: 100%;
-    object-fit: contain;
-    filter: var(--hero-drop);
 }
 .eqfat-title {
     font-size: clamp(54px, 6.8vw, 118px);
     font-weight: 900;
     letter-spacing: -0.03em;
     line-height: 1.02;
-    color: var(--text-primary);
+    color: #f8fafc;
+    text-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 .eqfat-note {
     font-size: clamp(16px, 1.3vw, 22px);
     font-weight: 600;
-    color: var(--text-muted);
+    color: rgba(203, 213, 225, 0.85);
     letter-spacing: 0.02em;
+}
+[data-theme="light"] .eqfat-studio-bg {
+    opacity: 0.92;
+}
+[data-theme="light"] .eqfat-studio-overlay {
+    background: linear-gradient(90deg, rgba(244, 247, 251, 0.92) 0%, rgba(244, 247, 251, 0.55) 28%, rgba(244, 247, 251, 0) 52%);
+}
+[data-theme="light"] .eqfat-title {
+    color: #0f172a;
+    text-shadow: none;
+}
+[data-theme="light"] .eqfat-note {
+    color: #475569;
 }
 
 /* ---------- CARE X Product Intro (Seamless Split) ---------- */
