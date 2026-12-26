@@ -644,18 +644,7 @@ const SLIDES_HTML = `
       <div class="carex-copy auto-in d2">
         <div class="eyebrow">4륜 시니어 전동차</div>
         <h2 class="carex-title">CARE X <span class="carex-ko">케어엑스</span></h2>
-        <div class="carex-specs">
-          <div class="carex-spec-item">
-            <span class="spec-k">차체 폭</span>
-            <span class="spec-v">575mm</span>
-          </div>
-          <div class="carex-spec-divider"></div>
-          <div class="carex-spec-item">
-            <span class="spec-k">배터리</span>
-            <span class="spec-v">48V 20Ah</span>
-          </div>
-        </div>
-        <div class="carex-colors">
+        <div class="carex-colors" style="margin-top:1.4vh;">
           <span class="carex-dot" style="background:#b91c1c;" title="레드"></span>
           <span class="carex-dot" style="background:#4d5d43;" title="그린"></span>
           <span class="carex-dot" style="background:#334155;" title="블랙"></span>
@@ -689,7 +678,7 @@ const SLIDES_HTML = `
           <div class="cf-card-t">배송정보<br>입력 · 결제</div>
         </div>
         <span class="cf-card-arrow">→</span>
-        <div class="cf-card is-final">
+        <div class="cf-card">
           <span class="cf-card-n">04</span>
           <div class="cf-card-t">본사 검수 ·<br>직배송</div>
         </div>
@@ -697,12 +686,11 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- NEW: CARE X · 대리점 이익금 (숫자 중심) -->
-  <section class="slide" data-section="03 · 2027 업그레이드" data-title="CARE X · 대리점 이익금"
-    data-notes="[CARE X 대리점 이익금]\n- 대리점 직접 판매(3PL): 대당 570,000원 (판매가 1,890,000원 / 공급가 1,320,000원, 직배송비·수수료 차감 전)\n- 본사 고객 연계(ONE CARE): 대당 410,000원 지급 (브랜드스토어 수수료 8% 기준)">
+  <!-- NEW: CARE X · 대리점 판매 혜택 (숫자 중심) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="CARE X · 대리점 판매 혜택"
+    data-notes="[CARE X 대리점 판매 혜택]\n- 대리점 직접 판매(3PL): 대당 570,000원 (판매가 1,890,000원 / 공급가 1,320,000원, 직배송비·수수료 차감 전)\n- 본사 고객 연계(ONE CARE): 대당 410,000원 지급 (브랜드스토어 수수료 8% 기준)">
     <div style="text-align:center;">
-      <div class="eyebrow auto-in d1">CARE X</div>
-      <h2 class="slide-title auto-in d1">대리점 <span class="accent-text">이익금</span></h2>
+      <h2 class="slide-title auto-in d1">대리점 <span class="accent-text">판매 혜택</span></h2>
     </div>
     <div class="carex-pl-grid auto-in d2">
       <div class="carex-pl-card is-primary">
