@@ -295,6 +295,23 @@ const SLIDES_HTML = `
     </div>
   </section>
 
+  <!-- S10: X AUTO Electronic Shift Lever (Seamless Edge-Flush Left Handlebar + Right Copy) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="X AUTO 전자 변속 레버"
+    data-notes="10번 계기판 상세 설명 직후, 실제 전자 변속 레버를 소개합니다.\nAUTO/MANUAL 모드 전환과 + / − 수동 변속 조작법을 직관적으로 안내하세요.">
+    <div class="lever-wrap">
+      <div class="lever-visual">
+        <img src="assets/images/xauto_shift_lever.png" alt="X AUTO 전자 변속 레버">
+      </div>
+      <div class="lever-copy">
+        <h2 class="slide-title auto-in d1">엄지 하나로 조작하는<br><span class="accent-text">전자 변속 레버</span></h2>
+        <ul class="lcd-compact-list auto-in d2" style="margin-top:3.2vh;">
+          <li>AUTO / MANUAL 모드 전환<span class="sub">주행 중 원하는 모드로 즉시 전환</span></li>
+          <li>+ / − 직관적인 수동 변속<span class="sub">가볍게 눌러 원하는 단수로 빠르게 변속</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- S10: X AUTO Drivetrain (Carbon Belt | Dedicated Chain — Balanced Zero-Bias Copy) -->
   <section class="slide" data-section="02 · X AUTO" data-title="카본 벨트 · 자동변속 전용 체인"
     data-notes="사장님들, 제가 직접 두 모델 다 주행해봤는데 실제 주행감 차이는 전혀 안 느껴집니다.\n둘 다 eCVT 싱글 직결 구조라 변속 이탈 걱정이 없고, 저소음·고내구성에 정비까지 똑같이 편합니다.\n차체 프레임 구조에 딱 맞게 매칭한 차이일 뿐이니, 고객분께 모델 취향대로 자신 있게 추천하시면 됩니다.">

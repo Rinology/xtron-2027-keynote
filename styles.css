@@ -89,7 +89,7 @@ html, body {
     mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.82) 62%, rgba(0, 0, 0, 1) 100%);
     opacity: 0.47;
 }
-.slide:not(.full-bleed) > *:not(.slide-fx-canvas):not(.smoke-layer):not(.history-stage):not(.replay-bar):not(.rack-wrap) {
+.slide:not(.full-bleed) > *:not(.slide-fx-canvas):not(.smoke-layer):not(.history-stage):not(.replay-bar):not(.rack-wrap):not(.lever-wrap) {
     position: relative;
     z-index: 1;
 }
@@ -796,6 +796,40 @@ html, body {
     transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .slide[data-step="1"] .lcd-compact-list li.usb-slow-item { opacity: 1; transform: translateY(0); }
+
+/* ---------- S11: Electronic Shift Lever (Seamless Edge-Flush Left Handlebar) ---------- */
+.lever-wrap {
+    position: static;
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 1vw;
+}
+.lever-visual {
+    position: absolute; left: 0; top: 54%; transform: translateY(-50%);
+    width: min(60vw, 1180px);
+    pointer-events: none; z-index: 1;
+    opacity: 0;
+    transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+.slide.active .lever-visual {
+    opacity: 1;
+    transform: translateY(-50%);
+}
+.lever-visual img {
+    width: 100%; height: auto; display: block; object-fit: contain;
+    filter: var(--hero-drop);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 99%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 99%);
+}
+.lever-copy {
+    position: relative; z-index: 2;
+    width: min(39vw, 600px);
+    text-align: left;
+}
+@media (min-aspect-ratio: 2/1) {
+    .lever-visual { width: 54vw; }
+    .lever-copy { width: 38vw; padding-right: 2vw; }
+}
 
 /* ---------- S10: X AUTO Drivetrain (Carbon Belt | Dedicated Chain) ---------- */
 .drive-wrap {
