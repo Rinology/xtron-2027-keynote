@@ -1697,34 +1697,30 @@ body.is-tuning .progress-track,
     right: 0;
     bottom: 0;
     width: 100%;
-    height: calc(34px + var(--snow-progress, 0) * 86px);
-    opacity: calc(0.72 + var(--snow-progress, 0) * 0.28);
+    height: calc(18px + var(--snow-progress, 0) * 150px);
+    opacity: calc(0.65 + var(--snow-progress, 0) * 0.35);
     pointer-events: none;
+    filter: drop-shadow(0 -6px 24px rgba(56, 189, 248, 0.25));
     transition: height 0.9s ease-out, opacity 0.9s ease-out;
 }
-/* Proportional snow cap accumulating right on top of the countdown digits (1m -> 1m, 30m -> 30m) */
-.cd-num-snow-wrap {
+/* Clean subtle frost underline beneath subtitle matching snowfall progress */
+.cd-sub-snow {
     position: relative;
     display: inline-block;
+    padding-bottom: 12px;
 }
-.cd-snow-cap {
+.cd-sub-snow::after {
+    content: '';
     position: absolute;
-    left: 2%;
-    right: 2%;
-    top: -0.05em;
-    height: 36px;
-    pointer-events: none;
-    z-index: 3;
-    transform-origin: center bottom;
-    transform: scaleY(calc(var(--snow-progress, 0)));
-    opacity: calc(var(--snow-progress, 0) * 1.12);
-    transition: transform 0.95s ease-out, opacity 0.95s ease-out;
-    filter: drop-shadow(0 2px 8px rgba(186, 230, 253, 0.55));
-}
-.cd-snow-cap svg {
-    width: 100%;
-    height: 100%;
-    display: block;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: calc(var(--snow-progress, 0) * 100%);
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(56,189,248,0.25), #bae6fd 50%, rgba(56,189,248,0.25));
+    box-shadow: 0 0 10px rgba(125, 211, 252, 0.65);
+    transition: width 0.9s ease-out;
 }
 @keyframes snowFall {
     0%   { transform: translate3d(0, -10px, 0); opacity: 0; }

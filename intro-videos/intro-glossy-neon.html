@@ -778,9 +778,9 @@
     ctx.restore();
   }
 
-  // Master Continuous Background Renderer — 100% continuous velocity & smooth fade-in/out EVERYWHERE!
-  function renderUnifiedBackground(t) {
-    const col = sampleBgColors(t);
+  // Master Continuous Background Renderer — 100% continuous velocity & ZERO reset seam at PRE_INTRO (6.0s)!
+  function renderUnifiedBackground(t, absT = t + PRE_INTRO) {
+    const col = sampleBgColors(Math.max(0, t));
     const bgRadius = Math.max(1340, Math.hypot(fullW, fullH) * 0.58);
     const bg = ctx.createRadialGradient(CX, CY - 30, 40, CX, CY, bgRadius);
     bg.addColorStop(0, `rgb(${col.c[0]},${col.c[1]},${col.c[2]})`);
@@ -789,20 +789,20 @@
     ctx.fillStyle = bg;
     ctx.fillRect(fullX, fullY, fullW, fullH);
 
-    // Continuous starfield (constant speed = ZERO teleport jumps; smooth tint cross-fade!)
-    const starAlpha = smoothstep(t, 0.05, 1.1) * 0.88;
+    // Continuous starfield using absT -> ZERO teleport jump at 6.00s!
+    const starAlpha = smoothstep(absT, 0.0, 1.0) * 0.88;
     const blueStarMix = windowFade(t, 30.8, 32.8, 47.8, 49.8);
-    if (1 - blueStarMix > 0.01) drawStars(t, starAlpha * (1 - blueStarMix), 48, 'rainbow');
-    if (blueStarMix > 0.01)     drawStars(t, starAlpha * blueStarMix, 48, '#bae6fd');
+    if (1 - blueStarMix > 0.01) drawStars(absT, starAlpha * (1 - blueStarMix), 48, 'rainbow');
+    if (blueStarMix > 0.01)     drawStars(absT, starAlpha * blueStarMix, 48, '#bae6fd');
 
-    // Layer 0: Smooth Cosmic Space Warp Launch (constant boost=1.0 -> ZERO stutter at 1.58s or 2.0s!)
-    const warpIntroA = windowFade(t, 0.02, 0.72, 1.40, 2.85);
+    // Layer 0: Single Continuous Cosmic Space Warp (fades in once at 0.05s, cruises seamlessly past 6.0s!)
+    const warpIntroA = smoothstep(absT, 0.05, 1.1) * (1 - smoothstep(t, 1.40, 2.85));
     if (warpIntroA > 0.005) {
-      drawHyperspeed(t, warpIntroA * 0.76, 1.0);
+      drawHyperspeed(absT, warpIntroA * 0.76, 1.0);
     }
-    const introFlareA = windowFade(t, 0.08, 0.85, 1.50, 3.25);
+    const introFlareA = smoothstep(absT, 0.1, 1.3) * (1 - smoothstep(t, 1.50, 3.25));
     if (introFlareA > 0.005) {
-      drawStarFlare(CX, CY, lerp(65, 220, smoothstep(t, 0.08, 3.1)), '#7dd3fc', introFlareA * 0.50, 4.6);
+      drawStarFlare(CX, CY, lerp(45, 220, smoothstep(absT, 0.1, 9.1)), '#7dd3fc', introFlareA * 0.48, 4.6);
     }
 
     // Layer 1: Diagonal Rainbow Beams (constant speedMul=1.12 -> ZERO jump at 15s; fades smoothly for Q3S->QTOUR shift!)
@@ -2195,24 +2195,8 @@
     return '07 FUTURE RIDE FINALE';
   }
 
-  // Silent 6s 2D Motion Typography Pre-Intro on the EXACT SAME unified cosmic warp canvas
+  // Silent 6s 2D Motion Typography Overlay — drawn directly over the unified one-take background!
   function renderPreIntroTypography(t) {
-    // Same cosmic radial background + stars + hyperspeed + central flare as 00 COSMIC WARP LAUNCH
-    const bgRadius = Math.hypot(fullW, fullH) * 0.56;
-    const bg = ctx.createRadialGradient(CX, CY - 30, 40, CX, CY, bgRadius);
-    bg.addColorStop(0, 'rgb(8, 22, 48)');
-    bg.addColorStop(0.5, 'rgb(4, 10, 26)');
-    bg.addColorStop(1, 'rgb(2, 4, 11)');
-    ctx.fillStyle = bg;
-    ctx.fillRect(fullX, fullY, fullW, fullH);
-
-    // Continuous rainbow starfield & hyperspeed seamlessly flowing into mt=0
-    const starA = smoothstep(t, 0.0, 1.0) * 0.88;
-    drawStars(t, starA, 48, 'rainbow');
-    const warpA = smoothstep(t, 0.05, 1.1) * 0.76;
-    drawHyperspeed(t, warpA, 1.0);
-    const flareR = lerp(42, 130, smoothstep(t, 0.0, 5.95));
-    drawStarFlare(CX, CY, flareR, '#7dd3fc', smoothstep(t, 0.1, 1.4) * 0.42, 4.4);
 
     // ---- Cue 1 (0.35s ~ 2.10s): "지금부터" — crisp scale/tracking snap + center-out neon underline ----
     if (t >= 0.30 && t <= 2.15) {
@@ -2245,93 +2229,67 @@
       }
     }
 
-    // ---- Cue 2 (2.05s ~ 4.15s): "2027 엑스트론 컨퍼런스를" — L->R mask wipe + light sweep ----
+    // ---- Cue 2 (2.05s ~ 4.15s): "2027 엑스트론 컨퍼런스를" — crisp glossy text swipe (NO rectangular source-atop box!) ----
     if (t >= 2.00 && t <= 4.20) {
-      const pReveal = easeOutExpo(norm(t, 2.05, 2.90));
+      const pReveal = easeOutExpo(norm(t, 2.05, 2.75));
       const pOut = easeInCubic(norm(t, 3.65, 4.15));
       const a = smoothstep(t, 2.05, 2.30) * (1 - pOut);
       if (a > 0.01) {
-        const boxW = 1480;
         ctx.save();
         ctx.globalAlpha = a;
-        ctx.translate(CX - pOut * 60, CY);
-        // Clip wipe mask left -> right
-        ctx.beginPath();
-        ctx.rect(-boxW / 2, -110, boxW * pReveal, 220);
-        ctx.clip();
+        const xShift = lerp(55, 0, pReveal) - pOut * 75;
+        ctx.translate(CX + xShift, CY);
+        const sc = lerp(0.95, 1.0, pReveal) * lerp(1.0, 1.04, pOut);
+        ctx.scale(sc, sc);
 
         ctx.font = '900 94px "Paperozi", "Pretendard", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
+
+        // Smooth moving glossy gradient directly inside the text fill (zero box artifact!)
+        const sheenPos = norm(t, 2.10, 3.85);
         const tg = ctx.createLinearGradient(-560, 0, 560, 0);
-        tg.addColorStop(0, '#e0f2fe');
-        tg.addColorStop(0.45, '#38bdf8');
+        tg.addColorStop(0, '#7dd3fc');
+        tg.addColorStop(clamp(sheenPos - 0.16, 0, 1), '#38bdf8');
+        tg.addColorStop(clamp(sheenPos, 0, 1), '#ffffff');
+        tg.addColorStop(clamp(sheenPos + 0.16, 0, 1), '#38bdf8');
         tg.addColorStop(1, '#7dd3fc');
-        ctx.shadowColor = 'rgba(56, 189, 248, 0.45)';
-        ctx.shadowBlur = 34;
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.48)';
+        ctx.shadowBlur = 32;
         ctx.fillStyle = tg;
         ctx.fillText('2027 엑스트론 컨퍼런스를', 0, 0);
-
-        // Moving 2D diagonal light sheen across text
-        const sheenX = lerp(-boxW * 0.55, boxW * 0.55, norm(t, 2.35, 3.55));
-        const sg = ctx.createLinearGradient(sheenX - 110, 0, sheenX + 110, 0);
-        sg.addColorStop(0, 'rgba(255,255,255,0)');
-        sg.addColorStop(0.5, 'rgba(255,255,255,0.65)');
-        sg.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.globalCompositeOperation = 'source-atop';
-        ctx.fillStyle = sg;
-        ctx.fillRect(-boxW / 2, -110, boxW, 220);
         ctx.restore();
-
-        // Crisp leading vertical laser edge during wipe
-        if (pReveal > 0.02 && pReveal < 0.98) {
-          const edgeX = CX - boxW / 2 + boxW * pReveal;
-          ctx.save();
-          ctx.globalCompositeOperation = 'lighter';
-          ctx.globalAlpha = a * 0.8;
-          ctx.fillStyle = '#bae6fd';
-          ctx.fillRect(edgeX - 2, CY - 70, 4, 140);
-          ctx.restore();
-        }
       }
     }
 
-    // ---- Cue 3 (4.08s ~ 6.00s): "시작합니다" — elastic pop + horizontal anamorphic flare burst ----
+    // ---- Cue 3 (4.08s ~ 6.00s): "시작합니다" — calm refined typography settle (no harsh flare burst) ----
     if (t >= 4.05 && t <= 6.02) {
-      const pIn = easeOutBack(norm(t, 4.10, 4.78));
+      const pIn = easeOutExpo(norm(t, 4.08, 4.68));
       const pOut = easeInCubic(norm(t, 5.42, 5.95));
-      const a = smoothstep(t, 4.10, 4.32) * (1 - pOut);
+      const a = smoothstep(t, 4.08, 4.32) * (1 - pOut);
       if (a > 0.01) {
         ctx.save();
-        ctx.translate(CX, CY);
-        const sc = lerp(0.76, 1.0, pIn) * lerp(1.0, 1.24, pOut);
+        ctx.translate(CX, CY + lerp(22, 0, pIn) - pOut * 20);
+        const sc = lerp(1.08, 1.0, pIn) * lerp(1.0, 0.96, pOut);
         ctx.scale(sc, sc);
         ctx.globalAlpha = a;
-        ctx.font = '900 124px "Paperozi", "Pretendard", sans-serif';
+        ctx.font = '900 120px "Paperozi", "Pretendard", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.shadowColor = 'rgba(56, 189, 248, 0.58)';
-        ctx.shadowBlur = 46;
-        ctx.fillStyle = '#ffffff';
+
+        const sheenPos = norm(t, 4.10, 5.60);
+        const tg = ctx.createLinearGradient(-340, 0, 340, 0);
+        tg.addColorStop(0, '#bae6fd');
+        tg.addColorStop(clamp(sheenPos - 0.18, 0, 1), '#38bdf8');
+        tg.addColorStop(clamp(sheenPos, 0, 1), '#ffffff');
+        tg.addColorStop(clamp(sheenPos + 0.18, 0, 1), '#38bdf8');
+        tg.addColorStop(1, '#bae6fd');
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.42)';
+        ctx.shadowBlur = 32;
+        ctx.fillStyle = tg;
         ctx.fillText('시작합니다', 0, 0);
         ctx.restore();
-
-        // Horizontal flare burst right on word landing
-        const burstA = windowFade(t, 4.10, 4.25, 4.55, 5.35) * 0.72;
-        if (burstA > 0.01) {
-          drawStarFlare(CX, CY, lerp(110, 320, easeOutCubic(norm(t, 4.10, 4.85))), '#7dd3fc', burstA, 6.2);
-        }
       }
-    }
-
-    // Gentle light bloom right at 5.75s -> 6.00s bridging directly into music + main intro
-    if (t > 5.70) {
-      const b = smoothstep(t, 5.70, 6.00);
-      ctx.save();
-      ctx.fillStyle = '#e0f2fe';
-      ctx.globalAlpha = b * 0.45;
-      ctx.fillRect(fullX, fullY, fullW, fullH);
-      ctx.restore();
     }
   }
 
@@ -2341,22 +2299,15 @@
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.save();
     ctx.setTransform(viewDpr * stageScale, 0, 0, viewDpr * stageScale, viewDpr * stageOx, viewDpr * stageOy);
+    const mt = t - PRE_INTRO;
+    // One-take continuous background across 0.0s -> 81.0s (ZERO reset at 6.00s!)
+    renderUnifiedBackground(mt, t);
     if (t < PRE_INTRO) {
       renderPreIntroTypography(t);
       ctx.restore();
       return;
     }
-    const mt = t - PRE_INTRO;
-    renderUnifiedBackground(mt);
     if (mt < 2.0) {
-      // Smooth flash decay right at 3.00s -> 3.35s coming out of XTRON glitch
-      if (mt < 0.35) {
-        ctx.save();
-        ctx.fillStyle = '#e0f2fe';
-        ctx.globalAlpha = (1 - easeOutCubic(mt / 0.35)) * 0.82;
-        ctx.fillRect(fullX, fullY, fullW, fullH);
-        ctx.restore();
-      }
       ctx.restore();
       return;
     }

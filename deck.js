@@ -23,15 +23,8 @@ const SLIDES_HTML = `
       </svg>
     </div>
     <div class="opening-countdown-wrap" id="openingCountdownWrap" style="text-align:center;position:relative;z-index:2;">
-      <div class="cd-num-snow-wrap">
-        <div class="cd-snow-cap" aria-hidden="true">
-          <svg viewBox="0 0 600 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M8,36 C26,14 68,18 98,24 C132,6 184,12 222,22 C258,4 316,10 356,22 C398,6 452,14 494,24 C532,14 568,18 592,36 C560,39 48,39 8,36 Z" fill="rgba(224,242,254,0.92)" stroke="rgba(125,211,252,0.75)" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <div class="hero-title auto-in d1" id="openingCountdownNum" style="font-size:clamp(64px,11vmin,168px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
-      </div>
-      <div class="slide-sub auto-in d2" style="margin-top:2vh;letter-spacing:-0.01em;">잠시후 27년 엑스트론 컨퍼런스가 시작됩니다</div>
+      <div class="hero-title auto-in d1" id="openingCountdownNum" style="font-size:clamp(64px,11vmin,168px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
+      <div class="slide-sub auto-in d2 cd-sub-snow" style="margin-top:2vh;letter-spacing:-0.01em;">잠시후 27년 엑스트론 컨퍼런스가 시작됩니다</div>
     </div>
     <canvas class="opening-warp-canvas" id="openingWarpCanvas" aria-hidden="true"></canvas>
     <div class="opening-start-cue" id="openingStartCue">
@@ -3096,6 +3089,7 @@ const SLIDES_HTML = `
     <div class="tune-group" id="vcCountdownGroup" style="display:none;">
       <div class="tune-group-label"><span class="dot" style="background:#f59e0b;"></span>카운트다운 시간 (1번 슬라이드)</div>
       <div class="tune-row"><label data-vc-reset="cd" title="더블클릭: 10분 초기화">대기 시간</label><input type="range" id="vcCountdownMins" min="1" max="30" step="1" value="10"><span class="tune-val" id="vcCountdownMinsVal">10분</span></div>
+      <div class="tune-row"><label>테스트 위치</label><input type="range" id="vcCountdownScrub" min="0" max="100" step="1" value="0"><span class="tune-val" id="vcCountdownScrubVal">0%</span></div>
     </div>
     <div class="tune-group" id="vcAllGroup">
       <div class="tune-group-label"><span class="dot" style="background:#cbd5e1;"></span>슬라이드 전체</div>
@@ -3191,7 +3185,9 @@ const SLIDES_HTML = `
     imgYVal: document.getElementById('vcImgYVal'),
     cdGroup: document.getElementById('vcCountdownGroup'),
     cdMins: document.getElementById('vcCountdownMins'),
-    cdMinsVal: document.getElementById('vcCountdownMinsVal')
+    cdMinsVal: document.getElementById('vcCountdownMinsVal'),
+    cdScrub: document.getElementById('vcCountdownScrub'),
+    cdScrubVal: document.getElementById('vcCountdownScrubVal')
   };
 
   let vcStatusTimer = null;
@@ -3350,6 +3346,12 @@ const SLIDES_HTML = `
         vcUI.cdMins.value = String(countdownMinsOverride);
         vcUI.cdMinsVal.textContent = `${countdownMinsOverride}분`;
       }
+      if (isCdSlide && vcUI.cdScrub && vcUI.cdScrubVal) {
+        const total = getCountdownInitialSecs();
+        const pct = total > 0 ? Math.round((1 - countdownSecs / total) * 100) : 0;
+        vcUI.cdScrub.value = String(Math.max(0, Math.min(100, pct)));
+        vcUI.cdScrubVal.textContent = `${Math.max(0, Math.min(100, pct))}%`;
+      }
     }
 
     renderTextPicker(scope);
@@ -3486,6 +3488,16 @@ const SLIDES_HTML = `
     renderOpeningCountdown();
     saveVenueOverrides();
     if (vcUI.cdMinsVal) vcUI.cdMinsVal.textContent = `${mins}분`;
+    if (vcUI.cdScrub) vcUI.cdScrub.value = '0';
+    if (vcUI.cdScrubVal) vcUI.cdScrubVal.textContent = '0%';
+  });
+  vcUI.cdScrub?.addEventListener('input', () => {
+    const pct = Math.max(0, Math.min(100, parseInt(vcUI.cdScrub.value, 10) || 0));
+    const total = getCountdownInitialSecs();
+    stopOpeningCountdown();
+    countdownSecs = Math.max(0, Math.round(total * (1 - pct / 100)));
+    renderOpeningCountdown();
+    if (vcUI.cdScrubVal) vcUI.cdScrubVal.textContent = `${pct}%`;
   });
 
   function toggleTunePanel(force) {
