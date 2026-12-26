@@ -495,8 +495,8 @@ const SLIDES_HTML = `
       </div>
       <div class="max-new-2">
         <div class="max-new-pair">
-          <div class="open-bike"><img src="assets/images/max_city_mini.png" alt="시티 미니 맥스"><div class="bike-name" style="font-size:clamp(24px,2.4vw,38px);">시티 미니 맥스</div></div>
-          <div class="open-bike"><img src="assets/images/max_tour_mini.png" alt="투어 미니 맥스"><div class="bike-name" style="font-size:clamp(24px,2.4vw,38px);">투어 미니 맥스</div></div>
+          <div class="open-bike"><img src="assets/images/max_city_mini.png" alt="시티 미니 맥스"><div class="bike-name" style="font-size:clamp(24px,2.4vw,38px);">시티 미니 맥스 <span class="new-text-tag">NEW</span></div></div>
+          <div class="open-bike"><img src="assets/images/max_tour_mini.png" alt="투어 미니 맥스"><div class="bike-name" style="font-size:clamp(24px,2.4vw,38px);">투어 미니 맥스 <span class="new-text-tag">NEW</span></div></div>
         </div>
       </div>
     </div>
@@ -519,7 +519,7 @@ const SLIDES_HTML = `
             <div class="open-bike"><img src="assets/images/max_pro.png" alt="프로 맥스"><div class="bike-name">프로 맥스</div><div class="bike-meta">20″</div></div>
             <div class="open-bike"><img src="assets/images/max_pro_mini.png" alt="프로 미니 맥스"><div class="bike-name">프로 미니 맥스</div><div class="bike-meta">16″</div></div>
             <div class="open-bike"><img src="assets/images/max_city.png" alt="시티 맥스"><div class="bike-name">시티 맥스</div><div class="bike-meta">20″</div></div>
-            <div class="open-bike"><img src="assets/images/max_city_mini.png" alt="시티 미니 맥스"><div class="bike-name accent-text">시티 미니 맥스</div><div class="bike-meta">16″</div></div>
+            <div class="open-bike"><img src="assets/images/max_city_mini.png" alt="시티 미니 맥스"><div class="bike-name accent-text">시티 미니 맥스</div><div class="bike-meta">16″ <span class="new-text-tag">NEW</span></div></div>
           </div>
         </div>
         <div class="max-group is-tour">
@@ -529,7 +529,7 @@ const SLIDES_HTML = `
           </div>
           <div class="max-group-bikes cols-2">
             <div class="open-bike"><img src="assets/images/max_tour.png" alt="투어 맥스"><div class="bike-name">투어 맥스</div><div class="bike-meta">20″</div></div>
-            <div class="open-bike"><img src="assets/images/max_tour_mini.png" alt="투어 미니 맥스"><div class="bike-name" style="color:var(--quali-green);">투어 미니 맥스</div><div class="bike-meta">16″</div></div>
+            <div class="open-bike"><img src="assets/images/max_tour_mini.png" alt="투어 미니 맥스"><div class="bike-name" style="color:var(--quali-green);">투어 미니 맥스</div><div class="bike-meta">16″ <span class="new-text-tag">NEW</span></div></div>
           </div>
         </div>
       </div>
