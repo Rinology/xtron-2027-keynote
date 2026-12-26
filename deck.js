@@ -656,6 +656,22 @@ const SLIDES_HTML = `
     </div>
   </section>
 
+  <!-- NEW: CARE X 핵심 요약 (4대 구성 · 제니/파트너십과 동일한 십자 헤어라인) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="CARE X · 핵심 요약"
+    data-notes="[CARE X 핵심 요약]\n3컬러 라인업 다음, 3PL 주문 절차 전에 대리점 운영·A/S·제품 핵심 장점 4가지를 요약합니다.">
+    <div>
+      <div style="text-align:center;">
+        <h2 class="slide-title auto-in d1"><span class="accent-text">CARE X</span> 핵심 요약</h2>
+      </div>
+      <div class="features-4-grid">
+        <div class="feat-item auto-in d2"><h3>01 · 무재고 3PL 판매</h3><p>전시 재고 매입 없이 주문 후<br>본사 검수 · 직배송 운영</p></div>
+        <div class="feat-item auto-in d3"><h3>02 · 본사 고객 연계</h3><p>지역 대리점에 고객을 연결해<br>상담 · 조립 · 인도 수익 확보</p></div>
+        <div class="feat-item auto-in d4"><h3>03 · 간편한 조작 · 편의</h3><p>NFC 카드 시동 · 충격 완화 ·<br>장보기에 편한 대용량 수납</p></div>
+        <div class="feat-item auto-in d5"><h3>04 · 체계적인 A/S 지원</h3><p>고객 등록 · 안전 교육 ·<br>점검 및 A/S 접수 관리</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- NEW: CARE X · 3PL 직배송 주문 절차 (단독 슬라이드) -->
   <section class="slide" data-section="03 · 2027 업그레이드" data-title="CARE X · 3PL 주문 절차"
     data-notes="[CARE X 3PL 직배송 절차]\n매장 전시 재고를 미리 매입하지 않아도 온라인·매장 주문 후 본사 재고로 직배송합니다.\n01 주문 접수 → 02 B2B몰 주문 → 03 배송정보 입력·결제 → 04 본사 검수 후 직배송">
