@@ -467,18 +467,12 @@ html, body {
     text-align: left;
     gap: 1.8vh;
     overflow: visible;
-}
-.theme-q1 .history-copy {
     justify-self: end;
-    padding-right: 1vw;
 }
 .history-scene.is-reversed .history-copy {
-    align-items: flex-end;
-    text-align: right;
+    align-items: flex-start;
+    text-align: left;
     justify-self: start;
-}
-.theme-q3s .history-copy {
-    padding-left: 1vw;
 }
 .history-year-pill {
     font-size: clamp(14px, 1.22vw, 20px);
@@ -522,8 +516,8 @@ html, body {
     transition: opacity 0.85s ease 0.72s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.72s;
 }
 .history-scene.is-reversed .history-accent-bar {
-    background: linear-gradient(270deg, var(--m-accent, var(--accent)), transparent);
-    transform-origin: right center;
+    background: linear-gradient(90deg, var(--m-accent, var(--accent)), transparent);
+    transform-origin: left center;
 }
 .history-split-headline {
     font-size: clamp(27px, 2.7vw, 47px);
