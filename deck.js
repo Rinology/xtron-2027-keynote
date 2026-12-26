@@ -485,7 +485,8 @@ const SLIDES_HTML = `
       </div>
     </div>
     <div class="max-stage-body">
-      <div class="max-existing-4 is-text-only">
+      <div class="max-existing-4 is-text-only has-group-bg">
+        <img src="assets/images/max_4_group.jpg" alt="MAX 시리즈 4종" class="max-4-group-bg" aria-hidden="true">
         <div class="max-text-item"><div class="max-text-name">프로 맥스</div><div class="max-text-sub">새로운 표준</div></div>
         <div class="max-text-item"><div class="max-text-name">프로 미니 맥스</div><div class="max-text-sub">컴팩트 폴딩</div></div>
         <div class="max-text-item"><div class="max-text-name">시티 맥스</div><div class="max-text-sub">3.0 팻타이어 적용</div></div>
