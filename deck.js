@@ -973,9 +973,9 @@ const SLIDES_HTML = `
   <section class="slide" data-section="04 · 피날레" data-title="10년 감사 · FUTURE RIDE"
     data-notes="식사·시승 안내 후 본편 마무리 감사 인사. 다음 슬라이드(S35)는 행사 종료 후 상시 표시용입니다.">
     <div class="center-stack">
-      <div class="eyebrow cinema-in">10th ANNIVERSARY</div>
-      <div class="cinema-in" style="font-size:clamp(16px,1.5vw,24px);font-weight:700;letter-spacing:0.22em;color:var(--text-secondary);margin-top:0.8vh;margin-bottom:1.4vh;">XTRON CONFERENCE</div>
-      <h1 class="hero-title cinema-in" style="font-size:clamp(48px,6.4vw,112px);">2027 <span class="glossy-future">FUTURE RIDE</span></h1>
+      <div class="eyebrow cinema-in">2027 XTRON CONFERENCE</div>
+      <div class="cinema-in" style="font-size:clamp(20px,2vw,32px);font-weight:700;letter-spacing:0.06em;color:var(--text-secondary);margin-top:0.8vh;margin-bottom:1.2vh;">미래를 달리다</div>
+      <h1 class="hero-title cinema-in" style="font-size:clamp(48px,6.4vw,112px);"><span class="glossy-future">FUTURE RIDE</span></h1>
       <p class="slide-sub cinema-in" style="font-size:clamp(22px,2.2vw,36px);font-weight:600;margin-top:2vh;">감사합니다.</p>
     </div>
   </section>
