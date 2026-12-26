@@ -208,9 +208,30 @@ html, body {
 .slide.active .sd4 { transition-delay: 3.1s; }
 
 /* ---------- Top Brand Bar ---------- */
-.brand-bar { position: fixed; top: 2.6vh; left: 4vw; right: 4vw; display: flex; justify-content: space-between; align-items: center; z-index: 30; pointer-events: none; transition: opacity 0.35s ease; }
-.brand-bar .section-crumb { font-size: clamp(12px, 1vw, 15px); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
-.brand-bar .brand-logo { height: clamp(20px, 2.2vh, 28px); width: auto; object-fit: contain; opacity: 0.88; }
+.brand-bar { position: fixed; top: 3vh; left: 4vw; right: 4vw; display: flex; justify-content: space-between; align-items: center; z-index: 30; pointer-events: none; transition: opacity 0.35s ease; }
+.brand-bar .section-crumb {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: clamp(11px, 0.88vw, 14px); font-weight: 500;
+    letter-spacing: 0.03em; color: var(--text-primary);
+    opacity: 0.44;
+    transition: opacity 0.35s ease;
+}
+.brand-bar .section-crumb::before {
+    content: ''; width: 16px; height: 1.5px; border-radius: 999px;
+    background: var(--accent); opacity: 0.72;
+}
+.brand-bar .section-crumb .crumb-num {
+    font-weight: 700; letter-spacing: 0.08em; color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+.brand-bar .section-crumb .crumb-sep {
+    width: 3px; height: 3px; border-radius: 50%;
+    background: currentColor; opacity: 0.4;
+}
+.brand-bar .section-crumb .crumb-label {
+    font-weight: 500; letter-spacing: 0.02em;
+}
+.brand-bar .brand-logo { height: clamp(18px, 2vh, 25px); width: auto; object-fit: contain; opacity: 0.76; }
 [data-theme="light"] .logo-for-dark { display: none; }
 [data-theme="dark"] .logo-for-light { display: none; }
 
@@ -248,19 +269,19 @@ html, body {
 @keyframes glossyLightMove { 0% { background-position: 0% 50%; } 33% { background-position: 100% 20%; } 66% { background-position: 20% 90%; } 100% { background-position: 0% 50%; } }
 
 .replay-bar {
-    position: absolute; bottom: 1.8vh; left: 2.4vw; display: flex; align-items: center; gap: 8px; z-index: 44;
+    position: absolute; bottom: 2vh; left: 2.6vw; display: flex; align-items: center; gap: 18px; z-index: 44;
     opacity: 0.24; transition: opacity 0.25s ease;
 }
 .replay-bar:hover { opacity: 1; }
 .replay-pill {
-    background: var(--bg-hud); color: var(--text-primary); border: 1px solid var(--border-subtle);
-    border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 13px; font-weight: 700;
-    cursor: pointer; backdrop-filter: blur(8px);
-    transition: border-color 0.2s ease, background 0.2s ease;
+    background: none; border: none; border-radius: 0; padding: 4px 2px;
+    color: var(--text-muted); font-family: inherit; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.02em; cursor: pointer; backdrop-filter: none;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
-.replay-pill:hover { border-color: var(--accent); }
-.replay-pill.active-mode { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-[data-theme="dark"] .replay-pill.active-mode { color: #020617; }
+.replay-pill:hover { color: var(--text-primary); }
+.replay-pill.active-mode { background: none; border: none; color: var(--accent); font-weight: 700; }
+[data-theme="dark"] .replay-pill.active-mode { color: var(--accent); }
 
 /* ---------- Video Slide ---------- */
 .video-stage { position: relative; width: 100%; height: 100%; background: #02050b; display: flex; align-items: center; justify-content: center; }
@@ -1248,27 +1269,70 @@ html, body {
 .phone-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--divider); transition: all 0.3s ease; }
 .phone-dot.on { width: 26px; border-radius: 999px; background: var(--accent); }
 
-/* ---------- S23: Partnership Table (1,000 vs Bigger 2,000) ---------- */
-.partner-table {
-    width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 4.5vh;
+/* ---------- S34: Partnership ② — Option A Asymmetric Comparison (1천 Anchor vs 2천 Hero) ---------- */
+.partner-asym-grid {
+    display: grid;
+    grid-template-columns: 0.72fr 1.48fr;
+    gap: 3vw;
+    align-items: stretch;
+    max-width: 1180px;
+    margin: 5.5vh auto 0;
 }
-.partner-table th, .partner-table td {
-    padding: 3.2vh 3vw; text-align: center; border-bottom: 1px solid var(--divider); vertical-align: middle;
+.partner-tier-anchor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5vh 2.5vw;
+    border-radius: 26px;
+    border: 1px solid var(--divider);
+    background: rgba(148, 163, 184, 0.05);
+    opacity: 0.72;
 }
-.partner-table th.col-1k { width: 32%; font-size: clamp(22px, 2vw, 34px); font-weight: 700; color: var(--text-secondary); }
-.partner-table th.col-2k {
-    width: 48%; font-size: clamp(30px, 2.8vw, 48px); font-weight: 900; color: var(--accent);
-    background: var(--accent-soft); border-radius: 20px 20px 0 0;
+.tier-anchor-amount {
+    font-size: clamp(24px, 2.2vw, 36px);
+    font-weight: 800;
+    color: var(--text-secondary);
+    letter-spacing: -0.02em;
 }
-.partner-table td.row-label { width: 20%; text-align: left; font-size: clamp(18px, 1.5vw, 24px); font-weight: 700; color: var(--text-muted); }
-.partner-table td.val-2k { background: var(--accent-soft); border-radius: 0 0 20px 20px; }
+.tier-anchor-sub {
+    margin-top: 1.4vh;
+    font-size: clamp(16px, 1.35vw, 21px);
+    font-weight: 600;
+    color: var(--text-muted);
+}
+.partner-tier-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5.5vh 3.5vw;
+    border-radius: 30px;
+    background: var(--accent-soft);
+    border: 1.5px solid rgba(56, 189, 248, 0.34);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    min-height: 36vh;
+}
+[data-theme="light"] .partner-tier-hero {
+    border-color: rgba(0, 102, 204, 0.28);
+    box-shadow: 0 20px 50px rgba(0, 102, 204, 0.10);
+}
+.tier-hero-amount {
+    font-size: clamp(30px, 2.9vw, 48px);
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: -0.025em;
+    margin-bottom: 2.6vh;
+}
 .partner-bonus-reveal {
-    opacity: 0; transform: translateY(12px);
+    opacity: 0; transform: translateY(14px);
     transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .slide[data-step="1"] .partner-bonus-reveal { opacity: 1; transform: translateY(0); }
-.bonus-top-pill { font-size: clamp(15px, 1.35vw, 22px); font-weight: 800; color: var(--accent); margin-bottom: 6px; letter-spacing: 0.04em; }
-.bonus-mega { font-size: clamp(54px, 6.2vw, 108px); font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -0.04em; }
+.bonus-top-pill { font-size: clamp(17px, 1.5vw, 24px); font-weight: 800; color: var(--accent); margin-bottom: 10px; letter-spacing: 0.04em; }
+.bonus-mega { font-size: clamp(62px, 7.2vw, 124px); font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -0.04em; }
 #partnerBonusNum { display: inline-block; transform-origin: center center; }
 #partnerBonusNum.bonus-pop { animation: bonusPopLanding 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
 #partnerBonusNum.glossy-future.bonus-pop {
@@ -1390,3 +1454,27 @@ html, body {
 .overview-item:hover, .overview-item.current { border-color: #38bdf8; }
 .overview-item .ov-num { font-size: 12px; font-weight: 800; color: #38bdf8; margin-bottom: 5px; }
 .overview-item .ov-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+
+/* ---------- Pure Keynote Fullscreen Mode (Zero Clutter Unless Mouse Near Bottom) ---------- */
+body.is-fullscreen .hud-controls,
+body.is-fullscreen .replay-bar,
+body.is-fullscreen .video-controls-bar,
+body.is-fullscreen .progress-track {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+body.is-fullscreen.fs-ui-awake .hud-controls,
+body.is-fullscreen.fs-ui-awake .replay-bar,
+body.is-fullscreen.fs-ui-awake .video-controls-bar,
+body.is-fullscreen.fs-ui-awake .progress-track,
+body.is-fullscreen .hud-controls:hover,
+body.is-fullscreen .replay-bar:hover,
+body.is-fullscreen .video-controls-bar:hover {
+    opacity: 0.92;
+    pointer-events: auto;
+}
+body.is-fullscreen.fs-cursor-hidden,
+body.is-fullscreen.fs-cursor-hidden * {
+    cursor: none !important;
+}

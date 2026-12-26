@@ -205,8 +205,8 @@ const SLIDES_HTML = `
       </div>
     </div>
     <div class="replay-bar">
-      <button type="button" class="replay-pill active-mode" id="btnSpeedSlow">↺ 느린 주행 (기본)</button>
-      <button type="button" class="replay-pill" id="btnSpeedFast">⚡ 빠른 주행 시연</button>
+      <button type="button" class="replay-pill active-mode" id="btnSpeedSlow">느린 주행</button>
+      <button type="button" class="replay-pill" id="btnSpeedFast">빠른 주행</button>
     </div>
   </section>
 
@@ -258,7 +258,7 @@ const SLIDES_HTML = `
       </div>
     </div>
     <div class="replay-bar">
-      <button type="button" class="replay-pill" id="btnReplayClimb">↺ 오르막 비교 다시 재생 (R)</button>
+      <button type="button" class="replay-pill" id="btnReplayClimb">다시 재생</button>
     </div>
   </section>
 
@@ -346,7 +346,7 @@ const SLIDES_HTML = `
       </div>
     </div>
     <div class="replay-bar">
-      <button type="button" class="replay-pill" id="btnReplayWarranty">↺ 보증 애니메이션 다시 재생 (R)</button>
+      <button type="button" class="replay-pill" id="btnReplayWarranty">다시 재생</button>
     </div>
   </section>
 
@@ -716,38 +716,28 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S33: Partnership ② — Table Format (2-Step: Blank -> Click to Count-Up +100만 원 + Subtle One-Shot Highlight FX) -->
-  <section class="slide has-fx-bg" data-section="04 · 제니 & 파트너십" data-title="2027 파트너십 ② (선결제 혜택 표)" data-max-step="1" data-step="0"
-    data-notes="[2-Step]\n0) 표가 먼저 등장합니다. 2,000만 원 선결제의 추가 혜택 칸은 비어 있습니다.\n1) 클릭 → '5% 추가 예치금 지급'과 함께 +0만 원 → +100만 원 카운트업 완료 시 글로시 + 은은한 골드·블루 빛 번짐 및 보케 1회 재생.\nR 키로 숫자 애니메이션만 다시 재생할 수 있습니다.">
+  <!-- S33: Partnership ② — Option A Asymmetric Comparison (1,000만 원 Anchor vs 2,000만 원 +100만 원 Hero!) -->
+  <section class="slide has-fx-bg" data-section="04 · 제니 & 파트너십" data-title="2027 파트너십 ② (선결제 추가 혜택)" data-max-step="1" data-step="0"
+    data-notes="[2-Step · 시안 A]\n0) 좌측 1,000만 원(공통 혜택 적용)과 우측 2,000만 원 선결제가 비대칭 대비로 등장합니다.\n1) 클릭 → '5% 추가 예치금 지급'과 함께 +0만 원 → +100만 원 카운트업 완료 시 글로시 + 은은한 골드·블루 빛 번짐 및 보케 1회 재생.\nR 키로 숫자 애니메이션만 다시 재생할 수 있습니다.">
     <canvas class="slide-fx-canvas" id="partnerFxCanvas"></canvas>
-    <div style="position:relative;z-index:2;">
-      <h2 class="slide-title auto-in d1">선결제 금액별 혜택</h2>
-      <table class="partner-table cinema-in">
-        <thead>
-          <tr>
-            <th style="width:20%;"></th>
-            <th class="col-1k">1,000만 원 선결제</th>
-            <th class="col-2k">2,000만 원 선결제</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="row-label">공통 혜택</td>
-            <td style="font-size:clamp(18px,1.5vw,24px);font-weight:700;color:var(--text-secondary);">외상거래 · 기한 연장 · 우선 주문</td>
-            <td style="font-size:clamp(18px,1.5vw,24px);font-weight:700;background:var(--accent-soft);">외상거래 · 기한 연장 · 우선 주문</td>
-          </tr>
-          <tr>
-            <td class="row-label">추가 혜택</td>
-            <td></td>
-            <td class="val-2k">
-              <div class="partner-bonus-reveal">
-                <div class="bonus-top-pill">5% 추가 예치금 지급</div>
-                <div class="bonus-mega"><span id="partnerBonusNum">+0만 원</span></div>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+    <div style="position:relative;z-index:2;width:100%;">
+      <div style="text-align:center;">
+        <h2 class="slide-title auto-in d1">2,000만 원 선결제 시, <span class="accent-text">추가 혜택</span></h2>
+        <p class="slide-sub auto-in d2" style="margin-top:1vh;">공통 혜택은 1,000만 원 · 2,000만 원 동일 적용</p>
+      </div>
+      <div class="partner-asym-grid auto-in d3">
+        <div class="partner-tier-anchor">
+          <div class="tier-anchor-amount">1,000만 원 선결제</div>
+          <div class="tier-anchor-sub">공통 혜택 적용</div>
+        </div>
+        <div class="partner-tier-hero">
+          <div class="tier-hero-amount">2,000만 원 선결제</div>
+          <div class="partner-bonus-reveal">
+            <div class="bonus-top-pill">5% 추가 예치금 지급</div>
+            <div class="bonus-mega"><span id="partnerBonusNum">+0만 원</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1886,7 +1876,20 @@ const SLIDES_HTML = `
 
     const isFullBleed = active.classList.contains('full-bleed');
     document.getElementById('brandBar').style.opacity = isFullBleed ? '0' : '1';
-    crumbEl.textContent = active.dataset.section || '';
+    const rawSec = (active.dataset.section || '').trim();
+    if (crumbEl) {
+      if (rawSec.includes('피날레')) {
+        crumbEl.innerHTML = `<span class="crumb-label">피날레</span>`;
+      } else if (rawSec.includes('·')) {
+        const [num, label] = rawSec.split('·').map(s => s.trim());
+        crumbEl.innerHTML = `<span class="crumb-num">${num}</span><span class="crumb-sep"></span><span class="crumb-label">${label}</span>`;
+      } else if (rawSec) {
+        crumbEl.innerHTML = `<span class="crumb-label">${rawSec}</span>`;
+      } else {
+        crumbEl.innerHTML = '';
+      }
+      crumbEl.style.opacity = rawSec ? '' : '0';
+    }
     counterEl.textContent = `${currentIdx + 1} / ${slides.length}` + (maxStep > 0 ? ` (${step + 1}/${maxStep + 1})` : '');
     progressEl.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
     notesStepInfo.textContent = `SLIDE ${currentIdx + 1}/${slides.length}` + (maxStep > 0 ? ` · STEP ${step + 1}/${maxStep + 1}` : '');
@@ -1926,15 +1929,15 @@ const SLIDES_HTML = `
     const html = document.documentElement;
     const nt = html.dataset.theme === 'dark' ? 'light' : 'dark';
     html.dataset.theme = nt;
-    themeBtn.textContent = nt === 'dark' ? '☀ 밝은 테마 (T)' : '🌙 어두운 테마 (T)';
+    if (themeBtn) themeBtn.textContent = nt === 'dark' ? '☀ 밝은 테마 (T)' : '🌙 어두운 테마 (T)';
   }
-  themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀ 밝은 테마 (T)' : '🌙 어두운 테마 (T)';
+  if (themeBtn) themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀ 밝은 테마 (T)' : '🌙 어두운 테마 (T)';
 
-  document.getElementById('btnPrev').addEventListener('click', (e) => { e.stopPropagation(); prev(); });
-  document.getElementById('btnNext').addEventListener('click', (e) => { e.stopPropagation(); next(); });
-  themeBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleTheme(); });
+  document.getElementById('btnPrev')?.addEventListener('click', (e) => { e.stopPropagation(); prev(); });
+  document.getElementById('btnNext')?.addEventListener('click', (e) => { e.stopPropagation(); next(); });
+  themeBtn?.addEventListener('click', (e) => { e.stopPropagation(); toggleTheme(); });
   sfxBtn?.addEventListener('click', (e) => { e.stopPropagation(); KeynoteSFX.toggle(); });
-  document.getElementById('btnNotes').addEventListener('click', (e) => { e.stopPropagation(); notesDrawer.classList.toggle('open'); });
+  document.getElementById('btnNotes')?.addEventListener('click', (e) => { e.stopPropagation(); notesDrawer.classList.toggle('open'); });
   document.getElementById('btnGrid').addEventListener('click', (e) => { e.stopPropagation(); overviewModal.classList.toggle('open'); });
   document.getElementById('btnFull').addEventListener('click', (e) => {
     e.stopPropagation();
@@ -1965,6 +1968,48 @@ const SLIDES_HTML = `
       else document.exitFullscreen().catch(() => {});
     }
   });
+
+  // Pure Keynote Fullscreen Auto-Hide UI & Cursor
+  let fsUiTimer = null, fsCursorTimer = null;
+  function syncFullscreenClass() {
+    const isFs = Boolean(document.fullscreenElement);
+    document.body.classList.toggle('is-fullscreen', isFs);
+    if (!isFs) {
+      document.body.classList.remove('fs-ui-awake', 'fs-cursor-hidden');
+      if (fsUiTimer) { clearTimeout(fsUiTimer); fsUiTimer = null; }
+      if (fsCursorTimer) { clearTimeout(fsCursorTimer); fsCursorTimer = null; }
+    } else {
+      document.body.classList.remove('fs-ui-awake');
+      if (fsCursorTimer) clearTimeout(fsCursorTimer);
+      fsCursorTimer = setTimeout(() => {
+        if (document.fullscreenElement && !document.body.classList.contains('fs-ui-awake')) {
+          document.body.classList.add('fs-cursor-hidden');
+        }
+      }, 2200);
+    }
+  }
+  document.addEventListener('fullscreenchange', syncFullscreenClass);
+  window.addEventListener('mousemove', (e) => {
+    if (!document.fullscreenElement) return;
+    document.body.classList.remove('fs-cursor-hidden');
+    if (fsCursorTimer) clearTimeout(fsCursorTimer);
+
+    const nearBottom = e.clientY >= window.innerHeight - 96;
+    if (nearBottom) {
+      document.body.classList.add('fs-ui-awake');
+      if (fsUiTimer) clearTimeout(fsUiTimer);
+      fsUiTimer = setTimeout(() => {
+        document.body.classList.remove('fs-ui-awake');
+      }, 2200);
+    } else {
+      if (fsUiTimer) { clearTimeout(fsUiTimer); fsUiTimer = null; }
+      document.body.classList.remove('fs-ui-awake');
+      fsCursorTimer = setTimeout(() => {
+        if (document.fullscreenElement) document.body.classList.add('fs-cursor-hidden');
+      }, 2200);
+    }
+  });
+  syncFullscreenClass();
 
   renderState();
 })();
