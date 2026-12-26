@@ -2515,12 +2515,28 @@ body.is-tuning [data-vc-text="1"],
 body.is-tuning [data-vc-img="1"] {
     cursor: move;
     touch-action: none;
-    position: relative;
     z-index: 2;
 }
+.studio-copy {
+    width: fit-content;
+    max-width: min(46vw, 720px);
+    display: flex;
+    flex-direction: column;
+}
+.studio-overlay.right-grad .studio-copy {
+    align-items: flex-end;
+    text-align: right;
+    transform-origin: right center !important;
+}
+.studio-overlay.left-grad .studio-copy {
+    align-items: flex-start;
+    text-align: left;
+    transform-origin: left center !important;
+}
 body.is-tuning [data-vc-text="1"]:hover,
-body.is-tuning [data-vc-text="1"].vc-dragging {
-    outline: 1.5px dashed rgba(56, 189, 248, 0.72);
+body.is-tuning [data-vc-text="1"].vc-dragging,
+body.is-tuning [data-vc-text="1"].vc-text-selected {
+    outline: 1.5px dashed rgba(56, 189, 248, 0.85);
     outline-offset: 8px;
     border-radius: 8px;
     z-index: 6;
@@ -2561,6 +2577,18 @@ body.is-tuning [data-vc-img="1"].vc-selected {
     background: rgba(52, 211, 153, 0.28);
     border-color: rgba(52, 211, 153, 0.85);
     color: #ecfdf5;
+}
+.tune-text-picker .tune-pick-btn {
+    border-color: rgba(56, 189, 248, 0.30);
+}
+.tune-text-picker .tune-pick-btn:hover {
+    background: rgba(56, 189, 248, 0.14);
+    color: #fff;
+}
+.tune-text-picker .tune-pick-btn.active {
+    background: rgba(56, 189, 248, 0.28);
+    border-color: rgba(56, 189, 248, 0.88);
+    color: #e0f2fe;
 }
 
 .tune-panel {

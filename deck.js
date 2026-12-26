@@ -2499,8 +2499,31 @@ const SLIDES_HTML = `
         return;
       }
 
+      // Full-bleed studio slides (EXA FORM A5, Mega Battery): keep gradient overlay fixed, tune only text copy + bg image
+      const studioFull = root.querySelector('.studio-fullbleed');
+      if (studioFull) {
+        const overlay = studioFull.querySelector('.studio-overlay');
+        if (overlay) {
+          let copyWrap = overlay.querySelector('.studio-copy');
+          if (!copyWrap) {
+            copyWrap = document.createElement('div');
+            copyWrap.className = 'studio-copy';
+            while (overlay.firstChild) copyWrap.appendChild(overlay.firstChild);
+            overlay.appendChild(copyWrap);
+          }
+          mark(copyWrap, 'data-vc-text');
+        }
+        const bgImg = studioFull.querySelector('.bg-shift-left, .bg-shift-right, .studio-bg-img');
+        if (bgImg) {
+          mark(bgImg, 'data-vc-img');
+          bgImg.setAttribute('data-vc-img-idx', '0');
+          bgImg.setAttribute('data-vc-img-label', getImgLabel(bgImg, 0));
+        }
+        return;
+      }
+
       // Specific text targets
-      markAll(root, '.split-tight > div:first-child, .lcd-glide-copy, .lcd-detail-layout > div:last-child, .lever-copy, .studio-overlay, .rack-header, .rack-compare-col, .carex-copy, .drive-header, .partner-asym-grid, .partner-common-list, .features-4-grid, .carex-flow-slide, .carex-pl-grid, .warranty-center-wrap, .lineup-title-wrap', 'data-vc-text');
+      markAll(root, '.split-tight > div:first-child, .lcd-glide-copy, .lcd-detail-layout > div:last-child, .lever-copy, .rack-header, .rack-compare-col, .carex-copy, .drive-header, .partner-asym-grid, .partner-common-list, .partner-single-wrap, .features-4-grid, .carex-flow-grid, .carex-pl-grid, .warranty-center-wrap, .lineup-title-wrap', 'data-vc-text');
 
       // Specific image targets (individually indexed so 2+ images can be tuned separately!)
       const multiImgEls = Array.from(root.querySelectorAll(
@@ -2528,14 +2551,50 @@ const SLIDES_HTML = `
       const xenieSmoke = root.querySelector('.xenie-smoke-stage');
       if (xenieSmoke) {
         const h2 = xenieSmoke.querySelector('h2');
-        if (h2) { mark(h2, 'data-vc-text'); h2.setAttribute('data-vc-text-center', '1'); }
+        if (h2) { mark(h2, 'data-vc-text'); h2.setAttribute('data-vc-text-center', '1'); h2.setAttribute('data-vc-text-label', '제목'); }
       }
 
-      // Single-map slides (Lunch / Test Ride): ensure title block is also tunable as centered text
-      if (root.querySelector('.single-map-wrap')) {
-        const titleDiv = Array.from(root.children).find(el => !isFxLayer(el) && !el.classList.contains('single-map-wrap') && el.querySelector('h2'));
-        if (titleDiv) { mark(titleDiv, 'data-vc-text'); titleDiv.setAttribute('data-vc-text-center', '1'); }
+      // Missing top headings / eyebrows on content & image slides (S22, S24, S26, S31, S33, S37, S41, S47, S48, S50)
+      const hasAnyVcText = (el) => el.hasAttribute('data-vc-text') || Boolean(el.querySelector('[data-vc-text="1"]'));
+      root.querySelectorAll('h2.slide-title').forEach(h2 => {
+        if (h2.closest('[data-vc-text="1"]') || h2.closest('[data-vc-img="1"]')) return;
+        const p = h2.parentElement;
+        if (p && p !== root && p !== s && !hasAnyVcText(p) && !p.querySelector('[data-vc-img="1"]') && !p.classList.contains('single-map-wrap')) {
+          mark(p, 'data-vc-text');
+          p.setAttribute('data-vc-text-center', '1');
+          p.setAttribute('data-vc-text-label', '제목');
+        } else {
+          mark(h2, 'data-vc-text');
+          h2.setAttribute('data-vc-text-center', '1');
+          h2.setAttribute('data-vc-text-label', '제목');
+        }
+      });
+
+      // Only auto-tag standalone eyebrows on slides that ALREADY have content targets (never hijack cushion fallbacks like S39/S42/S49)
+      if (root.querySelector('[data-vc-text="1"]') || root.querySelector('[data-vc-img="1"]')) {
+        root.querySelectorAll('.eyebrow').forEach(eb => {
+          if (eb.closest('[data-vc-text="1"]') || eb.closest('[data-vc-img="1"]')) return;
+          mark(eb, 'data-vc-text');
+          eb.setAttribute('data-vc-text-center', '1');
+          eb.setAttribute('data-vc-text-label', '상단 라벨');
+        });
       }
+
+      // Footnotes (S13 belt/chain, S26 PRO S) as separate text targets
+      root.querySelectorAll('.drive-footnote, .cues-footnote').forEach(fn => {
+        if (fn.closest('[data-vc-text="1"]') || fn.closest('[data-vc-img="1"]')) return;
+        mark(fn, 'data-vc-text');
+        fn.setAttribute('data-vc-text-center', '1');
+        fn.setAttribute('data-vc-text-label', '하단 문구');
+      });
+
+      // Single-map slides (S47 Lunch / S48 Test Ride): separate caption text from map image!
+      root.querySelectorAll('.single-map-wrap .slide-sub').forEach(sub => {
+        if (sub.closest('[data-vc-text="1"]') || sub.closest('[data-vc-img="1"]')) return;
+        mark(sub, 'data-vc-text');
+        sub.setAttribute('data-vc-text-center', '1');
+        sub.setAttribute('data-vc-text-label', '하단 설명');
+      });
 
       // Fallback for simple text-only / cushion slides -> tight inner text box strictly inside .slide-stage!
       if (!root.querySelector('[data-vc-text="1"]') && !root.querySelector('[data-vc-img="1"]')) {
@@ -2553,6 +2612,23 @@ const SLIDES_HTML = `
           });
         }
       }
+
+      // Index all text targets within the slide so multi-text slides can be tuned individually!
+      Array.from(root.querySelectorAll('[data-vc-text="1"]')).forEach((el, idx) => {
+        el.setAttribute('data-vc-text-idx', String(idx));
+        if (!el.getAttribute('data-vc-text-label')) {
+          let lbl = `텍스트 ${idx + 1}`;
+          if (el.classList.contains('features-4-grid')) lbl = '4대 항목';
+          else if (el.classList.contains('carex-flow-grid')) lbl = '주문 절차';
+          else if (el.classList.contains('carex-pl-grid')) lbl = '판매 혜택';
+          else if (el.classList.contains('partner-common-list')) lbl = '공통 혜택';
+          else if (el.classList.contains('warranty-center-wrap')) lbl = '중앙 숫자';
+          else if (el.classList.contains('drive-header') || el.classList.contains('rack-header') || el.classList.contains('lineup-title-wrap')) lbl = '제목';
+          else if (el.classList.contains('rack-compare-col')) lbl = '하중 비교';
+          else if (el.querySelector('h1, h2, h3')) lbl = '제목';
+          el.setAttribute('data-vc-text-label', lbl);
+        }
+      });
 
       // Tag whole-slide scaling target ONLY on children inside .slide-stage (never on .slide-stage itself!)
       Array.from(root.children).forEach(el => {
@@ -2576,6 +2652,22 @@ const SLIDES_HTML = `
     scope.style.setProperty('--vc-i-scale', String(data.imgScale ?? 1));
     scope.style.setProperty('--vc-i-x', `${Math.round(data.imgX || 0)}px`);
     scope.style.setProperty('--vc-i-y', `${Math.round(data.imgY || 0)}px`);
+
+    // Apply per-text individual overrides (for 2+ text slides)
+    const textItems = (data && data.textItems) || {};
+    scope.querySelectorAll('[data-vc-text="1"]').forEach(el => {
+      const idx = el.getAttribute('data-vc-text-idx');
+      const it = idx !== null ? textItems[idx] : null;
+      if (it) {
+        el.style.setProperty('--vc-t-scale', String(it.scale ?? data.textScale ?? 1));
+        el.style.setProperty('--vc-t-x', `${Math.round(it.x ?? data.textX ?? 0)}px`);
+        el.style.setProperty('--vc-t-y', `${Math.round(it.y ?? data.textY ?? 0)}px`);
+      } else {
+        el.style.removeProperty('--vc-t-scale');
+        el.style.removeProperty('--vc-t-x');
+        el.style.removeProperty('--vc-t-y');
+      }
+    });
 
     // Apply per-image individual overrides (for 2+ image slides)
     const items = (data && data.items) || {};
@@ -2608,7 +2700,8 @@ const SLIDES_HTML = `
     });
   }
 
-  // Track which image is currently selected for individual tuning ('all' or '0', '1', ...)
+  // Track which text / image is currently selected for individual tuning ('all' or '0', '1', ...)
+  let selectedTextIdx = 'all';
   let selectedImgIdx = 'all';
 
   // Build floating tuning panel DOM
@@ -2635,7 +2728,8 @@ const SLIDES_HTML = `
       <div class="tune-row"><label>전체 크기</label><input type="range" id="vcAllScale" min="0.7" max="1.8" step="0.02" value="1"><span class="tune-val" id="vcAllScaleVal">100%</span></div>
     </div>
     <div class="tune-group is-text">
-      <div class="tune-group-label"><span class="dot" style="background:#38bdf8;"></span>텍스트</div>
+      <div class="tune-group-label"><span class="dot" style="background:#38bdf8;"></span>텍스트 <span id="vcTextTargetName" style="color:#7dd3fc;font-weight:700;margin-left:auto;">전체</span></div>
+      <div class="tune-img-picker tune-text-picker" id="vcTextPicker"></div>
       <div class="tune-row"><label>크기</label><input type="range" id="vcTextScale" min="0.65" max="2.2" step="0.02" value="1"><span class="tune-val" id="vcTextScaleVal">100%</span></div>
       <div class="tune-row"><label>좌우 (X)</label><input type="range" id="vcTextX" min="-480" max="480" step="2" value="0"><span class="tune-val" id="vcTextXVal">0px</span></div>
       <div class="tune-row"><label>상하 (Y)</label><input type="range" id="vcTextY" min="-320" max="320" step="2" value="0"><span class="tune-val" id="vcTextYVal">0px</span></div>
@@ -2664,6 +2758,8 @@ const SLIDES_HTML = `
   const vcUI = {
     tag: document.getElementById('tuneTargetTag'),
     status: document.getElementById('vcStatus'),
+    textPicker: document.getElementById('vcTextPicker'),
+    textTargetName: document.getElementById('vcTextTargetName'),
     imgPicker: document.getElementById('vcImgPicker'),
     imgTargetName: document.getElementById('vcImgTargetName'),
     allScale: document.getElementById('vcAllScale'),
@@ -2694,18 +2790,35 @@ const SLIDES_HTML = `
   }
 
   function hasCustomItems(data) {
-    return data && data.items && Object.keys(data.items).length > 0;
+    return (
+      (data && data.items && Object.keys(data.items).length > 0) ||
+      (data && data.textItems && Object.keys(data.textItems).length > 0)
+    );
   }
 
   function cleanTuneEntry(key, cur) {
     if (cur.items && Object.keys(cur.items).length === 0) delete cur.items;
+    if (cur.textItems && Object.keys(cur.textItems).length === 0) delete cur.textItems;
     if (isDefaultTune(cur) && !hasCustomItems(cur)) delete venueOverrides[key];
     else venueOverrides[key] = cur;
+  }
+
+  function getScopeTextTargets(scope = getTuneScope()) {
+    if (!scope) return [];
+    return Array.from(scope.querySelectorAll('[data-vc-text="1"]'));
   }
 
   function getScopeImgTargets(scope = getTuneScope()) {
     if (!scope) return [];
     return Array.from(scope.querySelectorAll('[data-vc-img="1"]'));
+  }
+
+  function highlightSelectedText() {
+    document.querySelectorAll('.vc-text-selected').forEach(el => el.classList.remove('vc-text-selected'));
+    if (selectedTextIdx === 'all' || !document.body.classList.contains('is-tuning')) return;
+    const scope = getTuneScope();
+    const target = scope?.querySelector(`[data-vc-text="1"][data-vc-text-idx="${selectedTextIdx}"]`);
+    if (target) target.classList.add('vc-text-selected');
   }
 
   function highlightSelectedImg() {
@@ -2714,6 +2827,46 @@ const SLIDES_HTML = `
     const scope = getTuneScope();
     const target = scope?.querySelector(`[data-vc-img="1"][data-vc-img-idx="${selectedImgIdx}"]`);
     if (target) target.classList.add('vc-selected');
+  }
+
+  function renderTextPicker(scope) {
+    const texts = getScopeTextTargets(scope);
+    if (!vcUI.textPicker) return;
+    vcUI.textPicker.innerHTML = '';
+    if (texts.length <= 1) {
+      selectedTextIdx = 'all';
+      if (vcUI.textTargetName) vcUI.textTargetName.textContent = texts.length === 1 ? (texts[0].getAttribute('data-vc-text-label') || '텍스트') : '없음';
+      return;
+    }
+    const validIdxs = texts.map(el => el.getAttribute('data-vc-text-idx'));
+    if (selectedTextIdx !== 'all' && !validIdxs.includes(selectedTextIdx)) selectedTextIdx = 'all';
+
+    const makeBtn = (val, label) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tune-pick-btn' + (selectedTextIdx === val ? ' active' : '');
+      b.textContent = label;
+      b.title = label;
+      b.addEventListener('click', () => {
+        selectedTextIdx = val;
+        syncTunePanelUI();
+      });
+      return b;
+    };
+    vcUI.textPicker.appendChild(makeBtn('all', '전체'));
+    texts.forEach((el, i) => {
+      const idx = el.getAttribute('data-vc-text-idx') || String(i);
+      const lbl = el.getAttribute('data-vc-text-label') || `텍스트 ${i + 1}`;
+      vcUI.textPicker.appendChild(makeBtn(idx, `${i + 1}. ${lbl}`));
+    });
+
+    if (vcUI.textTargetName) {
+      if (selectedTextIdx === 'all') vcUI.textTargetName.textContent = '전체 동시';
+      else {
+        const chosen = texts.find(el => el.getAttribute('data-vc-text-idx') === selectedTextIdx);
+        vcUI.textTargetName.textContent = chosen ? (chosen.getAttribute('data-vc-text-label') || `텍스트 ${Number(selectedTextIdx) + 1}`) : '전체';
+      }
+    }
   }
 
   function renderImgPicker(scope) {
@@ -2773,18 +2926,25 @@ const SLIDES_HTML = `
       }
     }
 
+    renderTextPicker(scope);
+    highlightSelectedText();
     renderImgPicker(scope);
     highlightSelectedImg();
 
     const d = getTuneData(key);
     vcUI.allScale.value = d.allScale;
     vcUI.allScaleVal.textContent = `${Math.round(d.allScale * 100)}%`;
-    vcUI.textScale.value = d.textScale;
-    vcUI.textScaleVal.textContent = `${Math.round(d.textScale * 100)}%`;
-    vcUI.textX.value = Math.round(d.textX);
-    vcUI.textXVal.textContent = `${Math.round(d.textX)}px`;
-    vcUI.textY.value = Math.round(d.textY);
-    vcUI.textYVal.textContent = `${Math.round(d.textY)}px`;
+
+    const txtItem = (selectedTextIdx !== 'all' && d.textItems && d.textItems[selectedTextIdx]) ? d.textItems[selectedTextIdx] : null;
+    const tscale = txtItem ? (txtItem.scale ?? d.textScale ?? 1) : (d.textScale ?? 1);
+    const tx = txtItem ? (txtItem.x ?? d.textX ?? 0) : (d.textX ?? 0);
+    const ty = txtItem ? (txtItem.y ?? d.textY ?? 0) : (d.textY ?? 0);
+    vcUI.textScale.value = tscale;
+    vcUI.textScaleVal.textContent = `${Math.round(tscale * 100)}%`;
+    vcUI.textX.value = Math.round(tx);
+    vcUI.textXVal.textContent = `${Math.round(tx)}px`;
+    vcUI.textY.value = Math.round(ty);
+    vcUI.textYVal.textContent = `${Math.round(ty)}px`;
 
     const imgItem = (selectedImgIdx !== 'all' && d.items && d.items[selectedImgIdx]) ? d.items[selectedImgIdx] : null;
     const iscale = imgItem ? (imgItem.scale ?? d.imgScale ?? 1) : (d.imgScale ?? 1);
@@ -2801,7 +2961,13 @@ const SLIDES_HTML = `
   function updateTuneField(field, value) {
     const key = getSlideTuneKey();
     const cur = getTuneData(key);
-    if (selectedImgIdx !== 'all' && (field === 'imgScale' || field === 'imgX' || field === 'imgY')) {
+    if (selectedTextIdx !== 'all' && (field === 'textScale' || field === 'textX' || field === 'textY')) {
+      if (!cur.textItems) cur.textItems = {};
+      const prev = cur.textItems[selectedTextIdx] || { scale: cur.textScale ?? 1, x: cur.textX ?? 0, y: cur.textY ?? 0 };
+      const prop = field === 'textScale' ? 'scale' : (field === 'textX' ? 'x' : 'y');
+      prev[prop] = value;
+      cur.textItems[selectedTextIdx] = prev;
+    } else if (selectedImgIdx !== 'all' && (field === 'imgScale' || field === 'imgX' || field === 'imgY')) {
       if (!cur.items) cur.items = {};
       const prev = cur.items[selectedImgIdx] || { scale: cur.imgScale ?? 1, x: cur.imgX ?? 0, y: cur.imgY ?? 0 };
       const prop = field === 'imgScale' ? 'scale' : (field === 'imgX' ? 'x' : 'y');
@@ -2840,7 +3006,7 @@ const SLIDES_HTML = `
     tunePanel.classList.toggle('open', willOpen);
     document.body.classList.toggle('is-tuning', willOpen);
     if (willOpen) syncTunePanelUI();
-    else highlightSelectedImg();
+    else { highlightSelectedText(); highlightSelectedImg(); }
   }
 
   document.getElementById('btnTune')?.addEventListener('click', (e) => { e.stopPropagation(); toggleTunePanel(); });
@@ -2848,6 +3014,7 @@ const SLIDES_HTML = `
 
   document.getElementById('vcResetSlideBtn')?.addEventListener('click', () => {
     const key = getSlideTuneKey();
+    selectedTextIdx = 'all';
     selectedImgIdx = 'all';
     delete venueOverrides[key];
     if (slides[currentIdx]?.querySelector('#openingCountdownNum')) {
@@ -2863,6 +3030,7 @@ const SLIDES_HTML = `
 
   document.getElementById('vcResetAllBtn')?.addEventListener('click', () => {
     venueOverrides = {};
+    selectedTextIdx = 'all';
     selectedImgIdx = 'all';
     countdownMinsOverride = 10;
     resetOpeningCountdown();
@@ -2973,11 +3141,13 @@ const SLIDES_HTML = `
     const key = getSlideTuneKey();
     const cur = getTuneData(key);
     const scope = getTuneScope();
-    const multiCount = getScopeImgTargets(scope).length;
+    const multiImgCount = getScopeImgTargets(scope).length;
+    const multiTextCount = getScopeTextTargets(scope).length;
     let imgIdx = null;
+    let textIdx = null;
     let baseX = cur.textX || 0, baseY = cur.textY || 0;
     if (kind === 'img') {
-      if (multiCount > 1) {
+      if (multiImgCount > 1) {
         imgIdx = target.getAttribute('data-vc-img-idx');
         selectedImgIdx = imgIdx;
         const it = (cur.items && cur.items[imgIdx]) || null;
@@ -2989,11 +3159,25 @@ const SLIDES_HTML = `
         baseY = cur.imgY || 0;
       }
       syncTunePanelUI();
+    } else {
+      if (multiTextCount > 1) {
+        textIdx = target.getAttribute('data-vc-text-idx');
+        selectedTextIdx = textIdx;
+        const it = (cur.textItems && cur.textItems[textIdx]) || null;
+        baseX = it ? (it.x ?? cur.textX ?? 0) : (cur.textX ?? 0);
+        baseY = it ? (it.y ?? cur.textY ?? 0) : (cur.textY ?? 0);
+      } else {
+        selectedTextIdx = 'all';
+        baseX = cur.textX || 0;
+        baseY = cur.textY || 0;
+      }
+      syncTunePanelUI();
     }
     const startRect = target.getBoundingClientRect();
     dragState = {
       kind,
       imgIdx,
+      textIdx,
       el: target,
       startX: e.clientX,
       startY: e.clientY,
@@ -3069,7 +3253,14 @@ const SLIDES_HTML = `
     const key = getSlideTuneKey();
     const cur = getTuneData(key);
     if (dragState.kind === 'text') {
-      cur.textX = nx; cur.textY = ny;
+      if (dragState.textIdx !== null) {
+        if (!cur.textItems) cur.textItems = {};
+        const prev = cur.textItems[dragState.textIdx] || { scale: cur.textScale ?? 1, x: cur.textX ?? 0, y: cur.textY ?? 0 };
+        prev.x = nx; prev.y = ny;
+        cur.textItems[dragState.textIdx] = prev;
+      } else {
+        cur.textX = nx; cur.textY = ny;
+      }
     } else if (dragState.imgIdx !== null) {
       if (!cur.items) cur.items = {};
       const prev = cur.items[dragState.imgIdx] || { scale: cur.imgScale ?? 1, x: cur.imgX ?? 0, y: cur.imgY ?? 0 };
