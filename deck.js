@@ -623,15 +623,13 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- NEW: EQ FAT (가칭) — NEW LINEUP / COMING SOON -->
-  <section class="slide" data-section="03 · 2027 업그레이드" data-title="EQ FAT (가칭) · NEW LINEUP"
-    data-notes="[EQ FAT (가칭) 티저]\n사양은 확정되었으며 모델명만 미정인 신규 라인업입니다.\n모델명 확정 시 타이틀을 업데이트하세요.">
+  <!-- NEW: EQ FAT — COMING SOON -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="EQ FAT · COMING SOON"
+    data-notes="[EQ FAT 티저]\n사양은 확정되었으며 모델명만 미정인 신규 라인업입니다.\n모델명 확정 시 타이틀을 업데이트하세요.">
     <div class="eqfat-teaser auto-in d1">
       <div class="eqfat-glow-orb" aria-hidden="true"></div>
-      <div class="eyebrow">NEW LINEUP</div>
-      <h2 class="eqfat-title">EQ FAT <span class="eqfat-tbd">(가칭)</span></h2>
-      <div class="eqfat-divider"></div>
-      <div class="coming-text">COMING SOON</div>
+      <div class="eyebrow">COMING SOON</div>
+      <h2 class="eqfat-title">EQ FAT</h2>
       <p class="eqfat-note">모델명 미정</p>
     </div>
   </section>
