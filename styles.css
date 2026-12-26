@@ -818,8 +818,6 @@ html, body {
 .lever-visual img {
     width: 100%; height: auto; display: block; object-fit: contain;
     filter: var(--hero-drop);
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 99%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 99%);
 }
 .lever-copy {
     position: relative; z-index: 2;
