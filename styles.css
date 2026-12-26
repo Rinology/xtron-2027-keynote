@@ -2202,6 +2202,57 @@ body.is-fullscreen.fs-cursor-hidden * {
     mask-image: none;
 }
 
+/* Apple-Keynote Circular Weld Callout Magnifier on Integrated Rear Rack */
+.slide-stage .rack-callout {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+.slide-stage .rack-hotspot {
+    position: absolute;
+    left: 20.5%;
+    top: 47.8%;
+    width: 54px;
+    height: 54px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2.5px solid var(--accent);
+    box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.16), 0 0 20px rgba(56, 189, 248, 0.45);
+    animation: rackPulse 2.4s ease-in-out infinite;
+}
+@keyframes rackPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.92; }
+    50%      { transform: translate(-50%, -50%) scale(1.1); opacity: 0.65; }
+}
+.slide-stage .rack-callout-line {
+    position: absolute;
+    left: 0;
+    top: 22%;
+    width: 26%;
+    height: 30%;
+    overflow: visible;
+}
+.slide-stage .rack-lens {
+    position: absolute;
+    left: -24px;
+    top: 14px;
+    width: 208px;
+    height: 208px;
+    border-radius: 50%;
+    border: 2.5px solid var(--accent);
+    background-color: #0b1424;
+    background-image: url('assets/images/integrated_rear_rack.png');
+    background-repeat: no-repeat;
+    background-size: 380% auto;
+    background-position: 17% 47%;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.28);
+}
+[data-theme="light"] .slide-stage .rack-lens {
+    background-color: #f1f5f9;
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18), 0 0 18px rgba(0, 102, 204, 0.18);
+}
+
 /* Locked MAX 4→6 & MAX 6 Complete (Clean 4-cell hairline cross divider like Partnership/Xenie) */
 .slide-stage .max-stage-body { height: 460px; margin-top: 28px; }
 .slide-stage .max-existing-4.is-text-only {
