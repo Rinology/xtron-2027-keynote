@@ -76,3 +76,6 @@ assets/images/xenie_mob_4.png
 A5_REAR.mp4
 assets/videos/section1_10th.mp4
 assets/videos/section1_10th_video_only.mp4
+
+# Local USB / Venue display calibration overrides (keep GitHub source clean)
+venue-overrides.js
