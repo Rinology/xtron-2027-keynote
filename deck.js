@@ -328,7 +328,7 @@ const SLIDES_HTML = `
     <div class="drive-wrap">
       <div class="drive-header">
         <h2 class="slide-title auto-in d1">프레임에 맞춘 <span class="accent-text">2가지 구동 방식</span></h2>
-        <p class="slide-sub auto-in d2" style="margin-top:1.2vh;"><strong style="color:var(--text-primary);font-weight:700;">저소음 · 이탈 걱정 ZERO · 고내구성 · 간편한 정비</strong></p>
+        <p class="slide-sub auto-in d2" style="margin-top:1.2vh;"><strong style="color:var(--text-primary);font-weight:700;">저소음 · 이탈 걱정 ZERO · 하이듀라빌리티 · 간편한 정비</strong></p>
       </div>
       <div class="drive-grid auto-in d3">
         <div class="drive-col">
@@ -336,14 +336,12 @@ const SLIDES_HTML = `
             <img src="assets/images/xauto_carbon_belt.png" alt="미쉐린 카본 벨트" onerror="this.style.display='none'">
           </div>
           <div class="drive-title">미쉐린 카본 벨트</div>
-          <div class="drive-desc">프로 eCVT · 프로 미니 eCVT</div>
         </div>
         <div class="drive-col">
           <div class="drive-visual">
             <img src="assets/images/xauto_chain.png" alt="자동변속 전용 체인" onerror="this.style.display='none'">
           </div>
           <div class="drive-title">자동변속 전용 체인</div>
-          <div class="drive-desc">시티 eCVT · 투어 eCVT</div>
         </div>
       </div>
       <p class="drive-footnote auto-in d4">실제 주행감은 동일합니다</p>
@@ -475,11 +473,11 @@ const SLIDES_HTML = `
       </div>
     </div>
     <div class="max-stage-body">
-      <div class="max-existing-4">
-        <div class="open-bike"><img src="assets/images/max_pro.png" alt="프로 맥스"><div class="bike-name">프로 맥스</div><div class="bike-meta">20″</div></div>
-        <div class="open-bike"><img src="assets/images/max_pro_mini.png" alt="프로 미니 맥스"><div class="bike-name">프로 미니 맥스</div><div class="bike-meta">16″</div></div>
-        <div class="open-bike"><img src="assets/images/max_city.png" alt="시티 맥스"><div class="bike-name">시티 맥스</div><div class="bike-meta">20″</div></div>
-        <div class="open-bike"><img src="assets/images/max_tour.png" alt="투어 맥스"><div class="bike-name">투어 맥스</div><div class="bike-meta">20″</div></div>
+      <div class="max-existing-4 is-text-only">
+        <div class="max-text-item"><div class="max-text-name">프로 맥스</div></div>
+        <div class="max-text-item"><div class="max-text-name">프로 미니 맥스</div></div>
+        <div class="max-text-item"><div class="max-text-name">시티 맥스</div></div>
+        <div class="max-text-item"><div class="max-text-name">투어 맥스</div></div>
       </div>
       <div class="max-new-2">
         <div class="max-new-pair">
@@ -561,20 +559,6 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S16: Mega Battery (Shifted Right ~30%, Zero Overlap with Left Copy) -->
-  <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="48V 28.5Ah 메가배터리"
-    data-notes="배터리를 우측으로 이동해 좌측 텍스트와 겹치지 않도록 배치했습니다.">
-    <div class="studio-fullbleed">
-      <img src="assets/images/mega_battery.png" alt="48V 28.5Ah Mega Battery" class="bg-shift-right">
-      <div class="studio-overlay left-grad">
-        <h2 class="hero-title auto-in d2" style="color:#ffffff;font-size:clamp(34px,3.9vw,66px);">48V <span style="color:#c084fc;">28.5Ah</span></h2>
-        <p class="auto-in d3" style="font-size:clamp(18px,1.55vw,25px);color:#cbd5e1;margin-top:2vh;line-height:1.5;">
-          20Ah 대비 <strong style="color:#ffffff;font-size:1.18em;">+42.5%</strong> 대용량 메가배터리<br>X AUTO · MAX · 어반 미니 선택 장착 출고
-        </p>
-      </div>
-    </div>
-  </section>
-
   <!-- Cushion: 미드모터 -->
   <section class="slide" data-section="03 · 2027 업그레이드" data-title="전환: 미드모터"
     data-notes="PRO S 미드모터 시마노 CUES 9단 전환 소개 전 쿠션 슬라이드입니다.">
@@ -583,21 +567,21 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S17: PRO S (Single-Step Slow Auto Crossfade: SORA → CUES + Glossy Halo + Footnote) -->
-  <section class="slide cues-auto-slide" data-section="03 · 2027 업그레이드" data-title="PRO S · 시마노 CUES 9단 전환"
-    data-notes="[단일 슬라이드 자동 느린 페이드인/아웃]\n진입 시 SHIMANO SORA 9단이 먼저 등장 → 느리게 페이드아웃되며 은은한 후광의 SHIMANO CUES 9단이 자연스럽게 페이드인 → 재고 소진 안내 등장.\nR 키로 다시 재생할 수 있습니다.">
+  <!-- S17: PRO S (2-Step Click: SORA → CUES + Glossy Halo + Footnote) -->
+  <section class="slide cues-step-slide" data-section="03 · 2027 업그레이드" data-title="PRO S · 시마노 CUES 9단 전환" data-max-step="1" data-step="0"
+    data-notes="[2-Step 클릭 전환]\n0) 진입 시 SHIMANO SORA 9단 표시 대기.\n1) 클릭 → 은은한 후광의 SHIMANO CUES 9단 + 하단 안내 문구 등장.">
     <div style="text-align:center;">
-      <div class="eyebrow slow-in sd1">PRO S</div>
-      <h2 class="slide-title slow-in sd1">시마노 <span class="accent-text">CUES 9단</span>으로 전환</h2>
+      <div class="eyebrow auto-in d1">PRO S</div>
+      <h2 class="slide-title auto-in d1">시마노 <span class="accent-text">CUES 9단</span>으로 전환</h2>
     </div>
     <div class="cues-stage" id="cuesAutoStage">
       <div class="cues-item sora">
-        <img src="assets/images/shimano_sora.png" alt="SHIMANO SORA 9단" style="height:33vh;object-fit:contain;filter:var(--hero-drop);">
+        <img src="assets/images/shimano_sora.png" alt="SHIMANO SORA 9단" style="height:clamp(220px,33vmin,360px);object-fit:contain;filter:var(--hero-drop);">
         <div class="bike-name">SHIMANO SORA 9단</div>
       </div>
       <div class="cues-item cues">
         <div class="cues-halo-wrap">
-          <img src="assets/images/shimano_cues.png" alt="SHIMANO CUES 9단" style="height:36vh;object-fit:contain;">
+          <img src="assets/images/shimano_cues.png" alt="SHIMANO CUES 9단" style="height:clamp(240px,36vmin,390px);object-fit:contain;">
         </div>
         <div class="bike-name accent-text">SHIMANO CUES 9단</div>
       </div>
@@ -620,6 +604,21 @@ const SLIDES_HTML = `
     </div>
   </section>
 
+  <!-- S16: Mega Battery (Moved after EQ FAT, before 4-Wheel CARE X) -->
+  <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="메가배터리 · 48V 28.5Ah"
+    data-notes="EQ FAT 소개 후, 4륜 CARE X로 넘어가기 전 대용량 메가배터리(48V 28.5Ah)를 강조합니다.">
+    <div class="studio-fullbleed">
+      <img src="assets/images/mega_battery.png" alt="48V 28.5Ah Mega Battery" class="bg-shift-right">
+      <div class="studio-overlay left-grad">
+        <h2 class="hero-title auto-in d2" style="color:#ffffff;font-size:clamp(38px,4.4vw,76px);">메가배터리</h2>
+        <div class="auto-in d2" style="color:#c084fc;font-size:clamp(22px,2.2vw,36px);font-weight:800;margin-top:0.8vh;letter-spacing:-0.01em;">48V 28.5Ah</div>
+        <p class="auto-in d3" style="font-size:clamp(17px,1.45vw,24px);color:#cbd5e1;margin-top:2vh;line-height:1.5;">
+          20Ah 대비 <strong style="color:#ffffff;font-size:1.15em;">+42.5%</strong> 대용량 메가배터리<br>X AUTO · MAX · 어반 미니 선택 장착 출고
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- Cushion: 두 바퀴를 넘어, 더 넓은 시장으로 -->
   <section class="slide" data-section="03 · 2027 업그레이드" data-title="전환: 두 바퀴를 넘어"
     data-notes="[전환 쿠션] 기존 2륜 전기자전거 라인업에서 'CARE X(4륜 시니어 전동차)'로 시장 확장 이야기를 연결합니다.">
@@ -637,8 +636,8 @@ const SLIDES_HTML = `
         <div class="carex-colors">
           <span class="carex-dot" style="background:#b91c1c;" title="레드"></span>
           <span class="carex-dot" style="background:#4d5d43;" title="그린"></span>
-          <span class="carex-dot" style="background:#334155;" title="블랙"></span>
-          <span class="carex-color-label">레드 · 그린 · 블랙</span>
+          <span class="carex-dot" style="background:#64748b;" title="그레이"></span>
+          <span class="carex-color-label">레드 · 그린 · 그레이</span>
         </div>
       </div>
       <div class="carex-copy auto-in d2">
@@ -821,6 +820,7 @@ const SLIDES_HTML = `
   <section class="slide" data-section="04 · 제니 & 파트너십" data-title="제니 · COMING SOON"
     data-notes="제니(Xenie) 모바일·PC 시연 직후 단독으로 표시하는 COMING SOON 슬라이드입니다.">
     <div style="text-align:center;">
+      <div class="eyebrow auto-in d1" style="margin-bottom:1.2vh;letter-spacing:0.14em;">27년 3월 예정</div>
       <h2 class="hero-title cinema-in" style="font-size:clamp(48px,6.4vw,116px);letter-spacing:0.06em;"><span class="accent-text">COMING SOON</span></h2>
     </div>
   </section>
@@ -835,8 +835,9 @@ const SLIDES_HTML = `
 
   <!-- S32: Partnership ① — Common Benefits (Centered) -->
   <section class="slide" data-section="04 · 제니 & 파트너십" data-title="2027 파트너십 ① (공통 혜택)"
-    data-notes="공통 혜택 전용 텍스트 페이지입니다.">
+    data-notes="1,000만 원 · 2,000만 원 선결제 공통 혜택 안내 페이지입니다.">
     <div style="text-align:center;">
+      <div class="eyebrow auto-in d1">1,000만 원 · 2,000만 원 선결제</div>
       <h2 class="slide-title auto-in d1">공통 혜택</h2>
       <ul class="partner-common-list">
         <li class="auto-in d2"><h3>외상거래</h3><p>승인 한도 내에서 유연하게 이용 가능</p></li>
@@ -847,21 +848,16 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S33: Partnership ② — Seamless Borderless Asymmetric Comparison (1,000만 원 vs 2,000만 원 +100만 원) -->
-  <section class="slide has-fx-bg" data-section="04 · 제니 & 파트너십" data-title="2027 파트너십 ② (선결제 추가 혜택)" data-max-step="1" data-step="0"
-    data-notes="[2-Step · 심리스 비대칭 비교]\n0) 테두리 없는 심리스 구성으로 좌측 1,000만 원(공통 혜택 적용)과 우측 2,000만 원 선결제가 대비됩니다.\n1) 클릭 → '5% 추가 예치금 지급'과 함께 +0만 원 → +100만 원 카운트업 완료 시 글로시 + 은은한 골드·블루 빛 번짐 및 보케 1회 재생.\nR 키로 숫자 애니메이션만 다시 재생할 수 있습니다.">
+  <!-- S33: Partnership ② — 2,000만 원 추가 혜택 (2-Step Click Count-Up) -->
+  <section class="slide has-fx-bg" data-section="04 · 제니 & 파트너십" data-title="2027 파트너십 ② (2,000만 원 추가 혜택)" data-max-step="1" data-step="0"
+    data-notes="[2-Step 클릭 재생]\n0) '2,000만 원 추가 혜택' 단독 대기.\n1) 클릭 → '5% 추가 예치금 지급'과 함께 +0만 원 → +100만 원 카운트업 완료 시 글로시 + 보케 효과 1회 재생.\nR 키로 숫자 애니메이션만 다시 재생할 수 있습니다.">
     <canvas class="slide-fx-canvas" id="partnerFxCanvas"></canvas>
-    <div style="position:relative;z-index:2;width:100%;">
+    <div style="position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;">
       <div style="text-align:center;">
-        <h2 class="slide-title auto-in d1">선결제 <span class="accent-text">추가 혜택</span></h2>
+        <h2 class="slide-title auto-in d1"><span class="accent-text">2,000만 원</span> 추가 혜택</h2>
       </div>
-      <div class="partner-asym-grid auto-in d2">
-        <div class="partner-tier-anchor">
-          <div class="tier-anchor-amount">1,000만 원</div>
-          <div class="tier-anchor-sub">공통 혜택 적용</div>
-        </div>
-        <div class="partner-tier-hero">
-          <div class="tier-hero-amount">2,000만 원</div>
+      <div class="partner-single-wrap auto-in d2">
+        <div class="partner-tier-hero is-solo">
           <div class="partner-bonus-reveal">
             <div class="bonus-top-pill">5% 추가 예치금 지급</div>
             <div class="bonus-mega"><span id="partnerBonusNum">+0만 원</span></div>

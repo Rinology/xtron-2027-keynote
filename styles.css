@@ -417,8 +417,8 @@ html, body {
 .history-cutout-img {
     position: relative;
     z-index: 1;
-    height: clamp(58vh, 64vh, 68vh);
-    max-width: none;
+    height: min(62vh, 44vw);
+    max-width: 100%;
     width: auto;
     object-fit: contain;
     display: block;
@@ -426,8 +426,19 @@ html, body {
     pointer-events: none;
 }
 /* Compensate slightly lower inner opaque fill on Q1 (93%) & Q3S (92.9%) to match Q MAX (97.3%) / Q TOUR (96.6%) */
-.theme-q1 .history-cutout-img { height: clamp(61vh, 67vh, 71vh); }
-.theme-q3s .history-cutout-img { height: clamp(60vh, 66vh, 70vh); }
+.theme-q1 .history-cutout-img { height: min(65vh, 46vw); }
+.theme-q3s .history-cutout-img { height: min(64vh, 45vw); }
+@media (max-aspect-ratio: 4/3) {
+    .history-scene.is-split { padding: 0 5vw; }
+    .history-split, .history-split.is-reversed {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 4vw;
+        max-width: 96vw;
+    }
+    .history-cutout-img { height: min(48vh, 46vw); }
+    .theme-q1 .history-cutout-img { height: min(50vh, 48vw); }
+    .theme-q3s .history-cutout-img { height: min(49vh, 47vw); }
+}
 @media (min-aspect-ratio: 2/1) {
     .history-scene.is-split {
         padding: 0 5.5vw;
@@ -799,21 +810,38 @@ html, body {
 /* ---------- S9: 3D PAS Folder Stack ---------- */
 .lcd-detail-layout {
     display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); align-items: center;
-    width: 100%; max-width: min(92vw, 1620px); gap: clamp(3vw, 5vw, 88px); margin: 0 auto; height: 100%;
+    width: 100%; max-width: min(92vw, 1620px); gap: clamp(24px, 4.5vw, 84px); margin: 0 auto; height: 100%;
 }
 .pas-folder-stage { position: relative; height: 58vh; display: flex; align-items: center; justify-content: center; perspective: 1100px; min-width: 0; }
 .pas-folder {
-    position: absolute; width: clamp(240px, 20vw, 310px); border-radius: 20px; padding: 14px 16px 18px;
+    position: absolute; width: clamp(170px, 18vw, 290px); border-radius: 20px; padding: 14px 16px 18px;
     background: var(--bg-hud); border: 2px solid var(--pas-color, var(--accent));
     box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28); display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
 .pas-folder-tab { align-self: flex-start; padding: 4px 14px; border-radius: 999px; background: var(--pas-color, var(--accent)); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; }
 .pas-folder img { width: 100%; max-width: 100%; height: auto; max-height: 22vh; object-fit: contain; border-radius: 10px; display: block; }
-.pas-folder[data-p="0"] { --pas-color: #22c55e; transform: translate(clamp(-176px, -8.2vw, -108px), 5vh) rotateY(14deg) scale(0.84); z-index: 1; }
-.pas-folder[data-p="1"] { --pas-color: #eab308; transform: translate(clamp(-88px, -4.1vw, -54px), 2.5vh) rotateY(8deg) scale(0.9); z-index: 2; }
+.pas-folder[data-p="0"] { --pas-color: #22c55e; transform: translate(clamp(-168px, -7.8vw, -84px), 4.5vh) rotateY(14deg) scale(0.84); z-index: 1; }
+.pas-folder[data-p="1"] { --pas-color: #eab308; transform: translate(clamp(-84px, -3.9vw, -42px), 2.2vh) rotateY(8deg) scale(0.9); z-index: 2; }
 .pas-folder[data-p="2"] { --pas-color: #3b82f6; transform: translate(0, 0) rotateY(0deg) scale(0.96); z-index: 3; }
-.pas-folder[data-p="3"] { --pas-color: #a855f7; transform: translate(clamp(54px, 4.1vw, 88px), -2.5vh) rotateY(-8deg) scale(1.0); z-index: 4; }
-.pas-folder[data-p="4"] { --pas-color: #dc2626; transform: translate(clamp(108px, 8.2vw, 176px), -5vh) rotateY(-14deg) scale(1.05); z-index: 5; }
+.pas-folder[data-p="3"] { --pas-color: #a855f7; transform: translate(clamp(42px, 3.9vw, 84px), -2.2vh) rotateY(-8deg) scale(1.0); z-index: 4; }
+.pas-folder[data-p="4"] { --pas-color: #dc2626; transform: translate(clamp(84px, 7.8vw, 168px), -4.5vh) rotateY(-14deg) scale(1.05); z-index: 5; }
+@media (max-aspect-ratio: 4/3) {
+    .lcd-detail-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        justify-items: center;
+        align-content: center;
+        gap: 4vh;
+        max-width: 92vw;
+    }
+    .pas-folder-stage { width: 100%; height: min(44vh, 420px); }
+    .pas-folder { width: clamp(160px, 28vw, 250px); }
+    .pas-folder[data-p="0"] { transform: translate(-18vw, 3.5vh) rotateY(14deg) scale(0.84); }
+    .pas-folder[data-p="1"] { transform: translate(-9vw, 1.8vh) rotateY(8deg) scale(0.9); }
+    .pas-folder[data-p="3"] { transform: translate(9vw, -1.8vh) rotateY(-8deg) scale(1.0); }
+    .pas-folder[data-p="4"] { transform: translate(18vw, -3.5vh) rotateY(-14deg) scale(1.05); }
+    .lcd-compact-list { align-items: center; text-align: center; gap: 2.6vh; }
+}
 
 .lcd-compact-list { list-style: none; display: flex; flex-direction: column; gap: 4.2vh; margin-top: 0; }
 .lcd-compact-list li { font-size: clamp(28px, 2.75vw, 48px); font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; }
@@ -906,7 +934,7 @@ html, body {
     padding: 1vh 3.2vw; gap: 2vh;
 }
 .drive-col + .drive-col {
-    border-left: 1.5px solid var(--divider);
+    border-left: none;
 }
 .drive-visual {
     height: 36vh; width: 100%; display: flex; align-items: center; justify-content: center;
@@ -1030,7 +1058,24 @@ html, body {
 .max-stage-body { position: relative; height: 50vh; margin-top: 3vh; }
 .max-existing-4 {
     position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5vw; align-items: center;
-    opacity: 0; transform: translateY(38px); transition: opacity 1.65s ease 0.8s, transform 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.8s; pointer-events: none;
+    opacity: 0; transform: translateY(38px); transition: opacity 1.15s ease 0.25s, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.25s; pointer-events: none;
+}
+.max-existing-4.is-text-only {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: min(84vw, 1080px);
+    margin: 0 auto;
+    gap: clamp(24px, 4vh, 52px) clamp(24px, 5vw, 80px);
+    align-content: center;
+}
+.max-text-item {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.max-text-name {
+    font-size: clamp(32px, 4.2vmin, 68px);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    line-height: 1.15;
 }
 .slide[data-step="1"] .max-existing-4 { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .slide[data-step="2"] .max-existing-4 { opacity: 0; transform: scale(0.92); pointer-events: none; transition-delay: 0s; }
@@ -1106,6 +1151,11 @@ html, body {
 }
 @media (min-aspect-ratio: 2/1) {
     .rack-visual { width: 54vw; height: 72vh; }
+}
+@media (max-aspect-ratio: 4/3) {
+    .rack-wrap { justify-content: flex-start; padding-top: 8vh; gap: 2vh; }
+    .rack-header, .rack-compare-col { margin-left: 0; max-width: 90vw; }
+    .rack-visual { width: min(88vw, 760px); height: min(46vh, 48vw); }
 }
 
 /* ---------- S16: MAX 6 Complete Shot (A5 4 | Tour Integrated Rack 2) ---------- */
@@ -1221,17 +1271,15 @@ html, body {
 }
 .max-stage-body, .urban-row-stage { position: relative; z-index: 2; }
 
-/* ---------- S17: PRO S — Single-Step Slow Auto Crossfade (SORA → CUES + Glossy Halo) ---------- */
+/* ---------- S17: PRO S — 2-Step Click Crossfade (SORA → CUES + Glossy Halo) ---------- */
 .cues-stage { position: relative; width: 100%; height: 48vh; margin-top: 4vh; display: flex; align-items: center; justify-content: center; }
-.cues-item { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 1.6vh; opacity: 0; pointer-events: none; }
-.cues-item.sora { opacity: 0; }
-.cues-item.cues { opacity: 0; }
-.cues-auto-slide.cues-playing .cues-item.sora {
-    animation: soraFadeInOut 4.4s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
-}
-.cues-auto-slide.cues-playing .cues-item.cues {
-    animation: cuesFadeIn 2.1s cubic-bezier(0.22, 1, 0.36, 1) 3.45s forwards;
-}
+.cues-item { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 1.6vh; transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.cues-step-slide[data-step="0"] .cues-item.sora { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.cues-step-slide[data-step="0"] .cues-item.cues { opacity: 0; transform: translateY(18px) scale(0.95); pointer-events: none; }
+.cues-step-slide[data-step="1"] .cues-item.sora { opacity: 0; transform: translateY(-12px) scale(0.95); pointer-events: none; }
+.cues-step-slide[data-step="1"] .cues-item.cues { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.cues-step-slide[data-step="0"] .cues-footnote { opacity: 0; transform: translateY(8px); }
+.cues-step-slide[data-step="1"] .cues-footnote { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s; }
 @keyframes soraFadeInOut {
     0%   { opacity: 0; transform: translateY(18px) scale(0.96); }
     28%  { opacity: 0.92; transform: translateY(0) scale(1); }
@@ -1377,6 +1425,15 @@ html, body {
 .phone-dot.on { width: 26px; border-radius: 999px; background: var(--accent); }
 
 /* ---------- S34: Partnership ② — Quiet 1,000만 원 vs Luminous Spotlight 2,000만 원 ---------- */
+.partner-single-wrap {
+    width: 100%;
+    max-width: min(88vw, 760px);
+    margin: 5vh auto 0;
+}
+.partner-tier-hero.is-solo {
+    min-height: clamp(220px, 32vh, 360px);
+    padding: clamp(32px, 5vh, 64px) clamp(24px, 4vw, 56px);
+}
 .partner-asym-grid {
     display: grid;
     grid-template-columns: 0.72fr 1.48fr;

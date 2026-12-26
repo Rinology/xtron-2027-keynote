@@ -811,11 +811,10 @@
     const beamFin    = smoothstep(t, 48.6, 51.0) * 0.12;
     drawRainbowBeams(t, Math.max(beamOpenQ, beamKtxExt, beamFin), 1.12);
 
-    // Layer 2: Soft Wave Tunnel (evolves smoothly from Q3 -> Q3S -> QMAX, and returns for Seatpost!)
+    // Layer 2: Soft Wave Tunnel (evolves smoothly from Q3 -> Q3S -> QMAX, and returns for Seatpost! Bottom wave removed.)
     const waveQ    = windowFade(t, 15.5, 18.2, 21.4, 23.2) * 0.34;
     const waveBat  = windowFade(t, 27.4, 28.8, 30.8, 32.2) * 0.62;
     drawWaveTunnel(t, Math.max(waveQ, waveBat), 0.30);
-    drawBottomWave(t, windowFade(t, 27.8, 28.8, 30.8, 32.0));
 
     // Layer 3: Diagonal Meteor Arrows (PERFORMANCE)
     drawDiagArrowsLayer(t, windowFade(t, 22.6, 24.0, 27.6, 29.0));
