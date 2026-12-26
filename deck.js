@@ -615,40 +615,61 @@ const SLIDES_HTML = `
     <p class="cues-footnote">소라 9단 재고 소진 시 순차 전환</p>
   </section>
 
+  <!-- NEW: EQ FAT — COMING SOON (Grouped with 2-Wheel Lineup, right after Mid-Motor) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="EQ FAT · COMING SOON"
+    data-notes="[EQ FAT 티저]\n사양은 확정되었으며 모델명만 미정인 신규 2륜 라인업입니다.\n모델명 확정 시 타이틀을 업데이트하세요.">
+    <div class="eqfat-split">
+      <div class="eqfat-copy auto-in d1">
+        <div class="eyebrow">COMING SOON</div>
+        <h2 class="eqfat-title">EQ FAT</h2>
+        <p class="eqfat-note">모델명 미정</p>
+      </div>
+      <div class="eqfat-visual auto-in d2">
+        <img src="assets/images/eq_fat.png" alt="EQ FAT" class="eqfat-hero-img">
+      </div>
+    </div>
+  </section>
+
   <!-- Cushion: 두 바퀴를 넘어, 더 넓은 시장으로 -->
   <section class="slide" data-section="03 · 2027 업그레이드" data-title="전환: 두 바퀴를 넘어"
-    data-notes="[전환 쿠션] 기존 전기자전거 업그레이드에서 'EQ FAT(신규 라인업)'과 'CARE X(4륜 시니어 전동차)'로 시장 확장 이야기를 연결합니다.">
+    data-notes="[전환 쿠션] 기존 2륜 전기자전거 라인업에서 'CARE X(4륜 시니어 전동차)'로 시장 확장 이야기를 연결합니다.">
     <div style="text-align:center;">
       <h2 class="hero-title cinema-in" style="font-size:clamp(42px,5.6vw,98px);">두 바퀴를 넘어,<br><span class="accent-text">더 넓은 시장으로</span></h2>
     </div>
   </section>
 
-  <!-- NEW: EQ FAT — COMING SOON -->
-  <section class="slide" data-section="03 · 2027 업그레이드" data-title="EQ FAT · COMING SOON"
-    data-notes="[EQ FAT 티저]\n사양은 확정되었으며 모델명만 미정인 신규 라인업입니다.\n모델명 확정 시 타이틀을 업데이트하세요.">
-    <div class="eqfat-teaser auto-in d1">
-      <div class="eqfat-glow-orb" aria-hidden="true"></div>
-      <div class="eyebrow">COMING SOON</div>
-      <h2 class="eqfat-title">EQ FAT</h2>
-      <p class="eqfat-note">모델명 미정</p>
-    </div>
-  </section>
-
-  <!-- NEW: CARE X (케어엑스) — 초간결 제품 소개 -->
+  <!-- NEW: CARE X (케어엑스) — 제품 소개 (핵심 사양 · 3대 기능) -->
   <section class="slide" data-section="03 · 2027 업그레이드" data-title="CARE X · 4륜 전동차"
-    data-notes="[CARE X (케어엑스)]\n상세 설명을 덜어낸 초간결 소개 슬라이드입니다.\n다음 슬라이드에서 3PL 주문 절차를, 그 다음 슬라이드에서 대리점 이익금을 설명합니다.">
+    data-notes="[CARE X (케어엑스)]\n어르신의 장 보기와 가까운 외출을 돕는 4륜 시니어 전동차입니다.\n- 차체 폭 575mm / 배터리 48V 20Ah / 레드·그린·블랙 3컬러\n- 3대 중점 기능: NFC 카드 간편 시동 · 앞·뒤 바퀴 충격 완화 · 대용량 수납">
     <div class="carex-split">
       <div class="carex-visual auto-in d1">
         <img src="assets/images/carex_red.png" alt="CARE X 4륜 전동차 레드" class="carex-hero-img">
-      </div>
-      <div class="carex-copy auto-in d2">
-        <div class="eyebrow">4륜 시니어 전동차</div>
-        <h2 class="carex-title">CARE X <span class="carex-ko">케어엑스</span></h2>
-        <div class="carex-colors" style="margin-top:1.4vh;">
+        <div class="carex-colors">
           <span class="carex-dot" style="background:#b91c1c;" title="레드"></span>
           <span class="carex-dot" style="background:#4d5d43;" title="그린"></span>
           <span class="carex-dot" style="background:#334155;" title="블랙"></span>
           <span class="carex-color-label">레드 · 그린 · 블랙</span>
+        </div>
+      </div>
+      <div class="carex-copy auto-in d2">
+        <div class="eyebrow">4륜 시니어 전동차</div>
+        <h2 class="carex-title">CARE X <span class="carex-ko">케어엑스</span></h2>
+        <p class="carex-lead">장 보기와 가까운 외출을 더 안전하고 편안하게</p>
+        <div class="carex-specs">
+          <div class="carex-spec-item">
+            <span class="spec-k">차체 폭</span>
+            <span class="spec-v">575mm</span>
+          </div>
+          <div class="carex-spec-divider"></div>
+          <div class="carex-spec-item">
+            <span class="spec-k">배터리</span>
+            <span class="spec-v">48V 20Ah</span>
+          </div>
+        </div>
+        <div class="carex-features">
+          <div class="carex-feat"><span class="cf-num">01</span><span class="cf-txt">NFC 카드로 간편하게 시동</span></div>
+          <div class="carex-feat"><span class="cf-num">02</span><span class="cf-txt">앞·뒤 바퀴 충격 완화</span></div>
+          <div class="carex-feat"><span class="cf-num">03</span><span class="cf-txt">장보기에 편한 대용량 수납</span></div>
         </div>
       </div>
     </div>
@@ -656,7 +677,7 @@ const SLIDES_HTML = `
 
   <!-- NEW: CARE X · 3PL 직배송 주문 절차 (단독 슬라이드) -->
   <section class="slide" data-section="03 · 2027 업그레이드" data-title="CARE X · 3PL 주문 절차"
-    data-notes="[CARE X 3PL 직배송 절차]\n매장 전시 재고를 미리 매입하지 않아도 온라인·매장 주문 후 본사 재고로 직배송합니다.\n01 주문 접수 → 02 도매몰 주문 → 03 배송정보 입력·결제 → 04 본사 검수·직배송">
+    data-notes="[CARE X 3PL 직배송 절차]\n매장 전시 재고를 미리 매입하지 않아도 온라인·매장 주문 후 본사 재고로 직배송합니다.\n01 주문 접수 → 02 B2B몰 주문 → 03 배송정보 입력·결제 → 04 본사 검수 후 직배송">
     <div class="carex-flow-slide">
       <div style="text-align:center;">
         <div class="eyebrow auto-in d1">3PL 직배송</div>
@@ -670,25 +691,25 @@ const SLIDES_HTML = `
         <span class="cf-card-arrow">→</span>
         <div class="cf-card">
           <span class="cf-card-n">02</span>
-          <div class="cf-card-t">도매몰 주문</div>
+          <div class="cf-card-t">B2B몰 주문</div>
         </div>
         <span class="cf-card-arrow">→</span>
         <div class="cf-card">
           <span class="cf-card-n">03</span>
-          <div class="cf-card-t">배송정보<br>입력 · 결제</div>
+          <div class="cf-card-t">배송정보 입력 · 결제</div>
         </div>
         <span class="cf-card-arrow">→</span>
         <div class="cf-card">
           <span class="cf-card-n">04</span>
-          <div class="cf-card-t">본사 검수 ·<br>직배송</div>
+          <div class="cf-card-t">본사 검수 · 직배송</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- NEW: CARE X · 대리점 판매 혜택 (숫자 중심) -->
+  <!-- NEW: CARE X · 대리점 판매 혜택 (숫자 + 핵심 설명) -->
   <section class="slide" data-section="03 · 2027 업그레이드" data-title="CARE X · 대리점 판매 혜택"
-    data-notes="[CARE X 대리점 판매 혜택]\n- 대리점 직접 판매(3PL): 대당 570,000원 (판매가 1,890,000원 / 공급가 1,320,000원, 직배송비·수수료 차감 전)\n- 본사 고객 연계(ONE CARE): 대당 410,000원 지급 (브랜드스토어 수수료 8% 기준)">
+    data-notes="[CARE X 대리점 판매 혜택]\n- 대리점 직접 판매(3PL): 대당 570,000원 (판매가 1,890,000원 / 공급가 1,320,000원, 직배송비·수수료 차감 전)\n- 본사 고객 연계(ONE CARE): 대당 410,000원 지급 (브랜드스토어 수수료 8%, 사은품 비용 0원 기준)">
     <div style="text-align:center;">
       <h2 class="slide-title auto-in d1">대리점 <span class="accent-text">판매 혜택</span></h2>
     </div>
@@ -696,15 +717,16 @@ const SLIDES_HTML = `
       <div class="carex-pl-card is-primary">
         <div class="pl-badge">대리점 직접 판매 · 3PL</div>
         <div class="pl-price">570,000<span>원 / 대</span></div>
-        <div class="pl-meta">판매가 189만 · 공급가 132만</div>
+        <p class="pl-desc">대리점이 직접 유치한 고객에게 판매</p>
+        <p class="pl-note">직배송비 · 판매 수수료 차감 전 금액</p>
       </div>
       <div class="carex-pl-card is-secondary">
         <div class="pl-badge">본사 고객 연계 · ONE CARE</div>
         <div class="pl-price">410,000<span>원 / 대</span></div>
-        <div class="pl-meta">원케어 지급액</div>
+        <p class="pl-desc">상담 · 조립 · 안전교육 · 인도 · A/S 접수 담당</p>
+        <p class="pl-note">판매가 189만 · 브랜드스토어 수수료 8% · 사은품 0원 기준</p>
       </div>
     </div>
-    <p class="carex-pl-footnote auto-in d3">직배송비 · 판매 수수료 차감 전 기준</p>
   </section>
 
   <!-- S18: Bridge to Section 4 (Slow Background → Text) -->
@@ -802,7 +824,14 @@ const SLIDES_HTML = `
       <div class="phone-step-dots auto-in d2" id="phoneDots" style="margin-top:2.2vh;">
         <span class="phone-dot on"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span>
       </div>
-      <div class="coming-pill subtle auto-in d3" style="margin-top:1.8vh;">COMING SOON</div>
+    </div>
+  </section>
+
+  <!-- S31: Xenie COMING SOON (Dedicated Single Slide) -->
+  <section class="slide" data-section="04 · 제니 & 파트너십" data-title="제니 · COMING SOON"
+    data-notes="제니(Xenie) 모바일·PC 시연 직후 단독으로 표시하는 COMING SOON 슬라이드입니다.">
+    <div style="text-align:center;">
+      <h2 class="hero-title cinema-in" style="font-size:clamp(48px,6.4vw,116px);letter-spacing:0.06em;"><span class="accent-text">COMING SOON</span></h2>
     </div>
   </section>
 

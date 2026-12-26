@@ -1609,59 +1609,48 @@ body.is-fullscreen.fs-cursor-hidden * {
     opacity: 0.72;
 }
 
-/* ---------- EQ FAT (가칭) 1-Page Teaser ---------- */
-.eqfat-teaser {
-    position: relative;
-    display: flex;
-    flex-direction: column;
+/* ---------- EQ FAT Seamless Split ---------- */
+.eqfat-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr);
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 2.2vh;
+    gap: clamp(2.5vw, 4.5vw, 72px);
     width: 100%;
+    max-width: 1620px;
+    margin: 0 auto;
     height: 100%;
 }
-.eqfat-glow-orb {
-    position: absolute;
-    width: min(44vw, 560px);
-    height: min(44vw, 560px);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 68%);
-    pointer-events: none;
-    z-index: 0;
+.eqfat-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.6vh;
+    text-align: left;
 }
-.eqfat-teaser > *:not(.eqfat-glow-orb) { position: relative; z-index: 1; }
+.eqfat-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.eqfat-hero-img {
+    height: clamp(320px, 60vh, 660px);
+    max-width: 100%;
+    object-fit: contain;
+    filter: var(--hero-drop);
+}
 .eqfat-title {
-    font-size: clamp(54px, 7.6vw, 132px);
+    font-size: clamp(54px, 6.8vw, 118px);
     font-weight: 900;
     letter-spacing: -0.03em;
     line-height: 1.02;
     color: var(--text-primary);
 }
-.eqfat-tbd {
-    font-size: 0.42em;
-    font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0;
-    vertical-align: middle;
-}
-.eqfat-divider {
-    width: 72px;
-    height: 3px;
-    border-radius: 999px;
-    background: var(--accent);
-    opacity: 0.78;
-}
-.eqfat-sub {
-    font-size: clamp(20px, 1.9vw, 32px);
-    font-weight: 600;
-    color: var(--text-secondary);
-}
 .eqfat-note {
-    font-size: clamp(14px, 1.1vw, 18px);
-    font-weight: 500;
+    font-size: clamp(16px, 1.3vw, 22px);
+    font-weight: 600;
     color: var(--text-muted);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
 }
 
 /* ---------- CARE X Product Intro (Seamless Split) ---------- */
