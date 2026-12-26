@@ -1026,7 +1026,30 @@ const SLIDES_HTML = `
   const deckEl = document.getElementById('deck');
   deckEl.innerHTML = SLIDES_HTML;
 
+  // ---------- Proportional 1600×900 Keynote Stage (Full-Bleed Backdrop + Zero-Crop Content) ----------
   const slides = Array.from(deckEl.querySelectorAll('.slide'));
+  slides.forEach((slide) => {
+    if (slide.classList.contains('full-bleed')) return;
+    const stage = document.createElement('div');
+    stage.className = 'slide-stage';
+    const children = Array.from(slide.children);
+    children.forEach((ch) => {
+      if (ch.classList.contains('slide-fx-canvas') || ch.classList.contains('smoke-layer') || ch.classList.contains('replay-bar')) {
+        return;
+      }
+      stage.appendChild(ch);
+    });
+    slide.appendChild(stage);
+  });
+  function updateStageScale() {
+    const w = window.innerWidth || 1600;
+    const h = window.innerHeight || 900;
+    const scale = Math.min(w / 1600, h / 900);
+    document.documentElement.style.setProperty('--stage-scale', scale.toFixed(5));
+  }
+  window.addEventListener('resize', updateStageScale);
+  document.addEventListener('fullscreenchange', updateStageScale);
+  updateStageScale();
   const crumbEl = document.getElementById('sectionCrumb');
   const counterEl = document.getElementById('slideCounter');
   const progressEl = document.getElementById('progressFill');

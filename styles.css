@@ -90,7 +90,7 @@ html, body {
     mask-image: radial-gradient(ellipse 74% 68% at 50% 50%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.82) 62%, rgba(0, 0, 0, 1) 100%);
     opacity: 0.47;
 }
-.slide:not(.full-bleed) > *:not(.slide-fx-canvas):not(.smoke-layer):not(.history-stage):not(.replay-bar):not(.rack-wrap):not(.lever-wrap) {
+.slide:not(.full-bleed) > *:not(.slide-fx-canvas):not(.smoke-layer):not(.history-stage):not(.replay-bar):not(.rack-wrap):not(.lever-wrap):not(.slide-stage) {
     position: relative;
     z-index: 1;
 }
@@ -1967,3 +1967,264 @@ body.is-fullscreen.fs-cursor-hidden * {
     color: var(--text-muted);
     margin-top: 3vh;
 }
+
+/* ==========================================================================
+   OPTION A: FIXED 1600×900 PROPORTIONAL KEYNOTE STAGE (FULL-BLEED BACKDROP)
+   All non-full-bleed slides scale identically across 768×900 (Fold 7),
+   1080×1080 (1:1 LED), 1920×1080 (16:9), and 2560×1080 (21:9)!
+   ========================================================================== */
+:root {
+    --stage-scale: 1;
+}
+.slide:not(.full-bleed) {
+    padding: 0;
+}
+.slide-stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1600px;
+    height: 900px;
+    padding: 45px 96px 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
+    transform-origin: center center;
+    z-index: 1;
+}
+
+/* Locked S3 10-Year History (Q1 ~ XTRON PRO) — Zero left-edge clipping! */
+.slide-stage .history-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.slide-stage .history-scene.is-split {
+    padding: 0 36px;
+    overflow: visible;
+}
+.slide-stage .history-split,
+.slide-stage .history-split.is-reversed {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 56px;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+}
+.slide-stage .history-split.is-reversed {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+.slide-stage .history-copy,
+.slide-stage .history-scene.is-reversed .history-copy {
+    justify-self: center;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 100%;
+    padding: 0;
+}
+.slide-stage .history-year-pill {
+    font-size: 20px;
+}
+.slide-stage .history-split-name {
+    font-size: 76px;
+    line-height: 1.08;
+    white-space: nowrap;
+}
+.slide-stage .history-accent-bar {
+    width: 82px;
+    height: 4px;
+}
+.slide-stage .history-split-headline {
+    font-size: 36px;
+    line-height: 1.25;
+}
+.slide-stage .history-split-desc {
+    font-size: 23px;
+    line-height: 1.5;
+}
+.slide-stage .history-photo-wrap,
+.slide-stage .history-split.is-reversed .history-photo-wrap {
+    justify-content: center;
+}
+.slide-stage .history-cutout-img {
+    height: 560px;
+    max-height: 580px;
+    max-width: 100%;
+    width: auto;
+}
+.slide-stage .theme-q1 .history-cutout-img { height: 590px; }
+.slide-stage .theme-q3s .history-cutout-img { height: 580px; }
+
+/* Locked S5 X AUTO 3D Exploded View — Balanced Logo & Exploded Cutout */
+.slide-stage .split-tight {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+    height: 100%;
+    width: 100%;
+    max-width: 1408px;
+    margin: 0 auto;
+}
+.slide-stage .split-tight > div:first-child {
+    flex: 0 0 500px;
+    max-width: 500px;
+}
+.slide-stage .split-tight .slide-title {
+    font-size: 52px !important;
+    line-height: 1.18;
+}
+.slide-stage .split-tight img.logo-for-dark,
+.slide-stage .split-tight img.logo-for-light {
+    max-width: 390px !important;
+    max-height: 68px !important;
+    width: auto;
+    height: auto;
+}
+.slide-stage .open-visual {
+    flex: 1 1 0;
+    height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.slide-stage .open-visual .seamless-photo {
+    max-height: 560px;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Locked S11 PAS 5-Step 3D Folder Stack — Zero Overlap */
+.slide-stage .lcd-detail-layout {
+    display: grid;
+    grid-template-columns: 740px 1fr;
+    align-items: center;
+    width: 100%;
+    max-width: 1408px;
+    gap: 64px;
+    margin: 0 auto;
+    height: 100%;
+}
+.slide-stage .pas-folder-stage {
+    position: relative;
+    width: 740px;
+    height: 520px;
+}
+.slide-stage .pas-folder {
+    width: 268px;
+    padding: 14px 16px 18px;
+}
+.slide-stage .pas-folder img {
+    width: 100%;
+    height: auto;
+    max-height: 190px;
+    object-fit: contain;
+}
+.slide-stage .pas-folder[data-p="0"] { transform: translate(-172px, 44px) rotateY(14deg) scale(0.84); }
+.slide-stage .pas-folder[data-p="1"] { transform: translate(-86px, 22px) rotateY(8deg) scale(0.90); }
+.slide-stage .pas-folder[data-p="2"] { transform: translate(0px, 0px) rotateY(0deg) scale(0.96); }
+.slide-stage .pas-folder[data-p="3"] { transform: translate(86px, -22px) rotateY(-8deg) scale(1.00); }
+.slide-stage .pas-folder[data-p="4"] { transform: translate(172px, -44px) rotateY(-14deg) scale(1.05); }
+.slide-stage .lcd-compact-list li { font-size: 42px; }
+.slide-stage .lcd-compact-list li .sub { font-size: 24px; }
+
+/* Locked S12 Electronic Shift Lever */
+.slide-stage .lever-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 88px;
+    width: 100%;
+    height: 100%;
+}
+.slide-stage .lever-visual {
+    margin-left: 0;
+    width: 340px;
+    max-height: 440px;
+}
+.slide-stage .lever-visual img { max-height: 440px; }
+.slide-stage .lever-copy { width: 560px; }
+.slide-stage .lever-title { font-size: 48px; }
+
+/* Locked S13 Drivetrain (Belt / Chain — No center line) */
+.slide-stage .drive-grid { gap: 40px; }
+.slide-stage .drive-col { padding: 12px 36px; gap: 18px; }
+.slide-stage .drive-col + .drive-col { border-left: none; }
+.slide-stage .drive-visual { height: 320px; }
+.slide-stage .drive-visual img { max-height: 310px; }
+
+/* Locked S20 Tour MAX Integrated Rear Rack (Flush inside 1600×900 stage) */
+.slide-stage .rack-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    height: 100%;
+    width: 100%;
+}
+.slide-stage .rack-header,
+.slide-stage .rack-compare-col {
+    margin-left: 48px;
+    max-width: 660px;
+}
+.slide-stage .rack-header-title { font-size: 58px; }
+.slide-stage .rack-load-text { font-size: 22px; }
+.slide-stage .rack-before-line { font-size: 22px; }
+.slide-stage .rack-after-arrow { font-size: 36px; }
+.slide-stage .rack-after-val { font-size: 48px; }
+.slide-stage .rack-visual {
+    position: absolute;
+    right: -96px;
+    bottom: -58px;
+    width: 900px;
+    height: 600px;
+}
+.slide-stage .rack-visual img { height: 100%; width: auto; max-width: 100%; }
+
+/* Locked MAX 4→6 & MAX 6 Complete */
+.slide-stage .max-stage-body { height: 460px; margin-top: 28px; }
+.slide-stage .max-existing-4.is-text-only { max-width: 1040px; gap: 44px 72px; }
+.slide-stage .max-text-name { font-size: 60px; }
+.slide-stage .max-new-pair { gap: 96px; }
+.slide-stage .max-new-pair img { height: 340px; max-width: 520px; }
+.slide-stage .max-complete-grid { margin-top: 44px; }
+.slide-stage .max-group-bikes .open-bike img { height: 225px; }
+
+/* Locked S27 PRO S (SORA -> CUES) */
+.slide-stage .cues-stage { height: 430px; margin-top: 32px; }
+.slide-stage .cues-item.sora img { height: 300px !important; }
+.slide-stage .cues-item.cues img { height: 330px !important; }
+
+/* Locked CARE X (Product, 3PL Flow, Sales Benefit) */
+.slide-stage .carex-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 72px;
+    max-width: 1360px;
+    margin: 0 auto;
+    height: 100%;
+}
+.slide-stage .carex-hero-img { height: 540px; }
+.slide-stage .carex-title { font-size: 76px; }
+.slide-stage .carex-flow-grid { max-width: 1360px; gap: 26px; }
+.slide-stage .cf-card { min-height: 200px; padding: 36px 24px; }
+.slide-stage .carex-pl-grid { max-width: 1120px; gap: 40px; margin-top: 36px; }
+
+/* Locked Xenie Dual Demo & Partnership Single Card */
+.slide-stage .partner-single-wrap { max-width: 760px; margin: 48px auto 0; }
+.slide-stage .partner-tier-hero.is-solo { min-height: 310px; padding: 48px 56px; }
+.slide-stage .bonus-mega { font-size: 112px; }
+
+/* Keep generic titles & subtitles consistent on 1600×900 stage */
+.slide-stage .hero-title { font-size: clamp(44px, 76px, 112px); }
+.slide-stage .slide-title { font-size: clamp(32px, 52px, 64px); }
+.slide-stage .slide-sub { font-size: clamp(18px, 24px, 32px); }
+.slide-stage .eyebrow { font-size: 17px; }
+
