@@ -2923,20 +2923,23 @@ const SLIDES_HTML = `
     if (endingBgmFadeRAF) { cancelAnimationFrame(endingBgmFadeRAF); endingBgmFadeRAF = null; }
     try { endingBgmAudio.pause(); endingBgmAudio.currentTime = 0; } catch (_) {}
   }
+  function isEndingBgmSlide(idx) {
+    return slides[idx]?.dataset.title === '10년 감사 · FUTURE RIDE';
+  }
   function startEndingBgmFadeIn(delayMs = 3000) {
     stopEndingBgm();
     endingBgmAudio.volume = 0;
     try { endingBgmAudio.currentTime = 0; } catch (_) {}
     endingBgmDelayTimer = setTimeout(() => {
       endingBgmDelayTimer = null;
-      if (currentIdx !== slides.length - 1) return;
+      if (!isEndingBgmSlide(currentIdx)) return;
       const playPromise = endingBgmAudio.play();
       if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
       const t0 = performance.now();
       const fadeInMs = 2400;
       const fadeOutSec = 2.6;
       const tick = (now) => {
-        if (currentIdx !== slides.length - 1 || endingBgmAudio.paused || endingBgmAudio.ended) {
+        if (!isEndingBgmSlide(currentIdx) || endingBgmAudio.paused || endingBgmAudio.ended) {
           endingBgmFadeRAF = null;
           return;
         }
@@ -3038,7 +3041,7 @@ const SLIDES_HTML = `
       } else {
         stopNeonIntro();
       }
-      if (currentIdx === slides.length - 1 && !isInitialLoad) {
+      if (isEndingBgmSlide(currentIdx) && !isInitialLoad) {
         startEndingBgmFadeIn();
       } else {
         stopEndingBgm();
