@@ -2272,6 +2272,21 @@ const SLIDES_HTML = `
     sz: 2.4 + (i % 3) * 1.8,
     hue: i % 2 === 0 ? '56, 189, 248' : '116, 204, 71'
   }));
+  function getMaxNumCenter(canvas) {
+    const cRect = canvas.getBoundingClientRect();
+    const box = document.getElementById('maxNumBox');
+    if (box) {
+      const bRect = box.getBoundingClientRect();
+      if (bRect.width > 0 && bRect.height > 0 && cRect.width > 0 && cRect.height > 0) {
+        return {
+          cx: (bRect.left + bRect.width * 0.5) - cRect.left,
+          cy: (bRect.top + bRect.height * 0.5) - cRect.top,
+          scale: Math.max(0.65, Math.min(2.2, bRect.height / 76))
+        };
+      }
+    }
+    return { cx: cRect.width * 0.5, cy: cRect.height * 0.22, scale: 1 };
+  }
   function fireMaxIntroFx() {
     stopMaxIntroFx();
     const canvas = document.getElementById('maxFxCanvas');
@@ -2284,40 +2299,52 @@ const SLIDES_HTML = `
       const t = (now - t0) / 1000;
       c.clearRect(0, 0, W, H);
 
+      const { cx, cy, scale } = getMaxNumCenter(canvas);
       const popT = t - 1.55;
-      // Stop cleanly after 1.8s one-shot burst completes
+      // Stop cleanly after 1.85s one-shot burst completes
       if (popT > 1.85) {
         maxFxRAF = null;
         return;
       }
 
-      if (popT >= 0) {
-        c.globalCompositeOperation = 'lighter';
-        const cx = W * 0.5, cy = H * 0.22;
+      c.globalCompositeOperation = 'lighter';
+      if (popT < 0) {
+        // Subtle building focus glow directly behind trembling "4"
+        const build = Math.min(1, Math.max(0, t / 1.55));
+        const pulse = 0.72 + 0.28 * Math.sin(t * 24);
+        const preR = (42 + build * 68) * scale;
+        const preGlow = c.createRadialGradient(cx, cy, 0, cx, cy, preR);
+        preGlow.addColorStop(0, `rgba(186, 230, 253, ${0.18 * build * pulse})`);
+        preGlow.addColorStop(0.55, `rgba(56, 189, 248, ${0.10 * build * pulse})`);
+        preGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        c.fillStyle = preGlow;
+        c.beginPath(); c.arc(cx, cy, preR, 0, Math.PI * 2); c.fill();
+      } else {
         const p = Math.min(1, popT / 1.85);
         const ease = 1 - Math.pow(1 - p, 3);
         const fade = Math.max(0, 1 - p) * (1 - p);
 
-        // Soft circular ambient flash around "6"
-        const glowR = 80 + ease * 260;
+        // Soft circular ambient flash centered directly on "6"
+        const glowR = (70 + ease * 240) * scale;
         const glow = c.createRadialGradient(cx, cy, 0, cx, cy, glowR);
-        glow.addColorStop(0, `rgba(186, 230, 253, ${0.26 * fade})`);
-        glow.addColorStop(0.5, `rgba(56, 189, 248, ${0.12 * fade})`);
+        glow.addColorStop(0, `rgba(224, 242, 254, ${0.34 * fade})`);
+        glow.addColorStop(0.45, `rgba(56, 189, 248, ${0.16 * fade})`);
         glow.addColorStop(1, 'rgba(56, 189, 248, 0)');
         c.fillStyle = glow;
         c.beginPath(); c.arc(cx, cy, glowR, 0, Math.PI * 2); c.fill();
 
-        // Subtle dispersing bokeh dust (one-shot)
+        // Subtle dispersing bokeh dust radiating from "6" (one-shot)
         for (const e of maxEmbers) {
-          const dist = ease * Math.min(W, H) * 0.34 * (0.65 + e.spd * 0.5);
-          const px = cx + Math.cos(e.ang) * dist * 1.35;
-          const py = cy + Math.sin(e.ang) * dist * 0.65;
-          const g = c.createRadialGradient(px, py, 0, px, py, e.sz * 2.4);
-          g.addColorStop(0, `rgba(255, 255, 255, ${0.58 * fade})`);
-          g.addColorStop(0.45, `rgba(${e.hue}, ${0.32 * fade})`);
+          const dist = ease * Math.min(W, H) * 0.28 * scale * (0.65 + e.spd * 0.5);
+          const px = cx + Math.cos(e.ang) * dist * 1.25;
+          const py = cy + Math.sin(e.ang) * dist * 0.78;
+          const r = e.sz * (1.9 + 0.6 * scale);
+          const g = c.createRadialGradient(px, py, 0, px, py, r);
+          g.addColorStop(0, `rgba(255, 255, 255, ${0.65 * fade})`);
+          g.addColorStop(0.45, `rgba(${e.hue}, ${0.36 * fade})`);
           g.addColorStop(1, `rgba(${e.hue}, 0)`);
           c.fillStyle = g;
-          c.beginPath(); c.arc(px, py, e.sz * 2.4, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(px, py, r, 0, Math.PI * 2); c.fill();
         }
       }
 
