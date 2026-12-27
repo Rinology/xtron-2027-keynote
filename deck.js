@@ -2647,19 +2647,94 @@ const SLIDES_HTML = `
     }
   }
 
-  // ---------- Confetti Engine ----------
+  // ---------- Confetti + Continuous Fireworks Engine ----------
   const confettiCanvas = document.getElementById('confettiCanvas');
   const ctx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
-  let confettiParticles = [], confettiAnim = null;
+  let confettiParticles = [], fireworkParticles = [], fireworkRockets = [];
+  let confettiAnim = null, fireworkActiveTier = null, fireworkNextLaunch = 0;
   function resizeCanvas() { if (!confettiCanvas) return; confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
+  function getTierPalette(tier) {
+    if (tier === 'gold') return ['#fde047', '#fbbf24', '#ffffff', '#f59e0b', '#fef08a', '#fb923c'];
+    if (tier === 'green') return ['#74cc47', '#34d399', '#ffffff', '#22d3ee', '#bbf7d0'];
+    return ['#38bdf8', '#248ab8', '#ffffff', '#7dd3fc', '#74cc47'];
+  }
+
+  function spawnFireworkBurst(x, y, tier, power = 1) {
+    const colors = getTierPalette(tier);
+    const primary = colors[Math.floor(Math.random() * colors.length)];
+    const secondary = colors[Math.floor(Math.random() * colors.length)];
+    const count = Math.round((tier === 'gold' ? 68 : (tier === 'green' ? 50 : 42)) * power);
+    const ringStyle = Math.random() < 0.35;
+    for (let i = 0; i < count; i++) {
+      const ang = ringStyle
+        ? (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.08
+        : Math.random() * Math.PI * 2;
+      const spd = ringStyle
+        ? (3.6 + Math.random() * 1.4) * power
+        : (1.8 + Math.pow(Math.random(), 0.7) * 5.2) * power;
+      fireworkParticles.push({
+        x, y,
+        px: x, py: y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        size: (tier === 'gold' ? 2.4 : 2.0) + Math.random() * 1.9,
+        color: i % 3 === 0 ? '#ffffff' : (i % 2 === 0 ? primary : secondary),
+        life: 1,
+        decay: 0.011 + Math.random() * 0.009
+      });
+    }
+    // Add a few twinkling inner sparks
+    const coreCount = Math.round(14 * power);
+    for (let i = 0; i < coreCount; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = Math.random() * 2.2 * power;
+      fireworkParticles.push({
+        x, y, px: x, py: y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        size: 1.6 + Math.random() * 1.4,
+        color: '#ffffff',
+        life: 0.9,
+        decay: 0.018 + Math.random() * 0.012
+      });
+    }
+  }
+
+  function launchFireworkRocket(tier) {
+    const W = window.innerWidth, H = window.innerHeight;
+    // Prefer outer bands (left, right, upper) so center "축하드립니다!" stays crystal clear
+    const zone = Math.random();
+    let tx;
+    if (zone < 0.38) tx = W * (0.08 + Math.random() * 0.24);
+    else if (zone < 0.76) tx = W * (0.68 + Math.random() * 0.24);
+    else tx = W * (0.28 + Math.random() * 0.44);
+    const ty = zone >= 0.76 ? H * (0.10 + Math.random() * 0.16) : H * (0.14 + Math.random() * 0.36);
+    const sx = tx + (Math.random() - 0.5) * 90;
+    const sy = H + 12;
+    const colors = getTierPalette(tier);
+    const frames = 28 + Math.random() * 16;
+    fireworkRockets.push({
+      x: sx, y: sy, px: sx, py: sy,
+      vx: (tx - sx) / frames,
+      vy: (ty - sy) / frames,
+      targetY: ty,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      power: tier === 'gold' ? (0.95 + Math.random() * 0.45) : (0.78 + Math.random() * 0.32),
+      tier
+    });
+  }
+
   function fireConfetti(tier) {
     if (!ctx) return;
-    const count = tier === 'gold' ? 300 : (tier === 'green' ? 140 : 95);
-    const colors = tier === 'gold' ? ['#fde047','#fbbf24','#ffffff','#f59e0b','#fef08a']
-      : (tier === 'green' ? ['#74cc47','#34d399','#ffffff','#248ab8'] : ['#248ab8','#38bdf8','#ffffff','#74cc47']);
+    fireworkActiveTier = tier;
+    fireworkNextLaunch = performance.now() + 260;
+
+    // Initial celebratory confetti burst
+    const count = tier === 'gold' ? 260 : (tier === 'green' ? 140 : 95);
+    const colors = getTierPalette(tier);
     confettiParticles = Array.from({ length: count }, () => {
       const ang = Math.random() * Math.PI * 2;
       const spd = (tier === 'gold' ? 6.5 : 4) + Math.random() * (tier === 'gold' ? 15 : 9);
@@ -2672,24 +2747,101 @@ const SLIDES_HTML = `
         rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 14, life: 1
       };
     });
+
+    // Kick off immediate side fireworks on reveal
+    spawnFireworkBurst(window.innerWidth * 0.18, window.innerHeight * 0.28, tier, tier === 'gold' ? 1.15 : 0.9);
+    spawnFireworkBurst(window.innerWidth * 0.82, window.innerHeight * 0.28, tier, tier === 'gold' ? 1.15 : 0.9);
+
     if (confettiAnim) cancelAnimationFrame(confettiAnim);
-    const loop = () => {
+    const loop = (now) => {
+      if (!fireworkActiveTier && confettiParticles.length === 0 && fireworkParticles.length === 0 && fireworkRockets.length === 0) {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiAnim = null;
+        return;
+      }
+
+      // Continuously launch background fireworks while on the raffle winner screen
+      if (fireworkActiveTier && now >= fireworkNextLaunch) {
+        const t = fireworkActiveTier;
+        const burstCount = t === 'gold' ? (Math.random() < 0.55 ? 2 : 1) : (Math.random() < 0.35 ? 2 : 1);
+        for (let b = 0; b < burstCount; b++) launchFireworkRocket(t);
+        const minGap = t === 'gold' ? 420 : (t === 'green' ? 620 : 760);
+        const maxGap = t === 'gold' ? 820 : (t === 'green' ? 1050 : 1280);
+        fireworkNextLaunch = now + minGap + Math.random() * (maxGap - minGap);
+      }
+
       ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      let alive = 0;
+
+      // Update & draw confetti
+      const nextConfetti = [];
       for (const p of confettiParticles) {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.27; p.vx *= 0.99; p.rot += p.vrot; p.life -= 0.0075;
+        p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.vx *= 0.99; p.rot += p.vrot; p.life -= 0.007;
         if (p.life > 0) {
-          alive++; ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
+          nextConfetti.push(p);
+          ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
           ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
           ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65); ctx.restore();
         }
       }
-      if (alive > 0) confettiAnim = requestAnimationFrame(loop);
-      else ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles = nextConfetti;
+
+      // Update & draw rising firework rockets
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const nextRockets = [];
+      for (const r of fireworkRockets) {
+        r.px = r.x; r.py = r.y;
+        r.x += r.vx; r.y += r.vy;
+        if (r.y <= r.targetY) {
+          spawnFireworkBurst(r.x, r.y, r.tier, r.power);
+        } else {
+          nextRockets.push(r);
+          ctx.strokeStyle = r.color;
+          ctx.globalAlpha = 0.72;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(r.px, r.py);
+          ctx.lineTo(r.x, r.y);
+          ctx.stroke();
+        }
+      }
+      fireworkRockets = nextRockets;
+
+      // Update & draw bursting firework sparks (capped for smooth 60fps)
+      if (fireworkParticles.length > 900) fireworkParticles.splice(0, fireworkParticles.length - 900);
+      const nextSparks = [];
+      for (const s of fireworkParticles) {
+        s.px = s.x; s.py = s.y;
+        s.x += s.vx; s.y += s.vy;
+        s.vx *= 0.968; s.vy = s.vy * 0.968 + 0.075;
+        s.life -= s.decay;
+        if (s.life > 0) {
+          nextSparks.push(s);
+          ctx.globalAlpha = Math.max(0, s.life * 0.78);
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = s.size;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(s.px, s.py);
+          ctx.lineTo(s.x, s.y);
+          ctx.stroke();
+        }
+      }
+      fireworkParticles = nextSparks;
+      ctx.restore();
+
+      confettiAnim = requestAnimationFrame(loop);
     };
-    loop();
+    confettiAnim = requestAnimationFrame(loop);
   }
-  function clearConfetti() { if (confettiAnim) cancelAnimationFrame(confettiAnim); if (ctx) ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
+  function clearConfetti() {
+    fireworkActiveTier = null;
+    confettiParticles = [];
+    fireworkParticles = [];
+    fireworkRockets = [];
+    if (confettiAnim) { cancelAnimationFrame(confettiAnim); confettiAnim = null; }
+    if (ctx) ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  }
 
   // ---------- Per-Slide Step UI ----------
   function updateStepEffects(active, step) {
