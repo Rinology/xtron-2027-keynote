@@ -38,8 +38,12 @@
   </aside>
 
   <div class="overview-modal" id="overviewModal">
-    <div style="display:flex;justify-content:space-between;align-items:center;color:#f8fafc;">
+    <div class="ov-header">
       <h2 style="font-size:24px;font-weight:800;">전체 슬라이드 목차 (클릭하여 이동 · ESC 닫기)</h2>
+      <div class="ov-header-actions">
+        <span class="ov-vis-summary" id="ovVisSummary">표시 중 49 / 49</span>
+        <button type="button" class="ov-show-all-btn" id="ovShowAllBtn">전체 표시</button>
+      </div>
     </div>
     <div class="overview-grid" id="overviewGrid"></div>
   </div>

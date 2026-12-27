@@ -1427,7 +1427,7 @@ const SLIDES_HTML = `
     countdownLaunchTimer = setTimeout(() => {
       clearOpeningCue();
       if (slides[currentIdx]?.querySelector('#openingCountdownNum')) {
-        goToSlide(currentIdx + 1, 0);
+        goToNextVisible();
       }
     }, 450);
   }
@@ -1713,7 +1713,7 @@ const SLIDES_HTML = `
   neonAudio.addEventListener('ended', () => {
     neonPlaying = false;
     if (slides[currentIdx]?.querySelector('#neonIntroFrame')) {
-      goToSlide(currentIdx + 1, 0);
+      goToNextVisible();
     }
   });
   window.addEventListener('message', (e) => {
@@ -1733,7 +1733,7 @@ const SLIDES_HTML = `
       neonPlaying = false;
       pauseNeonStems();
       if (slides[currentIdx]?.querySelector('#neonIntroFrame')) {
-        goToSlide(currentIdx + 1, 0);
+        goToNextVisible();
       }
     }
   });
@@ -1796,7 +1796,7 @@ const SLIDES_HTML = `
         clearTimeout(autoNextTimer);
         autoNextTimer = setTimeout(() => {
           if (stage.closest('.slide')?.classList.contains('active')) {
-            goToSlide(currentIdx + 1, 0);
+            goToNextVisible();
           }
         }, 260);
       }
@@ -1870,14 +1870,99 @@ const SLIDES_HTML = `
   });
   syncAllVideoVolumes();
 
+  // Hidden slides persistence (skip during presentation)
+  const HIDDEN_SLIDES_KEY = 'xtron_keynote_hidden_slides';
+  function getSlideVisKey(idx) {
+    const s = slides[idx];
+    return (s && s.dataset.title) ? s.dataset.title : `idx:${idx}`;
+  }
+  function loadHiddenSlides() {
+    try {
+      const raw = localStorage.getItem(HIDDEN_SLIDES_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr.map(String) : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+  const hiddenSlideSet = loadHiddenSlides();
+  function saveHiddenSlides() {
+    try { localStorage.setItem(HIDDEN_SLIDES_KEY, JSON.stringify(Array.from(hiddenSlideSet))); } catch (_) {}
+  }
+  function isSlideHidden(idx) {
+    return hiddenSlideSet.has(getSlideVisKey(idx));
+  }
+  function getVisibleSlideIndices() {
+    const res = [];
+    for (let i = 0; i < slides.length; i++) {
+      if (!isSlideHidden(i)) res.push(i);
+    }
+    return res;
+  }
+  function syncHiddenSlidesUI() {
+    const visCount = getVisibleSlideIndices().length;
+    const summaryEl = document.getElementById('ovVisSummary');
+    if (summaryEl) summaryEl.textContent = `표시 중 ${visCount} / ${slides.length}`;
+    const showAllBtn = document.getElementById('ovShowAllBtn');
+    if (showAllBtn) showAllBtn.disabled = (visCount === slides.length);
+    if (overviewGrid) {
+      Array.from(overviewGrid.children).forEach((el, i) => {
+        const hidden = isSlideHidden(i);
+        el.classList.toggle('is-hidden', hidden);
+        const chk = el.querySelector('.ov-vis-chk');
+        const lbl = el.querySelector('.ov-vis-lbl');
+        if (chk) chk.checked = !hidden;
+        if (lbl) lbl.textContent = hidden ? '미표시' : '표시';
+      });
+    }
+    const showBtn = document.getElementById('vcVisShowBtn');
+    const hideBtn = document.getElementById('vcVisHideBtn');
+    if (showBtn && hideBtn) {
+      const curHidden = isSlideHidden(currentIdx);
+      showBtn.classList.toggle('active', !curHidden);
+      hideBtn.classList.toggle('active', curHidden);
+    }
+  }
+  function setSlideHidden(idx, hidden) {
+    if (idx < 0 || idx >= slides.length) return false;
+    if (hidden && !isSlideHidden(idx) && getVisibleSlideIndices().length <= 1) {
+      return false; // Always keep at least 1 slide visible
+    }
+    const key = getSlideVisKey(idx);
+    if (hidden) hiddenSlideSet.add(key);
+    else hiddenSlideSet.delete(key);
+    saveHiddenSlides();
+    syncHiddenSlidesUI();
+    renderState();
+    return true;
+  }
+  document.getElementById('ovShowAllBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    hiddenSlideSet.clear();
+    saveHiddenSlides();
+    syncHiddenSlidesUI();
+    renderState();
+  });
+
   // Overview grid
   slides.forEach((s, i) => {
     const item = document.createElement('div');
     item.className = 'overview-item';
-    item.innerHTML = `<div class="ov-num">${String(i + 1).padStart(2, '0')} · ${s.dataset.section || ''}</div><div class="ov-title">${s.dataset.title || ''}</div>`;
+    item.innerHTML = `<div class="ov-top-row"><div class="ov-num">${String(i + 1).padStart(2, '0')} · ${s.dataset.section || ''}</div><label class="ov-vis-toggle" title="발표 시 표시/미표시"><input type="checkbox" class="ov-vis-chk" checked><span class="ov-vis-lbl">표시</span></label></div><div class="ov-title">${s.dataset.title || ''}</div>`;
+    const toggleWrap = item.querySelector('.ov-vis-toggle');
+    const chk = item.querySelector('.ov-vis-chk');
+    toggleWrap?.addEventListener('click', (e) => e.stopPropagation());
+    chk?.addEventListener('change', (e) => {
+      e.stopPropagation();
+      const wantHidden = !chk.checked;
+      if (!setSlideHidden(i, wantHidden)) {
+        chk.checked = true;
+      }
+    });
     item.addEventListener('click', () => { goToSlide(i, 0); overviewModal.classList.remove('open'); });
     overviewGrid.appendChild(item);
   });
+  syncHiddenSlidesUI();
 
   // ---------- S2: Blue Light-Speed Warp ----------
   const warpCanvas = document.getElementById('warpIntroCanvas');
@@ -2715,11 +2800,26 @@ const SLIDES_HTML = `
       }
       crumbEl.style.opacity = rawSec ? '' : '0';
     }
-    counterEl.textContent = `${currentIdx + 1} / ${slides.length}` + (maxStep > 0 ? ` (${step + 1}/${maxStep + 1})` : '');
-    progressEl.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
-    notesStepInfo.textContent = `SLIDE ${currentIdx + 1}/${slides.length}` + (maxStep > 0 ? ` · STEP ${step + 1}/${maxStep + 1}` : '');
+    const visibleList = getVisibleSlideIndices();
+    const hasHidden = visibleList.length < slides.length;
+    const visPos = visibleList.indexOf(currentIdx);
+    const stepSuffix = maxStep > 0 ? ` (${step + 1}/${maxStep + 1})` : '';
+    if (hasHidden) {
+      if (visPos >= 0) {
+        counterEl.textContent = `${visPos + 1} / ${visibleList.length}${stepSuffix}`;
+        progressEl.style.width = `${((visPos + 1) / visibleList.length) * 100}%`;
+      } else {
+        counterEl.textContent = `미표시 (${currentIdx + 1}/${slides.length})${stepSuffix}`;
+        progressEl.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
+      }
+    } else {
+      counterEl.textContent = `${currentIdx + 1} / ${slides.length}${stepSuffix}`;
+      progressEl.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
+    }
+    notesStepInfo.textContent = `SLIDE ${currentIdx + 1}/${slides.length}` + (isSlideHidden(currentIdx) ? ' · 미표시' : '') + (maxStep > 0 ? ` · STEP ${step + 1}/${maxStep + 1}` : '');
     notesBody.textContent = active.dataset.notes || '발표자 노트가 없습니다.';
     Array.from(overviewGrid.children).forEach((el, i) => el.classList.toggle('current', i === currentIdx));
+    syncHiddenSlidesUI();
 
     if (slideChanged) {
       pauseAllVideos();
@@ -2746,6 +2846,11 @@ const SLIDES_HTML = `
     if (target.dataset.maxStep !== undefined) target.dataset.step = String(step);
     renderState();
   }
+  function goToNextVisible() {
+    for (let i = currentIdx + 1; i < slides.length; i++) {
+      if (!isSlideHidden(i)) { goToSlide(i, 0); return; }
+    }
+  }
   function next() {
     const active = slides[currentIdx];
     // On Slide 1 (Opening Countdown), pressing Space / Next / ArrowRight starts counting first
@@ -2756,13 +2861,21 @@ const SLIDES_HTML = `
     const step = parseInt(active.dataset.step || '0', 10);
     const maxStep = parseInt(active.dataset.maxStep || '0', 10);
     if (step < maxStep) { active.dataset.step = String(step + 1); renderState(); }
-    else if (currentIdx < slides.length - 1) goToSlide(currentIdx + 1, 0);
+    else goToNextVisible();
   }
   function prev() {
     const active = slides[currentIdx];
     const step = parseInt(active.dataset.step || '0', 10);
     if (step > 0) { active.dataset.step = String(step - 1); renderState(); }
-    else if (currentIdx > 0) { const p = slides[currentIdx - 1]; goToSlide(currentIdx - 1, parseInt(p.dataset.maxStep || '0', 10)); }
+    else {
+      for (let i = currentIdx - 1; i >= 0; i--) {
+        if (!isSlideHidden(i)) {
+          const p = slides[i];
+          goToSlide(i, parseInt(p.dataset.maxStep || '0', 10));
+          return;
+        }
+      }
+    }
   }
   function toggleTheme() {
     const html = document.documentElement;
@@ -3360,6 +3473,15 @@ const SLIDES_HTML = `
       <strong class="t-blue">텍스트</strong>·<strong class="t-green">이미지</strong> 클릭/드래그 · 라벨 더블클릭: 초기화<br>
       드래그 시 자석 정렬 <span style="color:#cbd5e1;">(Shift: 자유 이동)</span>
     </div>
+    <div class="tune-vis-group" id="vcVisGroup">
+      <div class="tune-row" style="justify-content:space-between;margin:0;">
+        <label style="color:#f8fafc;font-weight:700;width:auto;">발표 시 표시</label>
+        <div class="tune-vis-btns">
+          <button type="button" class="tune-vis-btn active" id="vcVisShowBtn" data-vis="show">표시</button>
+          <button type="button" class="tune-vis-btn" id="vcVisHideBtn" data-vis="hide">미표시</button>
+        </div>
+      </div>
+    </div>
     <div class="tune-video-note" id="vcVideoNote">영상 · 인트로 슬라이드는<br>전체 화면 고정으로 표시됩니다.</div>
     <div class="tune-group" id="vcCountdownGroup" style="display:none;">
       <div class="tune-group-label"><span class="dot" style="background:#f59e0b;"></span>카운트다운 시간 (1번 슬라이드)</div>
@@ -3618,6 +3740,7 @@ const SLIDES_HTML = `
     const metaEl = document.getElementById('vcSavedMeta');
     if (metaEl) metaEl.textContent = `자동 저장됨 · 튜닝된 슬라이드 ${countTunedSlides()}개`;
     markOverviewTunedDots();
+    syncHiddenSlidesUI();
 
     if (vcUI.cdGroup) {
       const isCdSlide = Boolean(s?.querySelector('#openingCountdownNum'));
@@ -3845,6 +3968,20 @@ const SLIDES_HTML = `
     saveVenueOverrides();
     syncTunePanelUI();
     flashTuneStatus('현재 슬라이드를 원본으로 초기화했습니다.');
+  });
+
+  document.getElementById('vcVisShowBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setSlideHidden(currentIdx, false);
+    flashTuneStatus('이 슬라이드를 발표 시 표시합니다.');
+  });
+  document.getElementById('vcVisHideBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (setSlideHidden(currentIdx, true)) {
+      flashTuneStatus('이 슬라이드를 발표 시 건너뜁니다 (미표시).');
+    } else {
+      flashTuneStatus('최소 1개 슬라이드는 표시되어야 합니다.');
+    }
   });
 
   document.getElementById('vcResetAllBtn')?.addEventListener('click', () => {
