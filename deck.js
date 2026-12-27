@@ -23,7 +23,7 @@ const SLIDES_HTML = `
       </svg>
     </div>
     <div class="opening-countdown-wrap" id="openingCountdownWrap" style="text-align:center;position:relative;z-index:2;">
-      <div class="hero-title auto-in d1" id="openingCountdownNum" style="font-size:clamp(64px,11vmin,168px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">10:00</div>
+      <div class="hero-title auto-in d1" id="openingCountdownNum" style="font-size:clamp(64px,11vmin,168px);font-variant-numeric:tabular-nums;letter-spacing:0.04em;color:var(--accent);">30:00</div>
       <div class="slide-sub auto-in d2 cd-sub-snow" style="margin-top:2vh;letter-spacing:-0.01em;">잠시후 27년 엑스트론 컨퍼런스가 시작됩니다</div>
     </div>
     <canvas class="opening-warp-canvas" id="openingWarpCanvas" aria-hidden="true"></canvas>
@@ -1169,9 +1169,9 @@ const SLIDES_HTML = `
   gifProbe.src = 'assets/images/xauto_exploded.gif';
 
   // Opening Pre-Show Countdown (1~30 min configurable via E tuning, auto-saved to localStorage)
-  let countdownMinsOverride = 10;
+  let countdownMinsOverride = 30;
   function getCountdownInitialSecs() {
-    const m = Math.max(1, Math.min(30, parseInt(countdownMinsOverride, 10) || 10));
+    const m = Math.max(1, Math.min(30, parseInt(countdownMinsOverride, 10) || 30));
     return m * 60;
   }
   const countdownEl = document.getElementById('openingCountdownNum');
@@ -2041,8 +2041,10 @@ const SLIDES_HTML = `
     stopWarrantySmash();
     const numEl = document.getElementById('wNumOnly');
     const sub = document.getElementById('warrantySubReveal');
+    const fnEl = numEl?.closest('.slide')?.querySelector('.warranty-footnote');
     if (!numEl) return;
     if (sub) sub.classList.remove('show');
+    if (fnEl) fnEl.classList.remove('show');
     numEl.classList.remove('tremble', 'flash-sm', 'flash-lg', 'glossy-future');
     numEl.textContent = '0km';
 
@@ -2084,6 +2086,7 @@ const SLIDES_HTML = `
             numEl.classList.remove('flash-lg');
             numEl.classList.add('glossy-future');
             if (sub) sub.classList.add('show');
+            if (fnEl) fnEl.classList.add('show');
           }, 6050));
         }
       };
@@ -2884,7 +2887,7 @@ const SLIDES_HTML = `
   }
 
   let venueOverrides = loadVenueOverrides();
-  countdownMinsOverride = Math.max(1, Math.min(30, parseInt(venueOverrides._countdownMins, 10) || 10));
+  countdownMinsOverride = Math.max(1, Math.min(30, parseInt(venueOverrides._countdownMins, 10) || 30));
   if (!countdownRunning) {
     countdownSecs = getCountdownInitialSecs();
     renderOpeningCountdown();
@@ -3341,7 +3344,7 @@ const SLIDES_HTML = `
     <div class="tune-video-note" id="vcVideoNote">영상 · 인트로 슬라이드는<br>전체 화면 고정으로 표시됩니다.</div>
     <div class="tune-group" id="vcCountdownGroup" style="display:none;">
       <div class="tune-group-label"><span class="dot" style="background:#f59e0b;"></span>카운트다운 시간 (1번 슬라이드)</div>
-      <div class="tune-row"><label data-vc-reset="cd" title="더블클릭: 10분 초기화">대기 시간</label><input type="range" id="vcCountdownMins" min="1" max="30" step="1" value="10"><span class="tune-val" id="vcCountdownMinsVal">10분</span></div>
+      <div class="tune-row"><label data-vc-reset="cd" title="더블클릭: 30분 초기화">대기 시간</label><input type="range" id="vcCountdownMins" min="1" max="30" step="1" value="30"><span class="tune-val" id="vcCountdownMinsVal">30분</span></div>
       <div class="tune-row"><label>테스트 위치</label><input type="range" id="vcCountdownScrub" min="0" max="100" step="1" value="0"><span class="tune-val" id="vcCountdownScrubVal">0%</span></div>
     </div>
     <div class="tune-group" id="vcIntroAudioGroup" style="display:none;">
@@ -3401,7 +3404,7 @@ const SLIDES_HTML = `
     lbl.addEventListener('dblclick', () => {
       const f = lbl.dataset.vcReset;
       if (f === 'cd') {
-        countdownMinsOverride = 10;
+        countdownMinsOverride = 30;
         delete venueOverrides._countdownMins;
         stopOpeningCountdown();
         countdownSecs = getCountdownInitialSecs();
@@ -3743,9 +3746,9 @@ const SLIDES_HTML = `
   bindPctInput(vcUI.textScaleVal, 'textScale', 65, 220);
   bindPctInput(vcUI.imgScaleVal, 'imgScale', 65, 280);
   vcUI.cdMins?.addEventListener('input', () => {
-    const mins = Math.max(1, Math.min(30, parseInt(vcUI.cdMins.value, 10) || 10));
+    const mins = Math.max(1, Math.min(30, parseInt(vcUI.cdMins.value, 10) || 30));
     countdownMinsOverride = mins;
-    if (mins === 10) delete venueOverrides._countdownMins;
+    if (mins === 30) delete venueOverrides._countdownMins;
     else venueOverrides._countdownMins = mins;
     stopOpeningCountdown();
     countdownSecs = getCountdownInitialSecs();
@@ -3816,7 +3819,7 @@ const SLIDES_HTML = `
     delete venueOverrides[key];
     if (slides[currentIdx]?.querySelector('#openingCountdownNum')) {
       delete venueOverrides._countdownMins;
-      countdownMinsOverride = 10;
+      countdownMinsOverride = 30;
       resetOpeningCountdown();
     }
     applyTuneToScope(getTuneScope(), VC_DEFAULT);
@@ -3831,7 +3834,7 @@ const SLIDES_HTML = `
     venueOverrides = {};
     selectedTextIdx = 'all';
     selectedImgIdx = 'all';
-    countdownMinsOverride = 10;
+    countdownMinsOverride = 30;
     resetOpeningCountdown();
     try { localStorage.removeItem(VC_STORAGE_KEY); } catch (_) {}
     applyAllVenueOverrides();
@@ -4154,8 +4157,8 @@ const SLIDES_HTML = `
     btnAwardAudio = document.createElement('button');
     btnAwardAudio.className = 'hud-btn';
     btnAwardAudio.id = 'btnAwardAudio';
-    btnAwardAudio.title = '시상 음원 컨트롤 (A)';
-    btnAwardAudio.textContent = '시상 음원 (A)';
+    btnAwardAudio.title = '음원 컨트롤 (A)';
+    btnAwardAudio.textContent = '음원 (A)';
     const gridBtn = document.getElementById('btnGrid');
     if (gridBtn) hudBar.insertBefore(btnAwardAudio, gridBtn);
     else hudBar.appendChild(btnAwardAudio);

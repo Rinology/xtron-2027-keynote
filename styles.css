@@ -1014,9 +1014,9 @@ html, body {
     letter-spacing: 0.01em;
     opacity: 0;
     transform: translateY(10px);
-    transition: opacity 0.8s ease 0.15s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.slide[data-step="1"] .warranty-footnote,
+.warranty-footnote.show,
 body.is-tuning .warranty-footnote {
     opacity: 0.82;
     transform: translateY(0);
