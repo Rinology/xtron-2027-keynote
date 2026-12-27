@@ -967,7 +967,6 @@ const SLIDES_HTML = `
   <section class="slide" data-section="행사 안내" data-title="점심 식사 안내 (2D 동선 애니메이션)"
     data-notes="도면을 바탕으로 간결한 2D 평면도와 점선 동선 애니메이션을 제작했습니다.\nFR홀 및 메인 무대 뒤편 복도 건너편 별도 식사 공간 이용 안내.">
     <div style="text-align:center;">
-      <div class="eyebrow auto-in d1">12:00 ~ 13:30</div>
       <h2 class="slide-title auto-in d2">점심 식사 안내</h2>
     </div>
     <div class="single-map-wrap auto-in d3">
@@ -1002,9 +1001,8 @@ const SLIDES_HTML = `
 
   <!-- S31: Test Ride Location Only -->
   <section class="slide" data-section="행사 안내" data-title="시승체험식 위치 안내"
-    data-notes="13:30부터 평촌미관광장 농구장 맞은편 (마벨리에에서 도보 약 3분).">
+    data-notes="평촌미관광장 농구장 맞은편 (마벨리에에서 도보 약 3분).">
     <div style="text-align:center;">
-      <div class="eyebrow auto-in d1">13:30 부터</div>
       <h2 class="slide-title auto-in d2">시승체험식 위치 안내</h2>
     </div>
     <div class="single-map-wrap auto-in d3">
@@ -1033,7 +1031,6 @@ const SLIDES_HTML = `
         <div class="dual-map-col">
           <div style="display:flex;justify-content:space-between;align-items:baseline;">
             <span class="bike-name">점심 식사</span>
-            <span class="bike-name accent-text">12:00 ~ 13:30</span>
           </div>
           <svg viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg">
             <rect x="30" y="30" width="205" height="310" rx="18" fill="rgba(251,191,36,0.22)" stroke="#f59e0b" stroke-width="3"/>
@@ -1056,7 +1053,6 @@ const SLIDES_HTML = `
         <div class="dual-map-col">
           <div style="display:flex;justify-content:space-between;align-items:baseline;">
             <span class="bike-name">시승체험식 위치</span>
-            <span class="bike-name accent-text">13:30 부터</span>
           </div>
           <img src="assets/images/map_testride.png" alt="시승 장소 약도">
           <div class="bike-meta">평촌미관광장 농구장 맞은편 (도보 약 3분)</div>
