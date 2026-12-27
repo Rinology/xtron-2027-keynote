@@ -444,14 +444,6 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- Cushion: UPGRADE (Before EXA FORM A5) -->
-  <section class="slide" data-section="03 · 2027 업그레이드" data-title="전환: UPGRADE"
-    data-notes="2027 업그레이드 영상 재생 후, 상세 업그레이드 항목 소개 전 쿠션 슬라이드입니다.">
-    <div style="text-align:center;">
-      <h2 class="hero-title cinema-in" style="font-size:clamp(48px,6.4vw,116px);"><span class="accent-text">UPGRADE</span></h2>
-    </div>
-  </section>
-
   <!-- S13: EXA FORM A5 (Strictly Shifted Left, Zero Text Overlap) -->
   <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="EXA FORM A5 리어 에어샥"
     data-notes="에어샥 피사체를 좌측으로 배치해 우측 문구와 겹치지 않게 정리했습니다.\n코일샥에서 에어샥으로 바뀌며 승차감이 한 단계 부드러워진 점을 설명합니다.">
