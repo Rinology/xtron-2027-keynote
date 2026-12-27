@@ -2913,42 +2913,47 @@ const SLIDES_HTML = `
   const endingBgmAudio = new Audio('intro-videos/v2_bgm_81s.wav');
   endingBgmAudio.preload = 'auto';
   endingBgmAudio.loop = false;
-  let endingBgmFadeRAF = null;
+  let endingBgmFadeRAF = null, endingBgmDelayTimer = null;
   function getEndingBgmTargetVol() {
     const base = (typeof neonMuted !== 'undefined' && neonMuted) ? 0 : ((typeof neonVol === 'number' ? neonVol : 0.9) * (typeof neonBgmVol === 'number' ? neonBgmVol : 0.78));
     return Math.max(0, Math.min(1, base));
   }
   function stopEndingBgm() {
+    if (endingBgmDelayTimer) { clearTimeout(endingBgmDelayTimer); endingBgmDelayTimer = null; }
     if (endingBgmFadeRAF) { cancelAnimationFrame(endingBgmFadeRAF); endingBgmFadeRAF = null; }
     try { endingBgmAudio.pause(); endingBgmAudio.currentTime = 0; } catch (_) {}
   }
-  function startEndingBgmFadeIn() {
+  function startEndingBgmFadeIn(delayMs = 3000) {
     stopEndingBgm();
     endingBgmAudio.volume = 0;
     try { endingBgmAudio.currentTime = 0; } catch (_) {}
-    const playPromise = endingBgmAudio.play();
-    if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
-    const t0 = performance.now();
-    const fadeInMs = 2400;
-    const fadeOutSec = 2.6;
-    const tick = (now) => {
-      if (currentIdx !== slides.length - 1 || endingBgmAudio.paused || endingBgmAudio.ended) {
-        endingBgmFadeRAF = null;
-        return;
-      }
-      const target = getEndingBgmTargetVol();
-      const pIn = Math.min(1, (now - t0) / fadeInMs);
-      const inGain = 1 - Math.pow(1 - pIn, 3);
-      let outGain = 1;
-      const dur = endingBgmAudio.duration;
-      if (Number.isFinite(dur) && dur > fadeOutSec) {
-        const rem = dur - endingBgmAudio.currentTime;
-        if (rem < fadeOutSec) outGain = Math.max(0, rem / fadeOutSec);
-      }
-      endingBgmAudio.volume = Math.max(0, Math.min(1, target * inGain * outGain));
+    endingBgmDelayTimer = setTimeout(() => {
+      endingBgmDelayTimer = null;
+      if (currentIdx !== slides.length - 1) return;
+      const playPromise = endingBgmAudio.play();
+      if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+      const t0 = performance.now();
+      const fadeInMs = 2400;
+      const fadeOutSec = 2.6;
+      const tick = (now) => {
+        if (currentIdx !== slides.length - 1 || endingBgmAudio.paused || endingBgmAudio.ended) {
+          endingBgmFadeRAF = null;
+          return;
+        }
+        const target = getEndingBgmTargetVol();
+        const pIn = Math.min(1, (now - t0) / fadeInMs);
+        const inGain = 1 - Math.pow(1 - pIn, 3);
+        let outGain = 1;
+        const dur = endingBgmAudio.duration;
+        if (Number.isFinite(dur) && dur > fadeOutSec) {
+          const rem = dur - endingBgmAudio.currentTime;
+          if (rem < fadeOutSec) outGain = Math.max(0, rem / fadeOutSec);
+        }
+        endingBgmAudio.volume = Math.max(0, Math.min(1, target * inGain * outGain));
+        endingBgmFadeRAF = requestAnimationFrame(tick);
+      };
       endingBgmFadeRAF = requestAnimationFrame(tick);
-    };
-    endingBgmFadeRAF = requestAnimationFrame(tick);
+    }, delayMs);
   }
   endingBgmAudio.addEventListener('ended', () => {
     if (endingBgmFadeRAF) { cancelAnimationFrame(endingBgmFadeRAF); endingBgmFadeRAF = null; }
