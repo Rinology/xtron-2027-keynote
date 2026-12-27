@@ -4120,20 +4120,39 @@ const SLIDES_HTML = `
       if (raw) {
         const p = JSON.parse(raw);
         if (p && typeof p === 'object') {
+          const offsets = (p.startOffsets && typeof p.startOffsets === 'object') ? p.startOffsets : {};
           return {
             enabled: p.enabled !== false,
             volume: typeof p.volume === 'number' ? Math.max(0, Math.min(1, p.volume)) : 0.72,
             autoPlay: p.autoPlay !== false,
-            loop: p.loop !== false
+            loop: p.loop !== false,
+            startOffsets: {
+              0: Math.max(0, Number(offsets[0]) || 0),
+              1: Math.max(0, Number(offsets[1]) || 0),
+              2: Math.max(0, Number(offsets[2]) || 0),
+              3: Math.max(0, Number(offsets[3]) || 0)
+            }
           };
         }
       }
     } catch (_) {}
-    return { enabled: true, volume: 0.72, autoPlay: true, loop: true };
+    return { enabled: true, volume: 0.72, autoPlay: true, loop: true, startOffsets: { 0: 0, 1: 0, 2: 0, 3: 0 } };
   }
   const awardPrefs = loadAwardAudioPrefs();
   function saveAwardAudioPrefs() {
     try { localStorage.setItem(AWARD_STORAGE_KEY, JSON.stringify(awardPrefs)); } catch (_) {}
+  }
+  function getTrackStartOffset(idx) {
+    const val = Number(awardPrefs.startOffsets?.[idx] || 0);
+    return Number.isFinite(val) && val > 0 ? val : 0;
+  }
+  function fmtAudioTime(sec) {
+    const s = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
   }
 
   // Add compact toggle button in HUD bar
@@ -4184,6 +4203,20 @@ const SLIDES_HTML = `
       </label>
       <button type="button" class="aa-btn aa-enable-btn" id="aaEnableBtn" title="음원 기능 켜기/끄기">${awardPrefs.enabled ? 'ON' : 'OFF'}</button>
     </div>
+    <div class="aa-seek-row">
+      <span class="aa-time" id="aaCurTime">00:00</span>
+      <input type="range" id="aaSeekRange" min="0" max="100" step="1" value="0" title="재생 위치 이동">
+      <span class="aa-time" id="aaDurTime">--:--</span>
+    </div>
+    <div class="aa-jump-row">
+      <button type="button" class="aa-mini-btn" data-aa-jump="-300" title="5분 뒤로">-5분</button>
+      <button type="button" class="aa-mini-btn" data-aa-jump="-60" title="1분 뒤로">-1분</button>
+      <button type="button" class="aa-mini-btn" data-aa-jump="60" title="1분 앞으로">+1분</button>
+      <button type="button" class="aa-mini-btn" data-aa-jump="300" title="5분 앞으로">+5분</button>
+      <button type="button" class="aa-mini-btn aa-mini-accent" id="aaSaveStartBtn" title="현재 위치를 이 음원의 기본 시작점으로 저장">시작점 저장</button>
+      <button type="button" class="aa-mini-btn" id="aaResetStartBtn" title="시작점을 00:00으로 초기화">초기화</button>
+      <span class="aa-start-badge" id="aaStartBadge">시작 00:00</span>
+    </div>
     <div class="aa-hint">파일 경로: <code id="aaPathHint">assets/audio/bgm/opening.mp3</code> · 단축키: <b>A</b> 패널 · <b>P</b> 재생/일시정지 · <b>I</b> 페이드 인 · <b>O</b> 페이드 아웃 · <b>[ ]</b> 음량</div>
   `;
   awardDock.addEventListener('click', (e) => e.stopPropagation());
@@ -4205,6 +4238,14 @@ const SLIDES_HTML = `
   const aaEnableBtn = awardDock.querySelector('#aaEnableBtn');
   const aaCloseBtn = awardDock.querySelector('#aaCloseBtn');
   const aaTrackBtns = Array.from(awardDock.querySelectorAll('.aa-track-btn'));
+  const aaSeekRange = awardDock.querySelector('#aaSeekRange');
+  const aaCurTime = awardDock.querySelector('#aaCurTime');
+  const aaDurTime = awardDock.querySelector('#aaDurTime');
+  const aaSaveStartBtn = awardDock.querySelector('#aaSaveStartBtn');
+  const aaResetStartBtn = awardDock.querySelector('#aaResetStartBtn');
+  const aaStartBadge = awardDock.querySelector('#aaStartBadge');
+  const aaJumpBtns = Array.from(awardDock.querySelectorAll('[data-aa-jump]'));
+  let aaSeeking = false;
 
   const awardAudioEls = AWARD_TRACKS.map((t) => {
     const a = new Audio(t.src);
@@ -4241,6 +4282,39 @@ const SLIDES_HTML = `
     aaVolVal.textContent = `${Math.round(awardPrefs.volume * 100)}%`;
     aaTrackBtns.forEach((b, i) => b.classList.toggle('is-selected', i === aaCurrentIdx));
     if (btnAwardAudio) btnAwardAudio.classList.toggle('is-on', aaIsPlaying);
+    updateAwardSeekUI();
+  }
+
+  function updateAwardSeekUI() {
+    const el = awardAudioEls[aaCurrentIdx];
+    const startOff = getTrackStartOffset(aaCurrentIdx);
+    const dur = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : 0;
+    const cur = aaSeeking ? Number(aaSeekRange.value || 0) : (el.currentTime || 0);
+    if (!aaSeeking) {
+      aaSeekRange.max = String(Math.max(1, Math.floor(dur || 100)));
+      aaSeekRange.value = String(Math.min(Math.floor(dur || 100), Math.floor(cur)));
+    }
+    aaCurTime.textContent = fmtAudioTime(cur);
+    aaDurTime.textContent = dur > 0 ? fmtAudioTime(dur) : '--:--';
+    aaStartBadge.textContent = `시작 ${fmtAudioTime(startOff)}`;
+    aaStartBadge.classList.toggle('is-set', startOff > 0);
+  }
+
+  function ensureTrackMetadata(idx) {
+    const el = awardAudioEls[idx];
+    if (el && el.readyState === 0 && el.preload !== 'metadata' && el.preload !== 'auto') {
+      el.preload = 'metadata';
+      try { el.load(); } catch (_) {}
+    }
+  }
+
+  function seekAwardTrack(targetSec) {
+    const el = awardAudioEls[aaCurrentIdx];
+    ensureTrackMetadata(aaCurrentIdx);
+    const dur = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : Infinity;
+    const clamped = Math.max(0, Math.min(dur === Infinity ? targetSec : Math.max(0, dur - 0.25), targetSec));
+    try { el.currentTime = clamped; } catch (_) {}
+    updateAwardSeekUI();
   }
 
   function stopOtherAwardTracks(keepIdx) {
@@ -4286,8 +4360,11 @@ const SLIDES_HTML = `
     const el = awardAudioEls[aaCurrentIdx];
     const tr = AWARD_TRACKS[aaCurrentIdx];
     el.loop = awardPrefs.loop;
+    const startOff = getTrackStartOffset(aaCurrentIdx);
     if (restart || el.ended) {
-      try { el.currentTime = 0; } catch (_) {}
+      try { el.currentTime = startOff; } catch (_) {}
+    } else if (el.paused && el.currentTime === 0 && startOff > 0) {
+      try { el.currentTime = startOff; } catch (_) {}
     }
     const startVol = el.paused ? 0 : el.volume;
     if (el.paused) {
@@ -4329,7 +4406,7 @@ const SLIDES_HTML = `
     }
     const startVol = el.volume;
     fadeAwardVolume(el, startVol, 0, fadeMs, '페이드 아웃', () => {
-      try { el.pause(); el.currentTime = 0; } catch (_) {}
+      try { el.pause(); el.currentTime = getTrackStartOffset(aaCurrentIdx); } catch (_) {}
       aaIsPlaying = false;
       aaStateText = '대기';
       updateAwardUI();
@@ -4338,8 +4415,8 @@ const SLIDES_HTML = `
 
   function hardStopAwardTrack() {
     cancelAwardFade();
-    awardAudioEls.forEach((el) => {
-      try { el.pause(); el.currentTime = 0; el.volume = 0; } catch (_) {}
+    awardAudioEls.forEach((el, i) => {
+      try { el.pause(); el.currentTime = getTrackStartOffset(i); el.volume = 0; } catch (_) {}
     });
     aaIsPlaying = false;
     aaStateText = '정지';
@@ -4359,6 +4436,18 @@ const SLIDES_HTML = `
   }
 
   awardAudioEls.forEach((el, i) => {
+    el.addEventListener('loadedmetadata', () => {
+      if (i === aaCurrentIdx) {
+        const startOff = getTrackStartOffset(i);
+        if (el.paused && el.currentTime === 0 && startOff > 0 && startOff < el.duration) {
+          try { el.currentTime = startOff; } catch (_) {}
+        }
+        updateAwardSeekUI();
+      }
+    });
+    el.addEventListener('timeupdate', () => {
+      if (i === aaCurrentIdx && !aaSeeking) updateAwardSeekUI();
+    });
     el.addEventListener('ended', () => {
       if (!el.loop && i === aaCurrentIdx) {
         aaIsPlaying = false;
@@ -4412,6 +4501,46 @@ const SLIDES_HTML = `
     setAwardVolume(Number(aaVolRange.value || 0));
   });
 
+  aaSeekRange.addEventListener('pointerdown', () => { aaSeeking = true; });
+  aaSeekRange.addEventListener('input', () => {
+    aaSeeking = true;
+    aaCurTime.textContent = fmtAudioTime(Number(aaSeekRange.value || 0));
+  });
+  const commitSeek = () => {
+    if (!aaSeeking) return;
+    aaSeeking = false;
+    seekAwardTrack(Number(aaSeekRange.value || 0));
+  };
+  aaSeekRange.addEventListener('change', commitSeek);
+  aaSeekRange.addEventListener('pointerup', commitSeek);
+
+  aaJumpBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const delta = Number(btn.dataset.aaJump || 0);
+      const el = awardAudioEls[aaCurrentIdx];
+      seekAwardTrack((el.currentTime || 0) + delta);
+    });
+  });
+
+  aaSaveStartBtn.addEventListener('click', () => {
+    const el = awardAudioEls[aaCurrentIdx];
+    const sec = Math.max(0, Math.floor(el.currentTime || 0));
+    if (!awardPrefs.startOffsets) awardPrefs.startOffsets = { 0: 0, 1: 0, 2: 0, 3: 0 };
+    awardPrefs.startOffsets[aaCurrentIdx] = sec;
+    saveAwardAudioPrefs();
+    aaStateText = `시작점 저장: ${fmtAudioTime(sec)}`;
+    updateAwardUI();
+  });
+
+  aaResetStartBtn.addEventListener('click', () => {
+    if (!awardPrefs.startOffsets) awardPrefs.startOffsets = { 0: 0, 1: 0, 2: 0, 3: 0 };
+    awardPrefs.startOffsets[aaCurrentIdx] = 0;
+    saveAwardAudioPrefs();
+    seekAwardTrack(0);
+    aaStateText = '시작점 초기화';
+    updateAwardUI();
+  });
+
   aaAutoChk.addEventListener('change', () => {
     awardPrefs.autoPlay = aaAutoChk.checked;
     saveAwardAudioPrefs();
@@ -4436,6 +4565,7 @@ const SLIDES_HTML = `
   aaTrackBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.aaIdx || 0);
+      ensureTrackMetadata(idx);
       if (aaIsPlaying) playAwardTrack(idx, 900, true);
       else { aaCurrentIdx = idx; aaStateText = '대기'; updateAwardUI(); }
     });
@@ -4444,6 +4574,10 @@ const SLIDES_HTML = `
   function toggleAwardDock(force) {
     const nextOpen = typeof force === 'boolean' ? force : !awardDock.classList.contains('open');
     awardDock.classList.toggle('open', nextOpen);
+    if (nextOpen) {
+      ensureTrackMetadata(aaCurrentIdx);
+      updateAwardSeekUI();
+    }
     btnAwardAudio?.blur();
   }
   window.__toggleAwardAudioDock = toggleAwardDock;
