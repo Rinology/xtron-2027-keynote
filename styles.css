@@ -1005,6 +1005,22 @@ html, body {
     line-height: 1.45;
 }
 .warranty-sub-stack p strong { color: var(--text-primary); font-weight: 800; }
+.warranty-footnote {
+    text-align: center;
+    margin-top: 2.2vh;
+    font-size: clamp(12px, 1vw, 16px);
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.8s ease 0.15s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.slide[data-step="1"] .warranty-footnote,
+body.is-tuning .warranty-footnote {
+    opacity: 0.82;
+    transform: translateY(0);
+}
 .w-num-only {
     display: inline-block;
     transform-origin: center center;

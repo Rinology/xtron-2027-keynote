@@ -298,7 +298,25 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S8: LCD ① (Auto Slow Glide Left + Headline) -->
+  <!-- S8: X AUTO Electronic Shift Lever (Seamless Edge-Flush Left Handlebar + Right Copy) -->
+  <section class="slide" data-section="02 · X AUTO" data-title="X AUTO 전자 변속 레버"
+    data-notes="LCD 계기판 설명에 앞서, 실제 전자 변속 레버를 먼저 소개합니다.\nAUTO/MANUAL 모드 전환과 + / − 수동 변속 조작법을 직관적으로 안내하세요.">
+    <div class="lever-wrap">
+      <div class="lever-visual">
+        <img src="assets/images/xauto_shift_lever.png" alt="X AUTO 전자 변속 레버">
+      </div>
+      <div class="lever-copy">
+        <h2 class="lever-title auto-in d1">엄지 하나로 조작하는<br><span class="accent-text">전자 변속 레버</span></h2>
+        <div class="lever-divider auto-in d2"></div>
+        <ul class="lever-feature-list auto-in d2">
+          <li><strong>AUTO / MANUAL 모드 전환</strong><span>주행 중 원하는 모드로 즉시 전환</span></li>
+          <li><strong>+ / − 직관적인 수동 변속</strong><span>가볍게 눌러 원하는 단수로 빠르게 변속</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: LCD ① (Auto Slow Glide Left + Headline) -->
   <section class="slide" data-section="02 · X AUTO" data-title="LCD 컬러 계기판 (자동 슬로우)"
     data-notes="자동으로 계기판이 중앙에 등장한 뒤 천천히 좌측으로 이동하며 '한눈에 읽히는 컬러 계기판' 카피가 느린 템포로 페이드인됩니다.">
     <div class="lcd-glide-stage">
@@ -311,7 +329,7 @@ const SLIDES_HTML = `
     </div>
   </section>
 
-  <!-- S9: LCD ② (3D PAS Folder Stack + Click to Reveal USB-C) -->
+  <!-- S10: LCD ② (3D PAS Folder Stack + Click to Reveal USB-C) -->
   <section class="slide" data-section="02 · X AUTO" data-title="LCD 상세 (PAS 5단계 · USB-C)" data-max-step="1" data-step="0"
     data-notes="[2-Step]\n0) 새롭게 개편된 PAS 5단계(ECO~TURBO) 입체 폴더와 문구 표시.\n1) 클릭 → USB Type-C 충전 항목 등장.">
     <div class="lcd-detail-layout">
@@ -326,24 +344,6 @@ const SLIDES_HTML = `
         <ul class="lcd-compact-list">
           <li>새롭게 개편된 PAS 5단계<span class="sub" style="font-weight:700;"><span style="color:#22c55e;">ECO</span> · <span style="color:#eab308;">TOUR</span> · <span style="color:#3b82f6;">SPORT</span> · <span style="color:#a855f7;">SPORT+</span> · <span style="color:#dc2626;">TURBO</span></span></li>
           <li class="usb-slow-item">USB Type-C 충전<span class="sub">계기판 포트로 스마트폰 간편 충전</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- S10: X AUTO Electronic Shift Lever (Seamless Edge-Flush Left Handlebar + Right Copy) -->
-  <section class="slide" data-section="02 · X AUTO" data-title="X AUTO 전자 변속 레버"
-    data-notes="10번 계기판 상세 설명 직후, 실제 전자 변속 레버를 소개합니다.\nAUTO/MANUAL 모드 전환과 + / − 수동 변속 조작법을 직관적으로 안내하세요.">
-    <div class="lever-wrap">
-      <div class="lever-visual">
-        <img src="assets/images/xauto_shift_lever.png" alt="X AUTO 전자 변속 레버">
-      </div>
-      <div class="lever-copy">
-        <h2 class="lever-title auto-in d1">엄지 하나로 조작하는<br><span class="accent-text">전자 변속 레버</span></h2>
-        <div class="lever-divider auto-in d2"></div>
-        <ul class="lever-feature-list auto-in d2">
-          <li><strong>AUTO / MANUAL 모드 전환</strong><span>주행 중 원하는 모드로 즉시 전환</span></li>
-          <li><strong>+ / − 직관적인 수동 변속</strong><span>가볍게 눌러 원하는 단수로 빠르게 변속</span></li>
         </ul>
       </div>
     </div>
@@ -389,14 +389,15 @@ const SLIDES_HTML = `
     <canvas class="slide-fx-canvas fx-blur-soft" id="warrantyBgFxCanvas"></canvas>
     <canvas class="slide-fx-canvas" id="warrantyShatterCanvas" style="z-index:4;"></canvas>
     <div style="text-align:center;position:relative;z-index:2;">
-      <div class="eyebrow auto-in d1">무상보증 (예정)</div>
+      <div class="eyebrow auto-in d1">무상보증</div>
       <div class="warranty-center-wrap auto-in d2">
         <div class="warranty-line"><span class="w-num-only" id="wNumOnly">0km</span></div>
         <div class="warranty-sub-stack" id="warrantySubReveal">
-          <p><strong>1년 기준</strong> · 제품 등록 시 모터·배터리와 동일 기준 적용 예정</p>
+          <p><strong>1년 기준</strong> · 제품 등록 시 모터·배터리와 동일 기준 적용</p>
           <p>정기정비(필수) · <strong>매 10,000km마다 점검</strong></p>
         </div>
       </div>
+      <p class="warranty-footnote">* 상기 내용은 예정 사항으로 추후 변경될 수 있습니다.</p>
     </div>
     <div class="replay-bar">
       <button type="button" class="replay-pill" id="btnReplayWarranty">다시 재생</button>
@@ -596,6 +597,21 @@ const SLIDES_HTML = `
     </div>
   </section>
 
+  <!-- NEW: EQ FAT — COMING SOON (Moody Studio Shot, Scaled to Match XTRON PRO + Seamless Radial Feather) -->
+  <section class="slide" data-section="03 · 2027 업그레이드" data-title="EQ FAT · COMING SOON"
+    data-notes="[EQ FAT 티저]\n사양은 확정되었으며 모델명만 미정인 신규 2륜 라인업입니다.\n모델명 확정 시 타이틀을 업데이트하세요.">
+    <div class="eqfat-clean-split">
+      <div class="eqfat-copy auto-in d1">
+        <div class="eyebrow">COMING SOON</div>
+        <h2 class="eqfat-title">EQ FAT</h2>
+        <p class="eqfat-note">모델명 미정</p>
+      </div>
+      <div class="eqfat-clean-visual is-studio auto-in d2">
+        <img src="assets/images/eq_fat_studio.jpg" alt="EQ FAT" class="eqfat-studio-card">
+      </div>
+    </div>
+  </section>
+
   <!-- Cushion: 미드모터 -->
   <section class="slide" data-section="03 · 2027 업그레이드" data-title="전환: 미드모터"
     data-notes="PRO S 미드모터 시마노 CUES 9단 전환 소개 전 쿠션 슬라이드입니다.">
@@ -626,24 +642,9 @@ const SLIDES_HTML = `
     <p class="cues-footnote">소라 9단 재고 소진 시 순차 전환</p>
   </section>
 
-  <!-- NEW: EQ FAT — COMING SOON (Moody Studio Shot, Scaled to Match XTRON PRO + Seamless Radial Feather) -->
-  <section class="slide" data-section="03 · 2027 업그레이드" data-title="EQ FAT · COMING SOON"
-    data-notes="[EQ FAT 티저]\n사양은 확정되었으며 모델명만 미정인 신규 2륜 라인업입니다.\n모델명 확정 시 타이틀을 업데이트하세요.">
-    <div class="eqfat-clean-split">
-      <div class="eqfat-copy auto-in d1">
-        <div class="eyebrow">COMING SOON</div>
-        <h2 class="eqfat-title">EQ FAT</h2>
-        <p class="eqfat-note">모델명 미정</p>
-      </div>
-      <div class="eqfat-clean-visual is-studio auto-in d2">
-        <img src="assets/images/eq_fat_studio.jpg" alt="EQ FAT" class="eqfat-studio-card">
-      </div>
-    </div>
-  </section>
-
-  <!-- S16: Mega Battery (Moved after EQ FAT, before 4-Wheel CARE X) -->
+  <!-- S16: Mega Battery (After mid-motor, before 4-Wheel CARE X) -->
   <section class="slide full-bleed" data-section="03 · 2027 업그레이드" data-title="메가배터리 · 48V 28.5Ah"
-    data-notes="EQ FAT 소개 후, 4륜 CARE X로 넘어가기 전 대용량 메가배터리(48V 28.5Ah)를 강조합니다.">
+    data-notes="미드모터 소개 후, 4륜 CARE X로 넘어가기 전 대용량 메가배터리(48V 28.5Ah)를 강조합니다.">
     <div class="studio-fullbleed">
       <img src="assets/images/mega_battery.png" alt="48V 28.5Ah Mega Battery" class="bg-shift-right">
       <div class="studio-overlay left-grad">
@@ -3186,8 +3187,8 @@ const SLIDES_HTML = `
         });
       }
 
-      // Footnotes (S13 belt/chain, S26 PRO S) as separate text targets
-      root.querySelectorAll('.drive-footnote, .cues-footnote').forEach(fn => {
+      // Footnotes (S13 belt/chain, S26 PRO S, warranty notice) as separate text targets
+      root.querySelectorAll('.drive-footnote, .cues-footnote, .warranty-footnote').forEach(fn => {
         if (fn.closest('[data-vc-text="1"]') || fn.closest('[data-vc-img="1"]')) return;
         mark(fn, 'data-vc-text');
         fn.setAttribute('data-vc-text-center', '1');
