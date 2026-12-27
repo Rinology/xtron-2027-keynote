@@ -79,3 +79,11 @@ assets/videos/section1_10th_video_only.mp4
 
 # Local USB / Venue display calibration overrides (keep GitHub source clean)
 venue-overrides.js
+
+# Local audio / TTS files (carried via USB, excluded from Git)
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.flac
+tts_samples/

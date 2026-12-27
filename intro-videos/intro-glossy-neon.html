@@ -152,7 +152,7 @@
   <span id="scene-tag">01 OPENING</span>
   <button id="btn-fs">Fullscreen</button>
 </div>
-<audio id="bgm-audio" src="neon_master_75s_dynamic.wav" preload="auto"></audio>
+<audio id="bgm-audio" src="neon_master_81s_full.wav" preload="auto"></audio>
 
 <script>
 (() => {
@@ -162,7 +162,8 @@
   const ctx = canvas.getContext('2d', { alpha: false });
   const W = 1920, H = 1080, CX = W / 2, CY = H / 2;
   const PRE_INTRO = 6.0;
-  const DURATION = 81.0; // 6s silent 2D typography pre-intro + 75s Neon Intro
+  let AUDIO_START = 0.0;
+  const DURATION = 81.0; // 6s 2D typography pre-intro + 75s Neon Intro (v2 BGM 0~81s / v1 BGM 6~81s)
 
   // High-res upscaled XTRON x qualisports brand logo + XTRON glitch pre-intro logos
   const logoImg = new Image();
@@ -2389,12 +2390,12 @@
 
   function syncAudio(playNow) {
     if (!bgmAudio || isExportMode || isEmbedMode) return;
-    if (currentTime < PRE_INTRO) {
+    if (currentTime < AUDIO_START) {
       bgmAudio.pause();
       try { if (bgmAudio.currentTime !== 0) bgmAudio.currentTime = 0; } catch (_) {}
       return;
     }
-    const targetAudioT = clamp(currentTime - PRE_INTRO, 0, DURATION - PRE_INTRO);
+    const targetAudioT = clamp(currentTime - AUDIO_START, 0, DURATION - AUDIO_START);
     if (Math.abs((bgmAudio.currentTime || 0) - targetAudioT) > 0.15) {
       try { bgmAudio.currentTime = targetAudioT; } catch (_) {}
     }
@@ -2414,15 +2415,15 @@
     const dt = Math.min((ts - lastTs) / 1000, 0.05);
     lastTs = ts;
     if (playing) {
-      if (!isEmbedMode && bgmAudio && currentTime >= PRE_INTRO && !bgmAudio.paused && !bgmAudio.ended && bgmAudio.readyState >= 2) {
-        currentTime = Math.min(PRE_INTRO + bgmAudio.currentTime, DURATION);
+      if (!isEmbedMode && bgmAudio && currentTime >= AUDIO_START && !bgmAudio.paused && !bgmAudio.ended && bgmAudio.readyState >= 2) {
+        currentTime = Math.min(AUDIO_START + bgmAudio.currentTime, DURATION);
       } else {
         currentTime += dt;
-        if (!isEmbedMode && currentTime >= PRE_INTRO && bgmAudio && bgmAudio.paused && !bgmAudio.ended) {
+        if (!isEmbedMode && currentTime >= AUDIO_START && bgmAudio && bgmAudio.paused && !bgmAudio.ended) {
           syncAudio(true);
         }
       }
-      if (isEmbedMode && !embedBgmCued && currentTime >= PRE_INTRO) {
+      if (isEmbedMode && !embedBgmCued && currentTime >= AUDIO_START) {
         embedBgmCued = true;
         try { window.parent.postMessage({ type: 'neonCueBgm' }, '*'); } catch (_) {}
       }
@@ -2473,12 +2474,18 @@
         embedEndedNotified = false;
         embedBgmCued = false;
         syncAudio(false);
+      } else if (msg === 'neonSetAudioStart') {
+        const st = Number(e.data.time);
+        if (Number.isFinite(st)) {
+          AUDIO_START = clamp(st, 0, PRE_INTRO);
+          embedBgmCued = currentTime >= AUDIO_START;
+        }
       } else if (msg === 'neonSeek') {
         const target = Number(e.data.time);
         if (Number.isFinite(target)) {
           currentTime = clamp(target, 0, DURATION);
           embedEndedNotified = false;
-          embedBgmCued = currentTime >= PRE_INTRO;
+          embedBgmCued = currentTime >= AUDIO_START;
           renderFrame(currentTime);
           updateHUD();
         }

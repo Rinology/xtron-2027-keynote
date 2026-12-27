@@ -51,7 +51,15 @@ const SLIDES_HTML = `
         <button type="button" id="btnNeonPlay" title="재생 / 일시정지">▶</button>
         <button type="button" id="btnNeonRestart" title="처음부터">↺</button>
         <div class="neon-prog-track"><div class="neon-prog-fill" id="neonProgFill"></div></div>
-        <span class="neon-time-txt" id="neonTimeTxt">0:00 / 1:15</span>
+        <span class="neon-time-txt" id="neonTimeTxt">0:00 / 1:21</span>
+        <div class="neon-ver-group" title="인트로 음원 버전 선택 (BGM/SFX 비율은 E 키로 조절)">
+          <button type="button" class="neon-ver-btn" data-ver="v1" title="v1 · 기존 원본 음원 (6초부터 재생 · BGM/SFX 분리)">v1</button>
+          <button type="button" class="neon-ver-btn active" data-ver="v2" title="v2 · 새 음원 + 싱크 보정 SFX (0초부터 재생 · BGM/SFX 분리)">v2</button>
+        </div>
+        <div class="neon-vol-wrap" title="인트로 마스터 볼륨 조절 (배경음/효과음 개별 조절: E)">
+          <button type="button" id="btnNeonMute" title="음소거 / 해제">🔊</button>
+          <input type="range" id="neonVolSlider" min="0" max="1" step="0.02" value="0.9">
+        </div>
       </div>
     </div>
   </section>
@@ -158,7 +166,7 @@ const SLIDES_HTML = `
   <!-- S4: Video 2 -->
   <section class="slide full-bleed" data-section="02 · X AUTO" data-title="[영상 ②] X AUTO 소개 영상"
     data-notes="[영상 ②] X AUTO 주행 소개 영상 (20~30초).">
-    <div class="video-stage" data-video-src="XTRON_eCVT.mp4">
+    <div class="video-stage" data-video-src="XTRON_eCVT.mp4" data-auto-next="true">
       <video playsinline preload="metadata"></video>
       <div class="video-fallback">
         <div class="play-badge">▶</div>
@@ -167,9 +175,15 @@ const SLIDES_HTML = `
         <p>물리 변속기 없이 속도에 맞춰 자동으로 기어가 바뀌는 주행 장면을 재생합니다.</p>
         <div class="video-path-chip">XTRON_eCVT.mp4</div>
       </div>
-      <div class="video-controls-bar">
-        <button type="button" class="js-play-toggle">▶ 재생 / 일시정지</button>
-        <button type="button" class="js-restart" style="background:rgba(255,255,255,0.16);color:#fff;">↺ 처음부터</button>
+      <div class="video-controls-bar neon-subtle-bar">
+        <button type="button" class="js-play-toggle" title="재생 / 일시정지">▶</button>
+        <button type="button" class="js-restart" title="처음부터">↺</button>
+        <div class="vid-prog-track"><div class="vid-prog-fill"></div></div>
+        <span class="vid-time-txt">0:00 / 0:00</span>
+        <div class="neon-vol-wrap" title="영상 볼륨 조절">
+          <button type="button" class="js-vid-mute" title="음소거 / 해제">🔊</button>
+          <input type="range" class="video-vol-slider js-vid-vol" min="0" max="1" step="0.02" value="1">
+        </div>
       </div>
     </div>
   </section>
@@ -772,9 +786,15 @@ const SLIDES_HTML = `
         <p>매장에서 고객과 함께 답을 찾는 가이드 소개 영상 슬롯입니다.</p>
         <div class="video-path-chip">XTRON_GUIDE.mp4</div>
       </div>
-      <div class="video-controls-bar">
-        <button type="button" class="js-play-toggle">▶ 재생 / 일시정지</button>
-        <button type="button" class="js-restart" style="background:rgba(255,255,255,0.16);color:#fff;">↺ 처음부터</button>
+      <div class="video-controls-bar neon-subtle-bar">
+        <button type="button" class="js-play-toggle" title="재생 / 일시정지">▶</button>
+        <button type="button" class="js-restart" title="처음부터">↺</button>
+        <div class="vid-prog-track"><div class="vid-prog-fill"></div></div>
+        <span class="vid-time-txt">0:00 / 0:00</span>
+        <div class="neon-vol-wrap" title="영상 볼륨 조절">
+          <button type="button" class="js-vid-mute" title="음소거 / 해제">🔊</button>
+          <input type="range" class="video-vol-slider js-vid-vol" min="0" max="1" step="0.02" value="1">
+        </div>
       </div>
     </div>
   </section>
@@ -1415,10 +1435,11 @@ const SLIDES_HTML = `
     countdownRunning = false;
     if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
     clearOpeningCue();
+    window.__fadeOutOpeningAudio?.(2200);
     const cdSlide = countdownEl?.closest('.slide');
     cdSlide?.classList.add('opening-starting');
     snowLayer?.classList.remove('active');
-    // Hand straight off to intro-glossy-neon.html (which now contains the unified 6s silent 2D typography pre-intro)
+    // Hand straight off to intro-glossy-neon.html (which now contains the unified 6s 2D typography pre-intro)
     countdownLaunchTimer = setTimeout(() => {
       clearOpeningCue();
       if (slides[currentIdx]?.querySelector('#openingCountdownNum')) {
@@ -1437,9 +1458,15 @@ const SLIDES_HTML = `
       if (AC && !cdAudioCtx) cdAudioCtx = new AC();
       if (cdAudioCtx && cdAudioCtx.state === 'suspended') cdAudioCtx.resume().catch(() => {});
     } catch (_) {}
+    if (countdownSecs > 4) {
+      window.__startOpeningAudio?.(1500);
+    }
     countdownInterval = setInterval(() => {
       if (countdownSecs > 0) countdownSecs -= 1;
       renderOpeningCountdown();
+      if (countdownSecs === 4) {
+        window.__fadeOutOpeningAudio?.(3500);
+      }
       if (countdownSecs > 0 && countdownSecs <= 3) {
         playCountdownTick(false);
       }
@@ -1459,18 +1486,127 @@ const SLIDES_HTML = `
     resetOpeningCountdown();
   });
 
-  // Native HTML Neon Intro (S1) bridge — Audio played directly in parent window so file:// never blocks sound!
+  // Native HTML Neon Intro (S1) bridge — Separate BGM & SFX stems played in parent window so file:// never blocks sound!
   const neonFrame = document.getElementById('neonIntroFrame');
-  const neonAudio = new Audio('intro-videos/neon_master_75s_dynamic.wav');
+  const NEON_TRACKS = {
+    v1: { bgm: 'intro-videos/v1_bgm_75s.wav', sfx: 'intro-videos/v1_sfx_75s.wav', preIntro: 6.0, label: 'v1' },
+    v2: { bgm: 'intro-videos/v2_bgm_81s.wav', sfx: 'intro-videos/v2_sfx_81s.wav', preIntro: 0.0, label: 'v2' },
+  };
+  let neonVer = (localStorage.getItem('xtron_intro_ver') === 'v1') ? 'v1' : 'v2';
+  let NEON_PRE_INTRO = NEON_TRACKS[neonVer].preIntro;
+  const NEON_DUR = 81.0;
+
+  const NEON_DEFAULT_BGM_VOL = 0.78;
+  const NEON_DEFAULT_SFX_VOL = 0.62;
+  const savedVol = parseFloat(localStorage.getItem('xtron_intro_vol'));
+  const savedBgmVol = parseFloat(localStorage.getItem('xtron_intro_bgm_vol'));
+  const savedSfxVol = parseFloat(localStorage.getItem('xtron_intro_sfx_vol'));
+  let neonMasterVol = Number.isFinite(savedVol) ? Math.max(0, Math.min(1, savedVol)) : 0.9;
+  let neonBgmVol = Number.isFinite(savedBgmVol) ? Math.max(0, Math.min(1, savedBgmVol)) : NEON_DEFAULT_BGM_VOL;
+  let neonSfxVol = Number.isFinite(savedSfxVol) ? Math.max(0, Math.min(1, savedSfxVol)) : NEON_DEFAULT_SFX_VOL;
+  let neonMuted = false;
+
+  const neonAudio = new Audio(NEON_TRACKS[neonVer].bgm);
+  const neonSfxAudio = new Audio(NEON_TRACKS[neonVer].sfx);
   neonAudio.preload = 'auto';
+  neonSfxAudio.preload = 'auto';
   let neonPlaying = false;
+
+  function applyNeonStemVolumes() {
+    const m = neonMuted ? 0 : neonMasterVol;
+    neonAudio.volume = Math.max(0, Math.min(1, m * neonBgmVol));
+    neonSfxAudio.volume = Math.max(0, Math.min(1, m * neonSfxVol));
+    neonAudio.muted = neonMuted || neonAudio.volume === 0;
+    neonSfxAudio.muted = neonMuted || neonSfxAudio.volume === 0;
+  }
+  function setNeonStemTime(tSec) {
+    const clamped = Math.max(0, Math.min(NEON_DUR - NEON_PRE_INTRO, tSec || 0));
+    try { neonAudio.currentTime = clamped; } catch (_) {}
+    try { neonSfxAudio.currentTime = clamped; } catch (_) {}
+  }
+  function playNeonStems() {
+    neonAudio.play().catch(() => {});
+    neonSfxAudio.play().catch(() => {});
+  }
+  function pauseNeonStems() {
+    neonAudio.pause();
+    neonSfxAudio.pause();
+  }
+  applyNeonStemVolumes();
 
   const neonPlayBtn = document.getElementById('btnNeonPlay');
   const neonProgFill = document.getElementById('neonProgFill');
   const neonTimeTxt = document.getElementById('neonTimeTxt');
-  const NEON_PRE_INTRO = 6.0;
-  const NEON_DUR = 81.0;
+  const neonMuteBtn = document.getElementById('btnNeonMute');
+  const neonVolSlider = document.getElementById('neonVolSlider');
+  const neonVerBtns = Array.from(document.querySelectorAll('.neon-ver-btn'));
   let neonVirtualTime = 0;
+
+  function updateNeonVolUI() {
+    applyNeonStemVolumes();
+    if (neonVolSlider) neonVolSlider.value = neonMuted ? '0' : String(neonMasterVol);
+    if (neonMuteBtn) {
+      neonMuteBtn.textContent = (neonMuted || neonMasterVol === 0) ? '🔇' : (neonMasterVol < 0.45 ? '🔉' : '🔊');
+    }
+    const bgmR = document.getElementById('vcNeonBgmVol');
+    const bgmN = document.getElementById('vcNeonBgmVolVal');
+    const sfxR = document.getElementById('vcNeonSfxVol');
+    const sfxN = document.getElementById('vcNeonSfxVolVal');
+    if (bgmR) bgmR.value = String(neonBgmVol);
+    if (bgmN && document.activeElement !== bgmN) bgmN.value = String(Math.round(neonBgmVol * 100));
+    if (sfxR) sfxR.value = String(neonSfxVol);
+    if (sfxN && document.activeElement !== sfxN) sfxN.value = String(Math.round(neonSfxVol * 100));
+  }
+  function updateNeonVerUI() {
+    neonVerBtns.forEach((b) => b.classList.toggle('active', b.dataset.ver === neonVer));
+  }
+  function switchNeonVersion(ver) {
+    if (!NEON_TRACKS[ver] || ver === neonVer) return;
+    const wasPlaying = neonPlaying;
+    const curT = neonVirtualTime;
+    neonVer = ver;
+    NEON_PRE_INTRO = NEON_TRACKS[ver].preIntro;
+    localStorage.setItem('xtron_intro_ver', ver);
+    pauseNeonStems();
+    neonAudio.src = NEON_TRACKS[ver].bgm;
+    neonSfxAudio.src = NEON_TRACKS[ver].sfx;
+    neonAudio.load();
+    neonSfxAudio.load();
+    applyNeonStemVolumes();
+    try { neonFrame?.contentWindow?.postMessage({ type: 'neonSetAudioStart', time: NEON_PRE_INTRO }, '*'); } catch (_) {}
+    if (curT >= NEON_PRE_INTRO) {
+      const targetA = Math.max(0, Math.min(NEON_DUR - NEON_PRE_INTRO, curT - NEON_PRE_INTRO));
+      neonAudio.addEventListener('canplay', () => {
+        setNeonStemTime(targetA);
+        if (wasPlaying && neonPlaying) playNeonStems();
+      }, { once: true });
+    }
+    updateNeonVerUI();
+    updateNeonProgressUI();
+  }
+  neonVerBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      switchNeonVersion(btn.dataset.ver);
+    });
+  });
+  neonVolSlider?.addEventListener('input', (e) => {
+    e.stopPropagation();
+    const v = Math.max(0, Math.min(1, parseFloat(e.target.value) || 0));
+    neonMasterVol = v;
+    neonMuted = v === 0;
+    localStorage.setItem('xtron_intro_vol', String(v));
+    updateNeonVolUI();
+  });
+  neonVolSlider?.addEventListener('pointerdown', (e) => e.stopPropagation());
+  neonVolSlider?.addEventListener('click', (e) => e.stopPropagation());
+  neonMuteBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    neonMuted = !neonMuted;
+    updateNeonVolUI();
+  });
+  updateNeonVolUI();
+  updateNeonVerUI();
   function fmtNeonTime(sec) {
     const s = Math.max(0, Math.floor(sec || 0));
     const m = Math.floor(s / 60);
@@ -1484,7 +1620,11 @@ const SLIDES_HTML = `
   }
   neonAudio.addEventListener('timeupdate', () => {
     if (!neonAudio.paused) {
-      neonVirtualTime = NEON_PRE_INTRO + (neonAudio.currentTime || 0);
+      const aT = neonAudio.currentTime || 0;
+      if (!neonSfxAudio.paused && Math.abs((neonSfxAudio.currentTime || 0) - aT) > 0.08) {
+        try { neonSfxAudio.currentTime = aT; } catch (_) {}
+      }
+      neonVirtualTime = NEON_PRE_INTRO + aT;
       updateNeonProgressUI();
     }
   });
@@ -1494,32 +1634,38 @@ const SLIDES_HTML = `
     try { neonFrame?.contentWindow?.postMessage({ type }, '*'); } catch (_) {}
   }
   function playNeonIntro(restart = false) {
+    try { neonFrame?.contentWindow?.postMessage({ type: 'neonSetAudioStart', time: NEON_PRE_INTRO }, '*'); } catch (_) {}
     if (restart || neonAudio.ended || neonVirtualTime >= NEON_DUR - 0.1) {
       neonVirtualTime = 0;
-      neonAudio.pause();
-      try { neonAudio.currentTime = 0; } catch (_) {}
+      pauseNeonStems();
+      setNeonStemTime(0);
       postToNeon('neonRestart');
       neonPlaying = true;
+      if (NEON_PRE_INTRO <= 0.01) playNeonStems();
     } else {
       postToNeon('neonPlay');
       neonPlaying = true;
       if (neonVirtualTime >= NEON_PRE_INTRO) {
-        neonAudio.play().catch(() => {});
+        const targetA = Math.max(0, neonVirtualTime - NEON_PRE_INTRO);
+        if (Math.abs((neonSfxAudio.currentTime || 0) - targetA) > 0.08) {
+          try { neonSfxAudio.currentTime = targetA; } catch (_) {}
+        }
+        playNeonStems();
       }
     }
     updateNeonProgressUI();
   }
   function pauseNeonIntro() {
     neonPlaying = false;
-    neonAudio.pause();
+    pauseNeonStems();
     postToNeon('neonPause');
     updateNeonProgressUI();
   }
   function stopNeonIntro() {
     neonPlaying = false;
     neonVirtualTime = 0;
-    neonAudio.pause();
-    try { neonAudio.currentTime = 0; } catch (_) {}
+    pauseNeonStems();
+    setNeonStemTime(0);
     postToNeon('neonStop');
     updateNeonProgressUI();
   }
@@ -1543,11 +1689,11 @@ const SLIDES_HTML = `
     neonVirtualTime = target;
     try { neonFrame?.contentWindow?.postMessage({ type: 'neonSeek', time: target }, '*'); } catch (_) {}
     if (target < NEON_PRE_INTRO) {
-      neonAudio.pause();
-      try { neonAudio.currentTime = 0; } catch (_) {}
+      pauseNeonStems();
+      setNeonStemTime(0);
     } else {
-      try { neonAudio.currentTime = target - NEON_PRE_INTRO; } catch (_) {}
-      if (neonPlaying) neonAudio.play().catch(() => {});
+      setNeonStemTime(target - NEON_PRE_INTRO);
+      if (neonPlaying) playNeonStems();
     }
     if (neonProgFill) neonProgFill.style.width = `${clamped * 100}%`;
     if (neonTimeTxt) neonTimeTxt.textContent = `${fmtNeonTime(target)} / ${fmtNeonTime(NEON_DUR)}`;
@@ -1590,8 +1736,8 @@ const SLIDES_HTML = `
     if (!e.data) return;
     if (e.data.type === 'neonCueBgm') {
       if (neonPlaying && slides[currentIdx]?.querySelector('#neonIntroFrame')) {
-        try { neonAudio.currentTime = 0; } catch (_) {}
-        neonAudio.play().catch(() => {});
+        setNeonStemTime(0);
+        playNeonStems();
       }
     } else if (e.data.type === 'neonTime') {
       const t = Number(e.data.time);
@@ -1601,35 +1747,144 @@ const SLIDES_HTML = `
       }
     } else if (e.data.type === 'neonIntroEnded') {
       neonPlaying = false;
-      neonAudio.pause();
+      pauseNeonStems();
       if (slides[currentIdx]?.querySelector('#neonIntroFrame')) {
         goToSlide(currentIdx + 1, 0);
       }
     }
   });
 
-  // Videos
+  // Videos (with progress bar seeking, volume control, and smooth auto-next)
+  const savedVidVol = parseFloat(localStorage.getItem('xtron_video_vol'));
+  let sharedVideoVol = Number.isFinite(savedVidVol) ? Math.max(0, Math.min(1, savedVidVol)) : 1.0;
+  let sharedVideoMuted = localStorage.getItem('xtron_video_muted') === '1';
+  const allVideoUIs = [];
+
+  function syncAllVideoVolumes() {
+    allVideoUIs.forEach(({ video, volSlider, muteBtn }) => {
+      video.volume = sharedVideoVol;
+      video.muted = sharedVideoMuted || sharedVideoVol === 0;
+      if (volSlider) volSlider.value = video.muted ? '0' : String(sharedVideoVol);
+      if (muteBtn) muteBtn.textContent = video.muted ? '🔇' : (sharedVideoVol < 0.45 ? '🔉' : '🔊');
+    });
+  }
+
   document.querySelectorAll('.video-stage').forEach(stage => {
     const src = stage.dataset.videoSrc;
     const video = stage.querySelector('video');
     const playBtn = stage.querySelector('.js-play-toggle');
     const restartBtn = stage.querySelector('.js-restart');
+    const progTrack = stage.querySelector('.vid-prog-track');
+    const progFill = stage.querySelector('.vid-prog-fill');
+    const timeTxt = stage.querySelector('.vid-time-txt');
+    const muteBtn = stage.querySelector('.js-vid-mute');
+    const volSlider = stage.querySelector('.js-vid-vol');
+    let autoNextTimer = null;
+
+    allVideoUIs.push({ video, volSlider, muteBtn });
+
+    const updateVidUI = () => {
+      const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+      const cur = Math.max(0, video.currentTime || 0);
+      if (progFill) progFill.style.width = dur > 0 ? `${Math.min(100, (cur / dur) * 100)}%` : '0%';
+      if (timeTxt) timeTxt.textContent = `${fmtNeonTime(cur)} / ${fmtNeonTime(dur)}`;
+      if (playBtn) playBtn.textContent = video.paused ? '▶' : '❚❚';
+    };
+
     video.src = src;
+    video.addEventListener('loadedmetadata', updateVidUI);
     video.addEventListener('loadeddata', () => {
       stage.classList.add('has-video');
+      updateVidUI();
       if (stage.closest('.slide')?.classList.contains('active') && video.paused) {
         video.play().catch(() => {});
       }
     });
+    video.addEventListener('timeupdate', updateVidUI);
+    video.addEventListener('play', () => {
+      clearTimeout(autoNextTimer);
+      updateVidUI();
+    });
+    video.addEventListener('pause', updateVidUI);
     video.addEventListener('ended', () => {
+      updateVidUI();
       if (stage.dataset.autoNext === 'true' && stage.closest('.slide')?.classList.contains('active')) {
-        goToSlide(currentIdx + 1, 0);
+        clearTimeout(autoNextTimer);
+        autoNextTimer = setTimeout(() => {
+          if (stage.closest('.slide')?.classList.contains('active')) {
+            goToSlide(currentIdx + 1, 0);
+          }
+        }, 260);
       }
     });
     video.addEventListener('error', () => stage.classList.remove('has-video'));
-    playBtn.addEventListener('click', (e) => { e.stopPropagation(); if (video.paused) video.play(); else video.pause(); });
-    restartBtn.addEventListener('click', (e) => { e.stopPropagation(); video.currentTime = 0; video.play(); });
+
+    playBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (video.ended) { video.currentTime = 0; video.play().catch(() => {}); }
+      else if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    });
+    restartBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      clearTimeout(autoNextTimer);
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    });
+
+    if (progTrack) {
+      let scrubbing = false;
+      const seekByEvent = (e) => {
+        const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+        if (!dur) return;
+        const r = progTrack.getBoundingClientRect();
+        const ratio = r.width > 0 ? Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) : 0;
+        video.currentTime = ratio * dur;
+        updateVidUI();
+      };
+      progTrack.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        scrubbing = true;
+        progTrack.setPointerCapture?.(e.pointerId);
+        seekByEvent(e);
+      });
+      progTrack.addEventListener('pointermove', (e) => {
+        if (!scrubbing) return;
+        e.stopPropagation();
+        seekByEvent(e);
+      });
+      const endScrub = (e) => {
+        if (!scrubbing) return;
+        e.stopPropagation();
+        scrubbing = false;
+        progTrack.releasePointerCapture?.(e.pointerId);
+      };
+      progTrack.addEventListener('pointerup', endScrub);
+      progTrack.addEventListener('pointercancel', endScrub);
+      progTrack.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    volSlider?.addEventListener('input', (e) => {
+      e.stopPropagation();
+      sharedVideoVol = Math.max(0, Math.min(1, parseFloat(e.target.value) || 0));
+      sharedVideoMuted = sharedVideoVol === 0;
+      localStorage.setItem('xtron_video_vol', String(sharedVideoVol));
+      localStorage.setItem('xtron_video_muted', sharedVideoMuted ? '1' : '0');
+      syncAllVideoVolumes();
+    });
+    volSlider?.addEventListener('pointerdown', (e) => e.stopPropagation());
+    volSlider?.addEventListener('click', (e) => e.stopPropagation());
+    muteBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sharedVideoMuted = !sharedVideoMuted;
+      localStorage.setItem('xtron_video_muted', sharedVideoMuted ? '1' : '0');
+      syncAllVideoVolumes();
+    });
+
+    updateVidUI();
   });
+  syncAllVideoVolumes();
 
   // Overview grid
   slides.forEach((s, i) => {
@@ -2529,6 +2784,12 @@ const SLIDES_HTML = `
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') { e.preventDefault(); prev(); }
     else if (e.key.toLowerCase() === 'e') { e.preventDefault(); toggleTunePanel(); }
+    else if (e.key.toLowerCase() === 'a') { e.preventDefault(); window.__toggleAwardAudioDock?.(); }
+    else if (e.key.toLowerCase() === 'p') { e.preventDefault(); window.__awardAudioAction?.('toggle'); }
+    else if (e.key.toLowerCase() === 'i') { e.preventDefault(); window.__awardAudioAction?.('fadeIn'); }
+    else if (e.key.toLowerCase() === 'o') { e.preventDefault(); window.__awardAudioAction?.('fadeOut'); }
+    else if (e.key === '[' || e.key.toLowerCase() === 'd') { e.preventDefault(); window.__awardAudioAction?.('volDown'); }
+    else if (e.key === ']' || e.key.toLowerCase() === 'u') { e.preventDefault(); window.__awardAudioAction?.('volUp'); }
     else if (e.key.toLowerCase() === 't') toggleTheme();
     else if (e.key.toLowerCase() === 'm') KeynoteSFX.toggle();
     else if (e.key.toLowerCase() === 'n') notesDrawer.classList.toggle('open');
@@ -3091,6 +3352,11 @@ const SLIDES_HTML = `
       <div class="tune-row"><label data-vc-reset="cd" title="더블클릭: 10분 초기화">대기 시간</label><input type="range" id="vcCountdownMins" min="1" max="30" step="1" value="10"><span class="tune-val" id="vcCountdownMinsVal">10분</span></div>
       <div class="tune-row"><label>테스트 위치</label><input type="range" id="vcCountdownScrub" min="0" max="100" step="1" value="0"><span class="tune-val" id="vcCountdownScrubVal">0%</span></div>
     </div>
+    <div class="tune-group" id="vcIntroAudioGroup" style="display:none;">
+      <div class="tune-group-label"><span class="dot" style="background:#38bdf8;"></span>인트로 음원 볼륨 (2번 슬라이드)</div>
+      <div class="tune-row"><label id="vcNeonBgmReset" title="더블클릭: 78% 초기화">배경음 (BGM)</label><input type="range" id="vcNeonBgmVol" min="0" max="1" step="0.01" value="0.78"><span class="tune-num-wrap"><input type="number" class="tune-num-input" id="vcNeonBgmVolVal" min="0" max="100" step="1" value="78">%</span></div>
+      <div class="tune-row"><label id="vcNeonSfxReset" title="더블클릭: 62% 초기화">효과음 (SFX)</label><input type="range" id="vcNeonSfxVol" min="0" max="1" step="0.01" value="0.62"><span class="tune-num-wrap"><input type="number" class="tune-num-input" id="vcNeonSfxVolVal" min="0" max="100" step="1" value="62">%</span></div>
+    </div>
     <div class="tune-group" id="vcAllGroup">
       <div class="tune-group-label"><span class="dot" style="background:#cbd5e1;"></span>슬라이드 전체</div>
       <div class="tune-row"><label data-vc-reset="allScale" title="더블클릭: 100% 초기화">전체 크기</label><input type="range" id="vcAllScale" min="0.7" max="1.8" step="0.02" value="1"><span class="tune-num-wrap"><input type="number" class="tune-num-input" id="vcAllScaleVal" min="70" max="180" step="1" value="100">%</span></div>
@@ -3353,6 +3619,12 @@ const SLIDES_HTML = `
         vcUI.cdScrubVal.textContent = `${Math.max(0, Math.min(100, pct))}%`;
       }
     }
+    const introAudioGrp = document.getElementById('vcIntroAudioGroup');
+    if (introAudioGrp) {
+      const isNeonSlide = Boolean(s?.querySelector('#neonIntroFrame'));
+      introAudioGrp.style.display = isNeonSlide ? 'block' : 'none';
+      if (isNeonSlide) updateNeonVolUI();
+    }
 
     renderTextPicker(scope);
     highlightSelectedText();
@@ -3491,6 +3763,34 @@ const SLIDES_HTML = `
     if (vcUI.cdScrub) vcUI.cdScrub.value = '0';
     if (vcUI.cdScrubVal) vcUI.cdScrubVal.textContent = '0%';
   });
+
+  // Slide 2 (Neon Intro) independent BGM / SFX volume controls inside E tuning panel
+  const setNeonBgmVol = (v) => {
+    neonBgmVol = Math.max(0, Math.min(1, v));
+    localStorage.setItem('xtron_intro_bgm_vol', String(neonBgmVol));
+    updateNeonVolUI();
+  };
+  const setNeonSfxVol = (v) => {
+    neonSfxVol = Math.max(0, Math.min(1, v));
+    localStorage.setItem('xtron_intro_sfx_vol', String(neonSfxVol));
+    updateNeonVolUI();
+  };
+  document.getElementById('vcNeonBgmVol')?.addEventListener('input', (e) => {
+    setNeonBgmVol(parseFloat(e.target.value) || 0);
+  });
+  document.getElementById('vcNeonBgmVolVal')?.addEventListener('input', (e) => {
+    const p = parseFloat(e.target.value);
+    if (Number.isFinite(p)) setNeonBgmVol(p / 100);
+  });
+  document.getElementById('vcNeonBgmReset')?.addEventListener('dblclick', () => setNeonBgmVol(NEON_DEFAULT_BGM_VOL));
+  document.getElementById('vcNeonSfxVol')?.addEventListener('input', (e) => {
+    setNeonSfxVol(parseFloat(e.target.value) || 0);
+  });
+  document.getElementById('vcNeonSfxVolVal')?.addEventListener('input', (e) => {
+    const p = parseFloat(e.target.value);
+    if (Number.isFinite(p)) setNeonSfxVol(p / 100);
+  });
+  document.getElementById('vcNeonSfxReset')?.addEventListener('dblclick', () => setNeonSfxVol(NEON_DEFAULT_SFX_VOL));
   vcUI.cdScrub?.addEventListener('input', () => {
     const pct = Math.max(0, Math.min(100, parseInt(vcUI.cdScrub.value, 10) || 0));
     const total = getCountdownInitialSecs();
@@ -3801,6 +4101,425 @@ const SLIDES_HTML = `
     _origRenderState();
     if (tunePanel.classList.contains('open')) syncTunePanelUI();
   };
+
+  // ==========================================================================
+  // Opening + Award Ceremony Audio Controller (4 Slots + Volume + Fade In/Out)
+  // Shortcuts: A(패널) · P(재생/일시정지) · I(페이드 인) · O(페이드 아웃) · [ / ] · D / U(음량)
+  // ==========================================================================
+  const AWARD_STORAGE_KEY = 'xtron_keynote_award_audio_v1';
+  const AWARD_TRACKS = [
+    { id: 0, short: '오', name: '오프닝 음원', file: 'opening.mp3', cls: null, isOpening: true, src: 'assets/audio/bgm/opening.mp3' },
+    { id: 1, short: '①', name: '시상 ① 음원 (award_3)', file: 'award_3.mp3', cls: 'raffle-blue', src: 'assets/audio/bgm/award_3.mp3' },
+    { id: 2, short: '②', name: '시상 ② 음원 (award_2)', file: 'award_2.mp3', cls: 'raffle-green', src: 'assets/audio/bgm/award_2.mp3' },
+    { id: 3, short: '③', name: '시상 ③ 음원 (award_1)', file: 'award_1.mp3', cls: 'raffle-gold', src: 'assets/audio/bgm/award_1.mp3' }
+  ];
+
+  function loadAwardAudioPrefs() {
+    try {
+      const raw = localStorage.getItem(AWARD_STORAGE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          return {
+            enabled: p.enabled !== false,
+            volume: typeof p.volume === 'number' ? Math.max(0, Math.min(1, p.volume)) : 0.72,
+            autoPlay: p.autoPlay !== false,
+            loop: p.loop !== false
+          };
+        }
+      }
+    } catch (_) {}
+    return { enabled: true, volume: 0.72, autoPlay: true, loop: true };
+  }
+  const awardPrefs = loadAwardAudioPrefs();
+  function saveAwardAudioPrefs() {
+    try { localStorage.setItem(AWARD_STORAGE_KEY, JSON.stringify(awardPrefs)); } catch (_) {}
+  }
+
+  // Add compact toggle button in HUD bar
+  const hudBar = document.querySelector('.hud-controls');
+  let btnAwardAudio = document.getElementById('btnAwardAudio');
+  if (hudBar && !btnAwardAudio) {
+    btnAwardAudio = document.createElement('button');
+    btnAwardAudio.className = 'hud-btn';
+    btnAwardAudio.id = 'btnAwardAudio';
+    btnAwardAudio.title = '시상 음원 컨트롤 (A)';
+    btnAwardAudio.textContent = '시상 음원 (A)';
+    const gridBtn = document.getElementById('btnGrid');
+    if (gridBtn) hudBar.insertBefore(btnAwardAudio, gridBtn);
+    else hudBar.appendChild(btnAwardAudio);
+  }
+
+  // Create floating Award Audio Dock (manual toggle only via A / HUD button)
+  const awardDock = document.createElement('div');
+  awardDock.className = 'award-audio-dock';
+  awardDock.id = 'awardAudioDock';
+  awardDock.innerHTML = `
+    <div class="aa-top">
+      <div class="aa-title-wrap">
+        <span class="aa-dot" id="aaDot"></span>
+        <span class="aa-title" id="aaTrackLabel">시상 ① 음원</span>
+        <span class="aa-status" id="aaStatus">대기</span>
+      </div>
+      <div class="aa-tracks">
+        ${AWARD_TRACKS.map(t => `<button type="button" class="aa-track-btn" data-aa-idx="${t.id}" title="${t.name} (${t.src})">${t.short}</button>`).join('')}
+      </div>
+      <button type="button" class="aa-close-btn" id="aaCloseBtn" title="닫기 (A)">✕</button>
+    </div>
+    <div class="aa-controls">
+      <button type="button" class="aa-btn aa-btn-primary" id="aaPowerBtn" title="재생 / 일시정지 (P)">▶ 재생 (P)</button>
+      <button type="button" class="aa-btn" id="aaFadeInBtn" title="부드럽게 커지며 재생 (I)">페이드 인 (I)</button>
+      <button type="button" class="aa-btn" id="aaFadeOutBtn" title="부드럽게 줄이며 정지 (O)">페이드 아웃 (O)</button>
+      <button type="button" class="aa-btn" id="aaStopBtn" title="즉시 정지 (처음으로)">■</button>
+      <div class="aa-vol-wrap">
+        <span class="aa-vol-label">음량 [ / ] · D / U</span>
+        <input type="range" id="aaVolRange" min="0" max="100" step="1" value="${Math.round(awardPrefs.volume * 100)}">
+        <span class="aa-vol-val" id="aaVolVal">${Math.round(awardPrefs.volume * 100)}%</span>
+      </div>
+      <label class="aa-check" title="시상 화면 '축하드립니다!' 공개 시 지정 음원 자동 시작">
+        <input type="checkbox" id="aaAutoChk" ${awardPrefs.autoPlay ? 'checked' : ''}> 자동
+      </label>
+      <label class="aa-check" title="입장 시간이 길어질 때 자연스럽게 반복 재생">
+        <input type="checkbox" id="aaLoopChk" ${awardPrefs.loop ? 'checked' : ''}> 반복
+      </label>
+      <button type="button" class="aa-btn aa-enable-btn" id="aaEnableBtn" title="음원 기능 켜기/끄기">${awardPrefs.enabled ? 'ON' : 'OFF'}</button>
+    </div>
+    <div class="aa-hint">파일 경로: <code id="aaPathHint">assets/audio/bgm/opening.mp3</code> · 단축키: <b>A</b> 패널 · <b>P</b> 재생/일시정지 · <b>I</b> 페이드 인 · <b>O</b> 페이드 아웃 · <b>[ ]</b> 음량</div>
+  `;
+  awardDock.addEventListener('click', (e) => e.stopPropagation());
+  awardDock.addEventListener('pointerdown', (e) => e.stopPropagation());
+  document.body.appendChild(awardDock);
+
+  const aaDot = awardDock.querySelector('#aaDot');
+  const aaTrackLabel = awardDock.querySelector('#aaTrackLabel');
+  const aaStatus = awardDock.querySelector('#aaStatus');
+  const aaPathHint = awardDock.querySelector('#aaPathHint');
+  const aaPowerBtn = awardDock.querySelector('#aaPowerBtn');
+  const aaFadeInBtn = awardDock.querySelector('#aaFadeInBtn');
+  const aaFadeOutBtn = awardDock.querySelector('#aaFadeOutBtn');
+  const aaStopBtn = awardDock.querySelector('#aaStopBtn');
+  const aaVolRange = awardDock.querySelector('#aaVolRange');
+  const aaVolVal = awardDock.querySelector('#aaVolVal');
+  const aaAutoChk = awardDock.querySelector('#aaAutoChk');
+  const aaLoopChk = awardDock.querySelector('#aaLoopChk');
+  const aaEnableBtn = awardDock.querySelector('#aaEnableBtn');
+  const aaCloseBtn = awardDock.querySelector('#aaCloseBtn');
+  const aaTrackBtns = Array.from(awardDock.querySelectorAll('.aa-track-btn'));
+
+  const awardAudioEls = AWARD_TRACKS.map((t) => {
+    const a = new Audio(t.src);
+    a.preload = 'none';
+    a.loop = awardPrefs.loop;
+    a.volume = 0;
+    return a;
+  });
+
+  let aaCurrentIdx = 0;
+  let aaIsPlaying = false;
+  let aaFadeRaf = null;
+  let aaStateText = '대기';
+  let aaPrevRaffleSlide = null;
+  let aaPrevRaffleStep = -1;
+
+  function cancelAwardFade() {
+    if (aaFadeRaf) { cancelAnimationFrame(aaFadeRaf); aaFadeRaf = null; }
+  }
+
+  function updateAwardUI() {
+    const tr = AWARD_TRACKS[aaCurrentIdx];
+    aaTrackLabel.textContent = tr.name;
+    aaTrackLabel.title = `${tr.name} · ${tr.src}`;
+    if (aaPathHint) aaPathHint.textContent = tr.src;
+    aaStatus.textContent = aaStateText;
+    aaDot.classList.toggle('is-playing', aaIsPlaying);
+    aaDot.classList.toggle('is-off', !awardPrefs.enabled);
+    aaPowerBtn.textContent = aaIsPlaying ? '⏸ 일시정지 (P)' : '▶ 재생 (P)';
+    aaPowerBtn.classList.toggle('is-active', aaIsPlaying);
+    aaEnableBtn.textContent = awardPrefs.enabled ? 'ON' : 'OFF';
+    aaEnableBtn.classList.toggle('is-muted', !awardPrefs.enabled);
+    aaVolRange.value = String(Math.round(awardPrefs.volume * 100));
+    aaVolVal.textContent = `${Math.round(awardPrefs.volume * 100)}%`;
+    aaTrackBtns.forEach((b, i) => b.classList.toggle('is-selected', i === aaCurrentIdx));
+    if (btnAwardAudio) btnAwardAudio.classList.toggle('is-on', aaIsPlaying);
+  }
+
+  function stopOtherAwardTracks(keepIdx) {
+    awardAudioEls.forEach((el, i) => {
+      if (i !== keepIdx) {
+        try { el.pause(); el.currentTime = 0; el.volume = 0; } catch (_) {}
+      }
+    });
+  }
+
+  function fadeAwardVolume(audioEl, fromVol, toVol, durationMs, label, onDone) {
+    cancelAwardFade();
+    const start = performance.now();
+    aaStateText = label;
+    updateAwardUI();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / Math.max(1, durationMs));
+      const eased = toVol > fromVol ? (1 - Math.pow(1 - p, 2.2)) : Math.pow(1 - p, 1.4);
+      const v = toVol > fromVol ? (fromVol + (toVol - fromVol) * eased) : (toVol + (fromVol - toVol) * eased);
+      try { audioEl.volume = Math.max(0, Math.min(1, v)); } catch (_) {}
+      if (p < 1) {
+        aaFadeRaf = requestAnimationFrame(tick);
+      } else {
+        aaFadeRaf = null;
+        if (onDone) onDone();
+      }
+    }
+    aaFadeRaf = requestAnimationFrame(tick);
+  }
+
+  function playAwardTrack(idx = aaCurrentIdx, fadeMs = 1200, restart = false) {
+    if (!awardPrefs.enabled) {
+      aaStateText = '음원 꺼짐';
+      updateAwardUI();
+      return;
+    }
+    if (idx !== aaCurrentIdx) {
+      stopOtherAwardTracks(idx);
+      aaCurrentIdx = idx;
+    } else {
+      stopOtherAwardTracks(idx);
+    }
+    const el = awardAudioEls[aaCurrentIdx];
+    const tr = AWARD_TRACKS[aaCurrentIdx];
+    el.loop = awardPrefs.loop;
+    if (restart || el.ended) {
+      try { el.currentTime = 0; } catch (_) {}
+    }
+    const startVol = el.paused ? 0 : el.volume;
+    if (el.paused) {
+      el.volume = 0;
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          cancelAwardFade();
+          aaIsPlaying = false;
+          aaStateText = `파일 없음: ${tr.file}`;
+          updateAwardUI();
+        });
+      }
+    }
+    aaIsPlaying = true;
+    fadeAwardVolume(el, startVol, awardPrefs.volume, fadeMs, '페이드 인', () => {
+      if (!el.paused) {
+        aaStateText = '재생 중';
+        updateAwardUI();
+      }
+    });
+  }
+
+  function pauseAwardTrack() {
+    cancelAwardFade();
+    const el = awardAudioEls[aaCurrentIdx];
+    try { el.pause(); } catch (_) {}
+    aaIsPlaying = false;
+    aaStateText = el.currentTime > 0 ? '일시정지' : '대기';
+    updateAwardUI();
+  }
+
+  function fadeOutAwardTrack(fadeMs = 1800) {
+    const el = awardAudioEls[aaCurrentIdx];
+    if (el.paused && !aaIsPlaying) {
+      aaStateText = '대기';
+      updateAwardUI();
+      return;
+    }
+    const startVol = el.volume;
+    fadeAwardVolume(el, startVol, 0, fadeMs, '페이드 아웃', () => {
+      try { el.pause(); el.currentTime = 0; } catch (_) {}
+      aaIsPlaying = false;
+      aaStateText = '대기';
+      updateAwardUI();
+    });
+  }
+
+  function hardStopAwardTrack() {
+    cancelAwardFade();
+    awardAudioEls.forEach((el) => {
+      try { el.pause(); el.currentTime = 0; el.volume = 0; } catch (_) {}
+    });
+    aaIsPlaying = false;
+    aaStateText = '정지';
+    updateAwardUI();
+  }
+
+  function setAwardVolume(pct) {
+    const val = Math.max(0, Math.min(100, Math.round(pct)));
+    awardPrefs.volume = val / 100;
+    aaVolRange.value = String(val);
+    aaVolVal.textContent = `${val}%`;
+    saveAwardAudioPrefs();
+    const el = awardAudioEls[aaCurrentIdx];
+    if (aaIsPlaying && !el.paused && !aaFadeRaf) {
+      el.volume = awardPrefs.volume;
+    }
+  }
+
+  awardAudioEls.forEach((el, i) => {
+    el.addEventListener('ended', () => {
+      if (!el.loop && i === aaCurrentIdx) {
+        aaIsPlaying = false;
+        aaStateText = '종료';
+        updateAwardUI();
+      }
+    });
+    el.addEventListener('error', () => {
+      if (i === aaCurrentIdx) {
+        cancelAwardFade();
+        aaIsPlaying = false;
+        aaStateText = `파일 없음: ${AWARD_TRACKS[i].file}`;
+        updateAwardUI();
+      }
+    });
+  });
+
+  function handleAwardAction(action) {
+    if (action === 'toggle') {
+      if (aaIsPlaying) pauseAwardTrack();
+      else playAwardTrack(aaCurrentIdx, 250, false);
+    } else if (action === 'fadeIn') {
+      playAwardTrack(aaCurrentIdx, 1200, awardAudioEls[aaCurrentIdx].paused && awardAudioEls[aaCurrentIdx].currentTime === 0);
+    } else if (action === 'fadeOut') {
+      fadeOutAwardTrack(1800);
+    } else if (action === 'stop') {
+      hardStopAwardTrack();
+    } else if (action === 'volDown') {
+      setAwardVolume(Math.round(awardPrefs.volume * 100) - 5);
+    } else if (action === 'volUp') {
+      setAwardVolume(Math.round(awardPrefs.volume * 100) + 5);
+    }
+  }
+  window.__awardAudioAction = handleAwardAction;
+  window.__startOpeningAudio = (ms = 1500) => {
+    if (!awardPrefs.enabled) return;
+    if (aaCurrentIdx !== 0 || !aaIsPlaying) {
+      playAwardTrack(0, ms, false);
+    }
+  };
+  window.__fadeOutOpeningAudio = (ms = 2400) => {
+    if (aaCurrentIdx === 0 && aaIsPlaying) fadeOutAwardTrack(ms);
+  };
+
+  aaPowerBtn.addEventListener('click', () => handleAwardAction('toggle'));
+  aaFadeInBtn.addEventListener('click', () => handleAwardAction('fadeIn'));
+  aaFadeOutBtn.addEventListener('click', () => handleAwardAction('fadeOut'));
+  aaStopBtn.addEventListener('click', () => handleAwardAction('stop'));
+
+  aaVolRange.addEventListener('input', () => {
+    setAwardVolume(Number(aaVolRange.value || 0));
+  });
+
+  aaAutoChk.addEventListener('change', () => {
+    awardPrefs.autoPlay = aaAutoChk.checked;
+    saveAwardAudioPrefs();
+  });
+  aaLoopChk.addEventListener('change', () => {
+    awardPrefs.loop = aaLoopChk.checked;
+    awardAudioEls.forEach((el) => { el.loop = awardPrefs.loop; });
+    saveAwardAudioPrefs();
+  });
+  aaEnableBtn.addEventListener('click', () => {
+    awardPrefs.enabled = !awardPrefs.enabled;
+    saveAwardAudioPrefs();
+    if (!awardPrefs.enabled) {
+      if (aaIsPlaying) fadeOutAwardTrack(800);
+      else { aaStateText = '음원 꺼짐'; updateAwardUI(); }
+    } else {
+      aaStateText = '대기';
+      updateAwardUI();
+    }
+  });
+
+  aaTrackBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.aaIdx || 0);
+      if (aaIsPlaying) playAwardTrack(idx, 900, true);
+      else { aaCurrentIdx = idx; aaStateText = '대기'; updateAwardUI(); }
+    });
+  });
+
+  function toggleAwardDock(force) {
+    const nextOpen = typeof force === 'boolean' ? force : !awardDock.classList.contains('open');
+    awardDock.classList.toggle('open', nextOpen);
+    btnAwardAudio?.blur();
+  }
+  window.__toggleAwardAudioDock = toggleAwardDock;
+  btnAwardAudio?.addEventListener('click', (e) => { e.stopPropagation(); toggleAwardDock(); });
+  aaCloseBtn.addEventListener('click', () => toggleAwardDock(false));
+
+  let aaDelayTimer = null;
+  function clearAwardDelayTimer() {
+    if (aaDelayTimer) { clearTimeout(aaDelayTimer); aaDelayTimer = null; }
+  }
+
+  function syncAwardAudioToSlide() {
+    const active = slides[currentIdx];
+    const isOpeningSlide = Boolean(active?.querySelector('#openingCountdownNum'));
+    const matchedIdx = active ? AWARD_TRACKS.findIndex((t) => t.cls && active.classList.contains(t.cls)) : -1;
+    const isRaffle = matchedIdx >= 0;
+    const step = active ? parseInt(active.dataset.step || '0', 10) : 0;
+
+    if (isOpeningSlide) {
+      clearAwardDelayTimer();
+      if (!aaIsPlaying) {
+        aaCurrentIdx = 0;
+        updateAwardUI();
+      }
+      aaPrevRaffleSlide = null;
+      aaPrevRaffleStep = -1;
+      return;
+    }
+
+    // Auto fade out opening BGM when leaving countdown slide into intro/presentation
+    if (aaCurrentIdx === 0 && aaIsPlaying) {
+      fadeOutAwardTrack(2200);
+    }
+
+    if (isRaffle) {
+      if (aaPrevRaffleSlide !== active) {
+        clearAwardDelayTimer();
+        aaPrevRaffleSlide = active;
+        aaPrevRaffleStep = step;
+        if (!aaIsPlaying) aaCurrentIdx = matchedIdx;
+        else if (aaCurrentIdx !== matchedIdx) {
+          fadeOutAwardTrack(900);
+          aaCurrentIdx = matchedIdx;
+        }
+        updateAwardUI();
+      } else if (step !== aaPrevRaffleStep) {
+        const enteredWin = (step === 2 && aaPrevRaffleStep < 2);
+        const steppedBack = (step < 2 && aaPrevRaffleStep === 2);
+        aaPrevRaffleStep = step;
+        if (enteredWin && awardPrefs.autoPlay && awardPrefs.enabled) {
+          clearAwardDelayTimer();
+          aaDelayTimer = setTimeout(() => {
+            aaDelayTimer = null;
+            if (slides[currentIdx] === active && parseInt(active.dataset.step || '0', 10) === 2) {
+              playAwardTrack(matchedIdx, 650, true);
+            }
+          }, 1000);
+        } else if (steppedBack) {
+          clearAwardDelayTimer();
+          if (aaIsPlaying) fadeOutAwardTrack(1000);
+        }
+      }
+    } else if (aaPrevRaffleSlide !== null) {
+      clearAwardDelayTimer();
+      aaPrevRaffleSlide = null;
+      aaPrevRaffleStep = -1;
+      if (aaIsPlaying && awardPrefs.autoPlay) fadeOutAwardTrack(1800);
+    }
+  }
+
+  const _origRenderStateWithTune = renderState;
+  renderState = function () {
+    _origRenderStateWithTune();
+    syncAwardAudioToSlide();
+  };
+  updateAwardUI();
 
   tagTuneTargets();
   applyAllVenueOverrides();
