@@ -745,17 +745,17 @@ const SLIDES_HTML = `
       <h2 class="slide-title auto-in d1">대리점 <span class="accent-text">판매 혜택</span></h2>
     </div>
     <div class="carex-pl-grid auto-in d2">
-      <div class="carex-pl-card is-primary">
-        <div class="pl-badge">대리점 직접 판매 · 3PL</div>
-        <div class="pl-price">570,000<span>원 / 대</span></div>
-        <p class="pl-desc">대리점이 직접 유치한 고객에게 판매</p>
-        <p class="pl-note">직배송비 · 판매 수수료 차감 전 금액</p>
-      </div>
       <div class="carex-pl-card is-secondary">
         <div class="pl-badge">본사 고객 연계 · ONE CARE</div>
         <div class="pl-price">410,000<span>원 / 대</span></div>
         <p class="pl-desc">상담 · 조립 · 안전교육 · 인도 · A/S 접수 담당</p>
         <p class="pl-note">판매가 189만 · 브랜드스토어 수수료 8% · 사은품 0원 기준</p>
+      </div>
+      <div class="carex-pl-card is-primary">
+        <div class="pl-badge">대리점 직접 판매 · 3PL</div>
+        <div class="pl-price">570,000<span>원 / 대</span></div>
+        <p class="pl-desc">대리점이 직접 유치한 고객에게 판매</p>
+        <p class="pl-note">직배송비 · 판매 수수료 차감 전 금액</p>
       </div>
     </div>
   </section>
