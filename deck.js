@@ -2909,6 +2909,52 @@ const SLIDES_HTML = `
     } else clearConfetti();
   }
 
+  // ---------- Final Slide Ending BGM (Opening music without SFX, fade-in & natural end) ----------
+  const endingBgmAudio = new Audio('intro-videos/v2_bgm_81s.wav');
+  endingBgmAudio.preload = 'auto';
+  endingBgmAudio.loop = false;
+  let endingBgmFadeRAF = null;
+  function getEndingBgmTargetVol() {
+    const base = (typeof neonMuted !== 'undefined' && neonMuted) ? 0 : ((typeof neonVol === 'number' ? neonVol : 0.9) * (typeof neonBgmVol === 'number' ? neonBgmVol : 0.78));
+    return Math.max(0, Math.min(1, base));
+  }
+  function stopEndingBgm() {
+    if (endingBgmFadeRAF) { cancelAnimationFrame(endingBgmFadeRAF); endingBgmFadeRAF = null; }
+    try { endingBgmAudio.pause(); endingBgmAudio.currentTime = 0; } catch (_) {}
+  }
+  function startEndingBgmFadeIn() {
+    stopEndingBgm();
+    endingBgmAudio.volume = 0;
+    try { endingBgmAudio.currentTime = 0; } catch (_) {}
+    const playPromise = endingBgmAudio.play();
+    if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+    const t0 = performance.now();
+    const fadeInMs = 2400;
+    const fadeOutSec = 2.6;
+    const tick = (now) => {
+      if (currentIdx !== slides.length - 1 || endingBgmAudio.paused || endingBgmAudio.ended) {
+        endingBgmFadeRAF = null;
+        return;
+      }
+      const target = getEndingBgmTargetVol();
+      const pIn = Math.min(1, (now - t0) / fadeInMs);
+      const inGain = 1 - Math.pow(1 - pIn, 3);
+      let outGain = 1;
+      const dur = endingBgmAudio.duration;
+      if (Number.isFinite(dur) && dur > fadeOutSec) {
+        const rem = dur - endingBgmAudio.currentTime;
+        if (rem < fadeOutSec) outGain = Math.max(0, rem / fadeOutSec);
+      }
+      endingBgmAudio.volume = Math.max(0, Math.min(1, target * inGain * outGain));
+      endingBgmFadeRAF = requestAnimationFrame(tick);
+    };
+    endingBgmFadeRAF = requestAnimationFrame(tick);
+  }
+  endingBgmAudio.addEventListener('ended', () => {
+    if (endingBgmFadeRAF) { cancelAnimationFrame(endingBgmFadeRAF); endingBgmFadeRAF = null; }
+    endingBgmAudio.volume = 0;
+  });
+
   function pauseAllVideos() { document.querySelectorAll('.video-stage video').forEach(v => { if (!v.paused) v.pause(); }); }
 
   let prevSlideIdx = -1;
@@ -2986,6 +3032,11 @@ const SLIDES_HTML = `
         if (!isInitialLoad) playNeonIntro(true);
       } else {
         stopNeonIntro();
+      }
+      if (currentIdx === slides.length - 1 && !isInitialLoad) {
+        startEndingBgmFadeIn();
+      } else {
+        stopEndingBgm();
       }
       const vStage = active.querySelector('.video-stage.has-video');
       if (vStage) { const vid = vStage.querySelector('video'); vid.currentTime = 0; vid.play().catch(() => {}); }
