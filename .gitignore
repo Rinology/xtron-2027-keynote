@@ -87,3 +87,20 @@ venue-overrides.js
 *.ogg
 *.flac
 tts_samples/
+
+# Local offline fonts (do not push to GitHub)
+assets/fonts/
+
+# Local videos & images (keep locally, do not push to GitHub)
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+assets/images/
+assets/videos/

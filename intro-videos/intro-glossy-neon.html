@@ -7,47 +7,47 @@
 <style>
   @font-face {
     font-family: 'Paperozi';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-1Thin.woff2') format('woff2');
+    src: url('../assets/fonts/Paperlogy-1Thin.ttf') format('truetype'), url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-1Thin.woff2') format('woff2');
     font-weight: 100; font-display: swap;
   }
   @font-face {
     font-family: 'Paperozi';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-2ExtraLight.woff2') format('woff2');
+    src: url('../assets/fonts/Paperlogy-2ExtraLight.ttf') format('truetype'), url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-2ExtraLight.woff2') format('woff2');
     font-weight: 200; font-display: swap;
   }
   @font-face {
     font-family: 'Paperozi';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2') format('woff2');
+    src: url('../assets/fonts/Paperlogy-3Light.ttf') format('truetype'), url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-3Light.woff2') format('woff2');
     font-weight: 300; font-display: swap;
   }
   @font-face {
     font-family: 'Paperozi';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');
+    src: url('../assets/fonts/Paperlogy-4Regular.ttf') format('truetype'), url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');
     font-weight: 400; font-display: swap;
   }
   @font-face {
     font-family: 'Paperozi';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');
+    src: url('../assets/fonts/Paperlogy-5Medium.ttf') format('truetype'), url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');
     font-weight: 500; font-display: swap;
   }
   @font-face {
     font-family: 'Paperozi';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');
+    src: url('../assets/fonts/Paperlogy-6SemiBold.ttf') format('truetype'), url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');
     font-weight: 600; font-display: swap;
   }
   @font-face {
     font-family: 'Paperozi';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+    src: url('../assets/fonts/Paperlogy-7Bold.ttf') format('truetype'), url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
     font-weight: 700; font-display: swap;
   }
   @font-face {
     font-family: 'Paperozi';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+    src: url('../assets/fonts/Paperlogy-8ExtraBold.ttf') format('truetype'), url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
     font-weight: 800; font-display: swap;
   }
   @font-face {
     font-family: 'Paperozi';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
+    src: url('../assets/fonts/Paperlogy-9Black.ttf') format('truetype'), url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
     font-weight: 900; font-display: swap;
   }
 
@@ -1371,8 +1371,7 @@
         : lerp(2.10, 1.0, easeOutExpo(pQ)) * lerp(1.0, 1.18, pout);
       const hScale = lerp(1.95, 1.0, easeOutExpo(pHead)) * lerp(1.0, 1.20, pout);
 
-      // Clean tilted year text placed safely above model name (ZERO overlap)
-      drawTiltedPill(yr, pillX, pillY, isMorphed ? clamp(mp / 0.24, 0, 1) : clamp((p - 0.10) / 0.22, 0, 1), fade, col, rotQ, skewQ);
+      // Year label removed for Q1~Q3S (model name only)
 
       // Big tilted glossy model name
       drawThemedGlossyText(label, qX, qY, t, {
@@ -1450,7 +1449,7 @@
       ctx.fillRect(-620 * pin, barY, 1240 * pin, 3.5);
       ctx.restore();
 
-      drawTiltedPill('2021', CX - 30, CY - 266, pin, fade, '#f472b6', -0.07, -0.11);
+      // Year label removed for Q MAX (model name only)
       drawThemedGlossyText('Q MAX', CX - 30, CY - 78, t, {
         size: 215, weight: 900, italic: false, tracking: -6,
         rot: -0.07, skewX: -0.12,
@@ -1485,7 +1484,7 @@
       ctx.fillStyle = sg; ctx.fillRect(-W * 0.6, -54, W * 1.2, 108);
       ctx.restore();
 
-      drawTiltedPill('2021', CX + 40 + glideX, CY - 266, pin, fade, '#a78bfa', 0.065, 0.11);
+      // Year label removed for Q TOUR (model name only)
       drawThemedGlossyText('Q TOUR', CX + 40 + glideX, CY - 80, t, {
         size: 210, weight: 900, italic: false, tracking: -6,
         rot: 0.065, skewX: 0.11,
