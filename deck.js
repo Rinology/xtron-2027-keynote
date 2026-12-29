@@ -1240,12 +1240,18 @@ const SLIDES_HTML = `
   function startOpeningWarp() {
     stopOpeningWarp();
     if (!openingWarpCanvas || !openingWarpCtx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1; // Low-spec PC optimization: 1x backing store
     const W = window.innerWidth, H = window.innerHeight;
+    const cxInit = W * 0.5, cyInit = H * 0.5;
     const scale1080 = Math.max(W / 1920, H / 1080);
-    openingWarpCanvas.width = Math.floor(W * dpr);
-    openingWarpCanvas.height = Math.floor(H * dpr);
-    openingWarpCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    openingWarpCanvas.width = W;
+    openingWarpCanvas.height = H;
+    openingWarpCtx.setTransform(1, 0, 0, 1, 0, 0);
+    // Pre-create static cosmic background gradient once instead of every frame
+    const cachedBg = openingWarpCtx.createRadialGradient(cxInit, cyInit - 20, 30, cxInit, cyInit, Math.hypot(cxInit, cyInit) * 1.05);
+    cachedBg.addColorStop(0, '#07122a');
+    cachedBg.addColorStop(0.5, '#030816');
+    cachedBg.addColorStop(1, '#02040a');
     openingWarpCanvas.classList.add('show');
     openingWarpStart = performance.now();
 
@@ -1254,12 +1260,7 @@ const SLIDES_HTML = `
       const cx = W * 0.5, cy = H * 0.5;
       const c = openingWarpCtx;
 
-      // Exact dark cosmic radial background matching intro-glossy-neon.html
-      const bg = c.createRadialGradient(cx, cy - 20, 30, cx, cy, Math.hypot(cx, cy) * 1.05);
-      bg.addColorStop(0, '#07122a');
-      bg.addColorStop(0.5, '#030816');
-      bg.addColorStop(1, '#02040a');
-      c.fillStyle = bg;
+      c.fillStyle = cachedBg;
       c.fillRect(0, 0, W, H);
 
       const fadeIn = Math.min(1, t / 0.9);
@@ -1292,12 +1293,8 @@ const SLIDES_HTML = `
         const r1 = r0 + l.len * (0.45 + cycle * 1.15) * scale1080;
         const x0 = cx + Math.cos(l.angle) * r0, y0 = cy + Math.sin(l.angle) * r0;
         const x1 = cx + Math.cos(l.angle) * r1, y1 = cy + Math.sin(l.angle) * r1;
-        const g = c.createLinearGradient(x0, y0, x1, y1);
-        g.addColorStop(0, 'rgba(255,255,255,0)');
-        g.addColorStop(0.25, `rgba(224,242,254,${l.bright})`);
-        g.addColorStop(1, 'rgba(56,189,248,0)');
-        c.globalAlpha = Math.max(0, Math.min(1, warpA * (1 - cycle * 0.35)));
-        c.strokeStyle = g;
+        c.globalAlpha = Math.max(0, Math.min(1, warpA * l.bright * (1 - cycle * 0.35)));
+        c.strokeStyle = '#bae6fd';
         c.lineWidth = l.width * (0.6 + cycle * 1.2) * scale1080;
         c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
       }
@@ -1977,7 +1974,7 @@ const SLIDES_HTML = `
   }));
   function resizeWarp() {
     if (!warpCanvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1; // Low-spec PC optimization
     warpCanvas.width = Math.floor(window.innerWidth * dpr);
     warpCanvas.height = Math.floor(window.innerHeight * dpr);
     if (warpCtx) warpCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2273,7 +2270,7 @@ const SLIDES_HTML = `
   // ---------- Intro-Inspired Visual Effects Engine (from intro-glossy-neon.html) ----------
   function sizeFxCanvas(canvas) {
     if (!canvas) return null;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = 1; // Low-spec PC optimization
     const w = window.innerWidth, h = window.innerHeight;
     if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
       canvas.width = Math.floor(w * dpr);

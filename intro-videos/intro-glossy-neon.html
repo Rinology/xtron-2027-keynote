@@ -226,7 +226,7 @@
     alpha: 0.5 + rng() * 0.5
   }));
 
-  const stars = Array.from({ length: 280 }, () => ({
+  const stars = Array.from({ length: 150 }, () => ({
     x: rng() * W, y: rng() * H,
     z: 0.18 + rng() * 1.0,
     size: 0.8 + rng() * 2.6,
@@ -234,8 +234,8 @@
     hue: rng() * 360
   }));
 
-  const rainbowBeams = Array.from({ length: 20 }, (_, i) => ({
-    offset: (i - 10) * 124 + (rng() - 0.5) * 40,
+  const rainbowBeams = Array.from({ length: 12 }, (_, i) => ({
+    offset: (i - 6) * 180 + (rng() - 0.5) * 40,
     width: 16 + rng() * 68,
     speed: 110 + rng() * 190,
     color: rainbowColors[i % rainbowColors.length],
@@ -243,7 +243,7 @@
     angle: -0.46 + (rng() - 0.5) * 0.10
   }));
 
-  const speedLines = Array.from({ length: 160 }, () => ({
+  const speedLines = Array.from({ length: 80 }, () => ({
     angle: rng() * Math.PI * 2,
     innerR: 120 + rng() * 260,
     len: 280 + rng() * 720,
@@ -1090,13 +1090,15 @@
     );
     palette.forEach((c, idx) => grad.addColorStop(idx / (palette.length - 1), c));
 
-    // Pass 1: Soft outer neon glow (capped <= 12 for 60FPS)
+    // Pass 1: Low-spec safe crisp stroke halo (0ms shadowBlur GPU stall)
     ctx.fillStyle = grad;
     if (glowBlur > 0) {
       ctx.save();
-      ctx.shadowColor = glowColor;
-      ctx.shadowBlur = Math.min(glowBlur, 12);
-      drawStr('fill', 0, 0);
+      ctx.strokeStyle = glowColor;
+      ctx.globalAlpha *= 0.45;
+      ctx.lineWidth = Math.max(2, Math.min(glowBlur * 0.5, 6));
+      ctx.lineJoin = 'round';
+      drawStr('stroke', 0, 0);
       ctx.restore();
     }
     // Pass 2: Razor-sharp unblurred glyph fill on top so Korean & English edges stay crystal clear!
@@ -1314,8 +1316,6 @@
       ctx.font = '900 44px "Paperozi", sans-serif';
       if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
       ctx.fillStyle = col;
-      ctx.shadowColor = col;
-      ctx.shadowBlur = 18;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(yr, 0, 0);
       ctx.restore();
@@ -1333,8 +1333,6 @@
       ctx.font = `700 ${size}px "Paperozi", sans-serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = col;
-      ctx.shadowColor = 'rgba(2, 6, 23, 0.9)';
-      ctx.shadowBlur = 14;
       if ('letterSpacing' in ctx) ctx.letterSpacing = '-1px';
       ctx.fillText(text, 0, 0);
       ctx.restore();
